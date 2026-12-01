@@ -8,9 +8,11 @@
   /* Orange for text on white and grey: the brand orange is too light to read there (2.2 : 1); this one is 4.7–5.4 : 1 */
   --accent-text: #a8530a;
   --accent-text-hover: #8a4407;
-  /* Orange behind white text (buttons, pill tags, icon tiles): white on it is 4.65 : 1; hover 5.4 : 1 */
-  --accent-fill: #b45d14;
-  --accent-fill-hover: #a8530a;
+  /* Orange buttons, pill tags and icon tiles: the brand orange with dark navy text and icons (8.1 : 1; hover 6.5 : 1).
+     White on the brand orange is only 2.2 : 1. */
+  --accent-fill: var(--accent);
+  --accent-fill-hover: var(--accent-hover);
+  --on-accent: #0b1825;
   /* Orange text on the navy header (--primary): 4.9 : 1 */
   --accent-on-navy: #f3a865;
   --accent-light: rgba(240, 155, 74, 0.12);
@@ -482,7 +484,7 @@ body {
   align-items: center;
   justify-content: center;
   background: var(--accent-fill);
-  color: #ffffff;
+  color: var(--on-accent);
   border: 1px solid var(--accent-fill);
   padding: 0.42rem 1.05rem;
   border-radius: var(--radius);
@@ -496,7 +498,7 @@ body {
 .header-cta:hover {
   background: var(--accent-fill-hover);
   border-color: var(--accent-fill-hover);
-  color: #ffffff;
+  color: var(--on-accent);
   transform: translateY(-1px);
 }
 
@@ -761,7 +763,7 @@ body {
 
 .hero.hero-dark .btn-primary {
   background: var(--accent-fill);
-  color: #ffffff;
+  color: var(--on-accent);
   border: 1px solid var(--accent-fill);
   font-weight: 700;
   border-radius: var(--radius);
@@ -911,7 +913,7 @@ a.page-hero-pill:hover {
   padding: 0.2rem 0.6rem;
   border-radius: 999px;
   background: var(--accent-fill);
-  color: #ffffff;
+  color: var(--on-accent);
   font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.02em;
@@ -1051,7 +1053,7 @@ a.page-hero-panel:hover {
   height: 48px;
   border-radius: var(--radius-lg);
   background: var(--accent-fill);
-  color: #ffffff;
+  color: var(--on-accent);
 }
 
 .page-hero-panel-icon .svg-icon {
