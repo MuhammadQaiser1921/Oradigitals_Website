@@ -169,26 +169,42 @@ body {
 
 .brand {
   text-decoration: none;
+  font-weight: 800;
+  font-size: 1.34rem;
+  letter-spacing: -0.02em;
   display: inline-flex;
   align-items: center;
-  flex-shrink: 0;
+  line-height: 1;
 }
 
-/* Company logo (white version, public/images/logo/), on the navy header and the black footer */
-.brand-logo {
-  display: block;
-  height: 44px;
-  width: auto;
+.brand-ora {
+  color: var(--accent);
+  /* var(--accent) */
+  font-weight: 800;
+}
+
+.brand-digitals {
+  color: #ffffff;
+  font-weight: 800;
+}
+
+.brand-logo-svg {
+  flex-shrink: 0;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease;
 }
 
 .footer-brand {
   display: flex;
   align-items: center;
+  gap: 0.55rem;
   margin-bottom: 0.5rem;
 }
 
-.footer-brand .brand-logo {
-  height: 52px;
+.footer-brand .brand-text {
+  font-size: 1.2rem;
+  font-weight: 800;
 }
 
 .nav-links {
