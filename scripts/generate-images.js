@@ -24,6 +24,15 @@ const CHROME =
   'google-chrome'
 const PORT = 9341
 
+// The OraDigitals symbol from the company logo (same drawing as public/images/logo/oradigitals-mark.svg)
+const MARK_PATHS = `
+    <path d="M266,667 V1271.5 A44.5,44.5 0 0 0 310.5,1316 H835"/>
+    <path d="M484,454.5 H1007.5 A44.5,44.5 0 0 1 1052,499 V1103"/>
+    <path d="M474.5,710.5 H750 A94.5,94.5 0 0 1 844.5,805 V965 A94.5,94.5 0 0 1 750,1059.5 H474.5 Z"/>
+    <circle cx="266" cy="559" r="108" stroke-width="64"/>
+    <circle cx="1052.5" cy="1211" r="108" stroke-width="64"/>`
+const LOGO_WHITE = `file:///${path.join(root, 'public', 'images', 'logo', 'oradigitals-logo-white.png').split(path.sep).join('/')}`
+
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 const esc = (text) => String(text).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
 
@@ -34,12 +43,9 @@ function shareHtml({ eyebrow, title, text }) {
   * { box-sizing: border-box; margin: 0; }
   body { width: 1200px; height: 630px; overflow: hidden; position: relative; color: #fff;
     font-family: Inter, 'Segoe UI', sans-serif; background: linear-gradient(135deg, #284763 0%, #1c344a 100%); }
-  .ring { position: absolute; right: -150px; top: 35px; width: 560px; height: 560px; border-radius: 50%;
-    border: 60px solid rgba(255, 255, 255, 0.07); }
-  .dot { position: absolute; right: 150px; top: 60px; width: 84px; height: 84px; border-radius: 50%; background: #f09b4a; }
+  .mark { position: absolute; right: -70px; top: 70px; width: 560px; height: auto; opacity: 0.07; }
   .wrap { position: absolute; inset: 64px 80px 70px; display: flex; flex-direction: column; justify-content: space-between; }
-  .brand { font-weight: 800; font-size: 38px; letter-spacing: -0.02em; }
-  .brand span { color: #f09b4a; }
+  .brand { display: block; height: 76px; width: auto; align-self: flex-start; }
   .eyebrow { color: #f09b4a; font-weight: 700; font-size: 22px; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 16px; }
   h1 { font-weight: 800; font-size: 62px; line-height: 1.08; letter-spacing: -0.02em; max-width: 920px; }
   p { margin-top: 22px; font-size: 27px; line-height: 1.4; font-weight: 500; color: rgba(255, 255, 255, 0.8); max-width: 900px;
@@ -47,9 +53,9 @@ function shareHtml({ eyebrow, title, text }) {
   .foot { font-size: 23px; font-weight: 500; color: rgba(255, 255, 255, 0.7); }
   .bar { position: absolute; left: 0; bottom: 0; width: 100%; height: 10px; background: #f09b4a; }
 </style></head><body>
-  <div class="ring"></div><div class="dot"></div>
+  <svg class="mark" viewBox="126 419 1067 932" fill="none" stroke="#ffffff" stroke-width="71">${MARK_PATHS}</svg>
   <div class="wrap">
-    <div class="brand"><span>ORA</span>DIGITALS</div>
+    <img class="brand" src="${LOGO_WHITE}" alt="OraDigitals">
     <div>
       ${eyebrow ? `<div class="eyebrow">${esc(eyebrow)}</div>` : ''}
       <h1>${esc(title)}</h1>
@@ -61,13 +67,12 @@ function shareHtml({ eyebrow, title, text }) {
 </body></html>`
 }
 
-// The favicon mark drawn edge to edge: phones add their own rounded corners
+// The logo symbol in white on the logo navy, edge to edge: phones add their own rounded corners
 function iconHtml(size) {
   return `<!doctype html><html><head><style>* { margin: 0; } body { width: ${size}px; height: ${size}px; overflow: hidden; }</style></head><body>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="${size}" height="${size}" style="display:block">
-  <rect width="64" height="64" fill="#284763"/>
-  <circle cx="32" cy="32" r="18" fill="none" stroke="#ffffff" stroke-width="5"/>
-  <circle cx="44" cy="20" r="5" fill="#f09b4a"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-90.5 135 1500 1500" width="${size}" height="${size}" style="display:block">
+  <rect x="-90.5" y="135" width="1500" height="1500" fill="#233b56"/>
+  <g fill="none" stroke="#ffffff" stroke-width="71">${MARK_PATHS}</g>
 </svg></body></html>`
 }
 

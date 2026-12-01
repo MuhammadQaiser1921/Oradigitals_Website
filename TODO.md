@@ -154,6 +154,8 @@ Phones, tablets and desktops (320–1920 px) all work without sideways scrolling
 
 ## Done
 
+- [x] **Company logo** (1 Dec, your file) — the "ORADIGITALS / CONSULTANT" logo replaces the orange-and-white "ORADIGITALS" text in the header and footer (white version on the navy header and black footer). The symbol was redrawn as a sharp vector (`public/images/logo/oradigitals-mark.svg`, checked against your file) and is now the browser tab icon, the phone home-screen and app icons, and the logo Google reads; the share pictures for WhatsApp / LinkedIn carry the full logo. Files: `public/images/logo/` (white and navy PNG versions of the full logo, and the symbol as SVG). A vector (SVG / AI / PDF) original of the full logo from your designer would make the wordmark sharper still.
+
 - [x] **Old Home figures strip removed** (1 Dec, your answer) — the strip between the case studies and the reviews (50+ customers, 100+ integrations, 12+ services, 5+ years) is gone; the Home hero figures (10+ / 9 / 3 / 5+) remain.
 
 - [x] **Your answers of 1 Dec** — the name stays **House of Bangles** (already used everywhere on the site). The "certified", client-figure and absolute claims were wrong, so they were removed:
