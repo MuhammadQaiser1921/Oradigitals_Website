@@ -8,6 +8,11 @@
   /* Orange for text on white and grey: the brand orange is too light to read there (2.2 : 1); this one is 4.7–5.4 : 1 */
   --accent-text: #a8530a;
   --accent-text-hover: #8a4407;
+  /* Orange behind white text (buttons, pill tags, icon tiles): white on it is 4.65 : 1; hover 5.4 : 1 */
+  --accent-fill: #b45d14;
+  --accent-fill-hover: #a8530a;
+  /* Orange text on the navy header (--primary): 4.9 : 1 */
+  --accent-on-navy: #f3a865;
   --accent-light: rgba(240, 155, 74, 0.12);
   --accent-glow: rgba(240, 155, 74, 0.25);
   --brand-orange: #f09b4a;
@@ -232,7 +237,7 @@ body {
 
 .nav-link:hover,
 .nav-link.active {
-  color: var(--accent);
+  color: var(--accent-on-navy);
 }
 
 .nav-arrow {
@@ -407,7 +412,7 @@ body {
 }
 
 .mega-heading-link:hover {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .mega-item {
@@ -476,9 +481,9 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: var(--accent);
+  background: var(--accent-fill);
   color: #ffffff;
-  border: 1px solid var(--accent);
+  border: 1px solid var(--accent-fill);
   padding: 0.42rem 1.05rem;
   border-radius: var(--radius);
   font-size: 0.86rem;
@@ -489,8 +494,8 @@ body {
 }
 
 .header-cta:hover {
-  background: var(--accent-hover);
-  border-color: var(--accent-hover);
+  background: var(--accent-fill-hover);
+  border-color: var(--accent-fill-hover);
   color: #ffffff;
   transform: translateY(-1px);
 }
@@ -755,9 +760,9 @@ body {
 }
 
 .hero.hero-dark .btn-primary {
-  background: var(--accent);
+  background: var(--accent-fill);
   color: #ffffff;
-  border: 1px solid var(--accent);
+  border: 1px solid var(--accent-fill);
   font-weight: 700;
   border-radius: var(--radius);
   padding: 0.75rem 1.55rem;
@@ -767,8 +772,8 @@ body {
 }
 
 .hero.hero-dark .btn-primary:hover {
-  background: var(--accent-hover);
-  border-color: var(--accent-hover);
+  background: var(--accent-fill-hover);
+  border-color: var(--accent-fill-hover);
   transform: translateY(-1px);
 }
 
@@ -905,7 +910,7 @@ a.page-hero-pill:hover {
 .page-hero-pill-tag {
   padding: 0.2rem 0.6rem;
   border-radius: 999px;
-  background: var(--accent);
+  background: var(--accent-fill);
   color: #ffffff;
   font-size: 0.75rem;
   font-weight: 800;
@@ -1045,7 +1050,7 @@ a.page-hero-panel:hover {
   width: 48px;
   height: 48px;
   border-radius: var(--radius-lg);
-  background: var(--accent);
+  background: var(--accent-fill);
   color: #ffffff;
 }
 
@@ -3216,7 +3221,7 @@ a.page-hero-panel:hover {
 }
 
 .cs-link:hover {
-  color: var(--brand-orange);
+  color: var(--accent-text);
   gap: 0.65rem;
 }
 

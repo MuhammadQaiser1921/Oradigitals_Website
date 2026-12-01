@@ -346,30 +346,29 @@ const caseStudiesData = [
     title: 'Shopify Plus Bi-Directional ERP Sync & Multi-Courier Logistics Gateway',
     seoTitle: 'Primmeshiper Shopify Plus & Courier Case Study',
     services: ['ecommerce-solutions/shopify-solutions', 'ecommerce-solutions/ecommerce-integration', 'system-integration/courier-integration', 'system-integration'],
-    subtitle: 'High-speed automated order routing, sub-second inventory synchronization, and multi-courier airway bill booking engine.',
-    summary: 'Built sub-second bi-directional inventory synchronization and automated multi-courier airway bill booking for high-throughput Shopify Plus fulfillment.',
-    challenge: 'Severe stock desynchronization during high-traffic flash sales and manual consignment booking across four courier carriers causing massive dispatch backlogs and customer cancellations. At peak sales volume, order batches exceeded 30,000 orders/day, crashing existing spreadsheets and causing delayed dispatches.',
+    subtitle: 'Automatic order routing, two-way stock sync between the ERP and Shopify Plus, and airway bill booking across several couriers.',
+    summary: 'Built two-way stock sync between the ERP and Shopify Plus, and automatic airway bill booking across several couriers, for a busy online store.',
+    // No figures until the client confirms real ones (the earlier figures were not accurate, 1 Dec 2026)
+    highlights: [
+      { value: 'Shopify Plus', label: 'stock & orders in sync' },
+      { value: 'Couriers', label: 'automatic airway bills' },
+      { value: 'Tracking', label: 'live status updates' },
+    ],
+    challenge: 'During flash sales, stock levels in the store and the warehouse drifted apart, and staff booked consignments by hand with four courier companies. Orders were oversold and cancelled, and dispatch fell behind at busy times.',
     challengePoints: [
-      'Inventory race conditions during flash sales causing overselling and order cancellations',
-      'Manual entry of courier airway bills taking up to 4 minutes per consignment',
-      'Lack of automated carrier rate selection resulting in excessive shipping expenses',
-      'Delayed tracking notification webhooks leading to elevated customer support inquiries'
+      'Stock conflicts during flash sales, causing overselling and cancelled orders',
+      'Courier airway bills typed in by hand for every consignment',
+      'No automatic courier choice by rate, so shipping cost more than it needed to',
+      'Late tracking updates, which led to more customer support calls'
     ],
-    solution: 'High-throughput Node/Oracle integration engine syncing inventory sub-second with Shopify Plus, automated airway bill generation, and real-time webhook status updates. Implemented automated carrier rate selection, barcode packing validation, and carrier webhook ingestion.',
+    solution: 'A Node.js integration engine between the ERP and Shopify Plus: stock changes sync both ways as they happen, airway bills are created automatically, and courier status updates arrive by webhook. It also chooses a courier by rate and checks parcels by barcode at packing.',
     solutionPoints: [
-      'Event-driven bi-directional sync engine syncing SKU quantities in under 800ms',
-      'Multi-courier API gateway integrating TCS, DHL, Leopard, and Trax with automated rate optimization',
-      'Automated airway bill generation and high-speed thermal label printing in < 1.2s per parcel',
-      'High-throughput Redis queue architecture handling 500+ concurrent order webhooks per second'
-    ],
-    metrics: [
-      { value: '< 1.2s', label: 'Airway Bill Generation', desc: 'Automated consignment booking and thermal label printing' },
-      { value: '35,000+', label: 'Daily Orders Dispatched', desc: 'Peak capacity processed without queue lag or backlog' },
-      { value: '99.98%', label: 'Live Inventory Sync', desc: 'Zero stock-outs and flash sale over-allocation' },
+      'Event-driven two-way sync of SKU quantities between the ERP and Shopify Plus',
+      'One courier API gateway for TCS, DHL, Leopard and Trax, with automatic rate comparison',
+      'Automatic airway bill creation and thermal label printing at the packing station',
+      'A Redis queue that holds order webhooks during sale peaks so none are lost'
     ],
     techStack: ['Shopify Plus API', 'Logistics Middleware', 'TCS & DHL APIs', 'Webhooks', 'Redis Queue', 'Node.js Cluster'],
-    quote: 'During peak campaign surges, OraDigitals integration engine handled 35,000+ dispatches daily with sub-second airway bill creation. It completely eliminated shipping bottlenecks.',
-    author: 'VP of E-Commerce Operations, Primmeshiper',
     publishedDate: '2025',
   },
   {
@@ -393,17 +392,18 @@ const caseStudiesData = [
       'Strict UAE FTA Corporate Tax deadlines requiring auditable digital ledger archives',
       'Need for automated VAT 201 return compilation across diverse commercial revenue streams'
     ],
-    solution: 'Cloud tax computation engine integrated with corporate Host-to-Host (H2H) banking APIs for automated MT940 statement ingestion, multi-currency ledger matching, and 1-click VAT return generation compliant with UAE Federal Tax Authority schemas.',
+    solution: 'A tax calculation engine connected to the company\'s Host-to-Host (H2H) bank channels: MT940 statements are read in automatically, payments are matched to the ledger in each currency, and VAT returns are produced in the format the UAE Federal Tax Authority requires.',
     solutionPoints: [
-      'Direct Host-to-Host bank feed integration ingesting daily ISO 20022 and MT940 statements',
-      'Automated reconciliation engine matching payments, dividends, and fees with 99.9% accuracy',
-      'Automated FTA Corporate Tax calculation rules with multi-tier bracket provisioning',
-      'One-click export of pre-audited UAE VAT 201 returns with full transaction trace logs'
+      'Direct Host-to-Host bank feeds reading daily ISO 20022 and MT940 statements',
+      'Automatic matching of payments, dividends and fees against the ledger',
+      'UAE Corporate Tax calculation rules, including the tax bands',
+      'UAE VAT 201 returns exported with a full transaction trail'
     ],
-    metrics: [
-      { value: '-75%', label: 'Reconciliation Hours', desc: 'Saved hundreds of manual finance hours each quarter' },
-      { value: '100%', label: 'FTA Compliance Pass', desc: 'Zero audit inquiries or filing discrepancies' },
-      { value: 'AED 120M+', label: 'Quarterly Volume Synced', desc: 'Multi-currency investment flows harmonized' },
+    // No figures until the client confirms real ones (the earlier figures were not accurate, 1 Dec 2026)
+    highlights: [
+      { value: 'VAT 201', label: 'returns automated' },
+      { value: 'Bank feeds', label: 'MT940 & ISO 20022' },
+      { value: 'Corporate Tax', label: 'UAE FTA rules' },
     ],
     techStack: ['Dubai FTA Tax Engine', 'VAT 201 Automation', 'H2H Bank APIs', 'MT940 Ingestion', 'ISO 20022 XML', 'Automated Reconciliations'],
     quote: 'OraDigitals delivered absolute financial clarity and automated our multi-entity UAE corporate tax and VAT returns. Their host-to-host banking feeds transformed our accounting workflow.',
@@ -488,11 +488,11 @@ function generateCaseStudyPage(rawSlug) {
       {
         component: 'cta',
         props: {
-          title: `Ready to Achieve Similar Architecture Outcomes like ${cs.client}?`,
-          text: 'Schedule an architecture consultation with our certified Oracle and enterprise integration architects today.',
+          title: `Planning a Project Like ${cs.client}'s?`,
+          text: 'Tell us about your systems, and our Oracle and integration team will suggest how to approach it.',
           actions: [
             {
-              label: 'Schedule Architecture Audit',
+              label: 'Book a Consultation',
               href: '/contact',
               style: 'primary',
             },

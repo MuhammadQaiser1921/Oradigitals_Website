@@ -47,7 +47,9 @@ function caseStudyShowcase() {
 
 // Testimonials use the client quote stored with each case study, so every quote belongs to a real client
 // with a published project. Add a client's slug here once its quote is approved for display.
-const testimonialClients = ['primmeshiper', 'investmenter-dubai']
+// (Primmeshiper's case-study quote was removed on 1 Dec 2026: its figures were not accurate. Ertan's own
+// reviews below represent Primmeshiper.)
+const testimonialClients = ['investmenter-dubai']
 
 // Reviews from clients without a case study, quoted word for word. `rating` is only set when the client
 // actually gave a star rating with the review.
@@ -166,7 +168,7 @@ const products = [
     icon: 'folder',
     name: 'EastFTP',
     tagline: 'Desktop Scheduled FTPS Sync Client',
-    text: 'A high-performance JavaFX desktop software designed for scheduled, encrypted FTPS downloads and automated delivery to local server destinations.',
+    text: 'JavaFX desktop software for scheduled, encrypted FTPS downloads, with files delivered automatically to folders on your local servers.',
     features: [
       'Scheduled background multi-threaded FTPS downloads',
       'Configurable polling intervals and retry queues',
@@ -315,7 +317,7 @@ const site = {
       label: 'About',
       href: '/about',
       submenu: [
-        { label: 'About OraDigitals', href: '/about', desc: 'Mission, certified Oracle consultants & company history' },
+        { label: 'About OraDigitals', href: '/about', desc: 'Who we are, what we do & our history' },
         { label: 'Leadership & Team', href: '/team', desc: 'Executive leadership, engineers & domain specialists' },
       ],
     },
@@ -329,14 +331,14 @@ const site = {
           items: [
             { label: 'Client Overview', href: '/customers', desc: 'Our customers and the work we did' },
             { label: 'Industry Verticals', href: '/customers#case-studies', desc: 'Manufacturing, logistics, retail & fintech' },
-            { label: 'Client Testimonials', href: '/customers#testimonials', desc: 'Executive feedback & verified satisfaction' },
+            { label: 'Client Testimonials', href: '/customers#testimonials', desc: 'What our clients say' },
           ],
         },
         {
           heading: 'Featured Clients',
           items: [
             { label: 'Treet Corporation', href: '/customers/case-studies/treet-corporation', desc: 'E-commerce OMS & Oracle EBS integration' },
-            { label: 'Primmeshiper', href: '/customers/case-studies/primmeshiper', desc: 'High-speed e-commerce & courier logistics' },
+            { label: 'Primmeshiper', href: '/customers/case-studies/primmeshiper', desc: 'Shopify, ERP & courier integration' },
             { label: 'AgileCentral', href: '/customers', desc: 'Modern cloud applications & web platforms' },
             { label: 'InvestMenter Dubai', href: '/customers/case-studies/investmenter-dubai', desc: 'German-UAE fintech & automated tax' },
           ],
@@ -344,18 +346,18 @@ const site = {
         {
           heading: 'Case Studies',
           items: [
-            { label: 'All Case Studies Hub', href: '/customers/case-studies', desc: 'Dedicated technical breakdowns & ROI reports' },
+            { label: 'All Case Studies Hub', href: '/customers/case-studies', desc: 'Every project write-up' },
             { label: 'Custom OMS & E-Commerce', href: '/customers/case-studies/treet-corporation', desc: 'Treet Corp WooCommerce & Oracle EBS OMS' },
-            { label: 'Shopify Plus & Logistics Sync', href: '/customers/case-studies/primmeshiper', desc: 'Primmeshiper sub-second ERP gateway' },
+            { label: 'Shopify Plus & Logistics Sync', href: '/customers/case-studies/primmeshiper', desc: 'Primmeshiper store, stock & courier sync' },
             { label: 'Tax & Bank Automation', href: '/customers/case-studies/investmenter-dubai', desc: 'InvestMenter UAE tax returns & bank feeds' },
           ],
         },
         {
-          heading: 'Proven Impact',
+          heading: 'Project Highlights',
           items: [
-            { label: '100% Fiscal Compliance', href: '/compliance', desc: 'Zero penalty audits across FBR & FTA' },
+            { label: 'Marketplace Orders in Oracle', href: '/customers/case-studies/treet-daraz-integration', desc: 'Treet Daraz orders through the OMS' },
             { label: 'Automated Order Fulfillment', href: '/customers/case-studies/treet-corporation', desc: 'Centralized OMS, bank & courier workflows' },
-            { label: '< 1.2s Courier Dispatch', href: '/customers/case-studies/primmeshiper', desc: '35,000+ daily orders automated' },
+            { label: 'Automated Courier Booking', href: '/customers/case-studies/primmeshiper', desc: 'Airway bills booked from the order' },
           ],
         },
       ],
@@ -427,18 +429,16 @@ const pages = {
   '': {
     title: 'OraDigitals - Enterprise Oracle ERP, Compliance & Integrations',
     description:
-      'Minimalist, high-performance enterprise digital solutions for Oracle ERP, Custom ERP, FBR & ZATCA e-Invoicing, Dubai FTA Tax, Bank & Courier APIs.',
+      'Oracle ERP, FBR, ZATCA & UAE FTA e-invoicing, bank and courier API integration, e-commerce and custom apps, from OraDigitals in Okara, Pakistan.',
     sections: [
       {
         component: 'hero',
         props: {
           dark: true,
           centered: true,
-          heading: 'Put your enterprise operations on intelligent autopilot',
-          headingBlue: 'Put your enterprise operations',
-          headingBlack: 'on intelligent autopilot',
-          subheading: 'Specialized in Oracle Cloud Fusion & EBS, Regional Tax & e-Invoicing Gateways, Bank APIs, and Custom Mission-Critical Platforms.',
-          text: 'We engineer secure, scalable, and fully integrated digital architectures that eliminate operational bottlenecks and keep your business compliant with global fiscal regulations.',
+          heading: 'Oracle ERP and the systems around it, built by one team',
+          subheading: 'Oracle Fusion Cloud & EBS, FBR, ZATCA and UAE FTA e-invoicing, bank and courier APIs, and custom business applications.',
+          text: 'We connect your ERP to tax authorities, banks, couriers and online stores, so orders, invoices and payments move between systems without being typed in twice.',
           actions: [
             { label: 'Schedule Consultation', href: '/contact', style: 'primary' },
             { label: 'Explore Services', href: '/services', style: 'outline' },
@@ -471,11 +471,11 @@ const pages = {
         props: {
           eyebrow: 'Services',
           badge: 'Services',
-          title: 'Core Specialized Services',
-          titleMain: 'Core Specialized Services',
-          titleSub: 'engineered for mission-critical enterprise operations',
-          subtitle: 'End-to-end implementation, fiscal compliance, and mission-critical API integrations built for zero downtime and total audit certainty.',
-          description: 'End-to-end implementation, fiscal compliance, and mission-critical API integrations built for zero downtime and total audit certainty.',
+          title: 'Our Services',
+          titleMain: 'Our Services',
+          titleSub: 'from ERP and tax e-invoicing to online stores and apps',
+          subtitle: 'Implementation, tax e-invoicing and integration work, from the first scoping call to support after go-live.',
+          description: 'Implementation, tax e-invoicing and integration work, from the first scoping call to support after go-live.',
           columns: 4,
           compact: true,
           footerLink: {
@@ -542,9 +542,9 @@ const pages = {
               icon: 'code',
               badge: 'Low-Code',
               title: 'Oracle APEX Applications',
-              subtitle: 'Fast Data-Dense Web Apps',
-              text: 'Rapid enterprise database applications built natively on Oracle Database with Oracle APEX, enterprise security, and responsive dashboards.',
-              short: 'Fast, secure business web apps built on Oracle Database with Oracle APEX.',
+              subtitle: 'Web Apps on Oracle Database',
+              text: 'Business web applications, forms and dashboards built on Oracle Database with Oracle APEX.',
+              short: 'Business web apps and dashboards built on Oracle Database with Oracle APEX.',
               link: { href: '/services/oracle-apex', label: 'View Oracle APEX Details' },
             },
             {
@@ -552,8 +552,8 @@ const pages = {
               badge: 'Intelligence',
               title: 'Data Analytics & BI',
               subtitle: 'Dashboards & ETL Pipelines',
-              text: 'Centralized cloud data warehousing, Power BI dashboards, automated executive reporting, and predictive machine learning models.',
-              short: 'Power BI dashboards, data warehousing and automated executive reporting.',
+              text: 'Power BI dashboards, data warehousing and automated management reports built from your ERP and sales data.',
+              short: 'Power BI dashboards, data warehousing and automated management reports.',
               link: { href: '/services/data-analytics', label: 'View Data Analytics' },
             },
             {
@@ -572,10 +572,10 @@ const pages = {
         component: 'customers',
         props: {
           eyebrow: 'Customers',
-          titleMain: 'Trusted by most popular brands in town',
-          titleSub: 'and they are having their best time',
+          titleMain: 'Companies we work with',
+          titleSub: 'from manufacturing and retail to finance and real estate',
           description:
-            'Enter the esteemed echelons of organizations that entrust their intricate financial operations to our meticulous care. Engage with us to experience firsthand, the profound and transformative impact our innovative solutions bring to your business.',
+            'Manufacturers, online retailers, real estate and finance firms, software companies and others whose systems we have built or connected.',
           ctaLabel: 'Meet our customers',
         },
       },
@@ -583,7 +583,7 @@ const pages = {
         component: 'case-study-showcase',
         props: {
           eyebrow: 'Case Studies',
-          titleMain: 'Proven Client Success',
+          titleMain: 'Case Studies',
           titleSub: 'real projects for manufacturing, commerce and finance',
           allLink: { href: '/customers/case-studies', label: 'All case studies' },
           items: caseStudyShowcase(),
@@ -614,10 +614,10 @@ const pages = {
       {
         component: 'cta',
         props: {
-          title: 'Ready to Modernize Your Enterprise Infrastructure?',
-          text: 'Speak with our enterprise architects today for a detailed system audit and compliance roadmap.',
+          title: 'Tell Us What You Need to Connect',
+          text: 'Book a call with our team. We will look at the systems you use today and suggest a plan for your ERP, tax and integration work.',
           actions: [
-            { label: 'Book Architecture Call', href: '/contact', style: 'primary' },
+            { label: 'Book a Call', href: '/contact', style: 'primary' },
           ],
         },
       },
@@ -628,13 +628,13 @@ const pages = {
   'services/oracle-erp': {
     title: 'Oracle ERP Implementation & Cloud Consulting - OraDigitals',
     description:
-      'Certified Oracle Fusion Cloud and Oracle E-Business Suite (EBS) implementation, financials, SCM, and OIC integration services.',
+      'Oracle Fusion Cloud and Oracle E-Business Suite (EBS) implementation, financials, SCM and OIC integration services.',
     sections: [
       {
         component: 'cards',
         props: {
           title: 'Oracle ERP Implementation Modules',
-          subtitle: 'Proven modules configured to match your specific corporate operational charter.',
+          subtitle: 'The Oracle modules we implement, configured around how your business works.',
           columns: 3,
           cards: [
             {
@@ -660,12 +660,12 @@ const pages = {
             {
               icon: 'speed',
               title: 'EBS to Fusion Cloud Migration',
-              text: 'Fast-track transition frameworks with structured data extraction, schema validation, and automated rollback points.',
+              text: 'A planned move from EBS to Fusion Cloud, with structured data extraction, validation and rollback points.',
             },
             {
               icon: 'shield',
               title: 'Oracle Managed Support',
-              text: 'Continuous SLA-backed incident management, quarterly patch testing, performance tuning, and audit compliance.',
+              text: 'Incident handling under an agreed service level, patch testing, performance tuning and audit support.',
             },
           ],
         },
@@ -678,11 +678,11 @@ const pages = {
           items: [
             {
               question: 'How long does a typical Oracle Fusion Cloud implementation take?',
-              answer: 'Standard implementations range between 3 to 6 months depending on the number of modules, custom integrations, and data migration complexity. We provide phased rollouts to ensure business continuity.',
+              answer: 'Standard implementations range between 3 to 6 months depending on the number of modules, custom integrations, and data migration complexity. We can roll out in phases so day-to-day work carries on.',
             },
             {
               question: 'Can you integrate Oracle Cloud with our local bank and tax authority?',
-              answer: 'Yes. Our specialized middleware connectors seamlessly bridge Oracle ERP with local tax portals (FBR, ZATCA, Dubai FTA) and corporate banking hosts.',
+              answer: 'Yes. Our middleware connects Oracle ERP to the tax authorities (FBR, ZATCA, Dubai FTA) and to corporate banking channels.',
             },
           ],
         },
@@ -690,8 +690,8 @@ const pages = {
       {
         component: 'cta',
         props: {
-          title: 'Ready for Oracle ERP Excellence?',
-          text: 'Contact our Oracle certified principal architects to schedule a scoping session.',
+          title: 'Planning an Oracle ERP Project?',
+          text: 'Tell us which modules and systems are involved, and we will set up a scoping session.',
           actions: [{ label: 'Inquire About Oracle ERP', href: '/contact', style: 'primary' }],
         },
       },
@@ -701,13 +701,13 @@ const pages = {
   'services/custom-erp': {
     title: 'Custom ERP Software Development - OraDigitals',
     description:
-      'Tailor-made ERP software engineered from scratch for specialized manufacturing, distribution, and commercial operations.',
+      'ERP software built around your processes for manufacturing, distribution and trading businesses, with web and mobile access.',
     sections: [
       {
         component: 'cards',
         props: {
           title: 'Custom ERP Core Building Blocks',
-          subtitle: 'Select the precise modules your organization requires with unlimited scalability.',
+          subtitle: 'Choose the modules you need now and add more later.',
           columns: 3,
           cards: [
             { icon: 'building', title: 'Manufacturing & BOM', text: 'Bill of materials, shop floor tracking, machine capacity, and raw material allocations.' },
@@ -723,7 +723,7 @@ const pages = {
         component: 'cta',
         props: {
           title: 'Build Your Custom ERP With OraDigitals',
-          text: 'Own your source code, avoid per-seat licensing, and scale without software restrictions.',
+          text: 'You own the source code, with no per-user licence fees.',
           actions: [{ label: 'Discuss Your Requirements', href: '/contact', style: 'primary' }],
         },
       },
@@ -824,13 +824,13 @@ const pages = {
   'services/tax-e-invoicing/fbr-integration': {
     title: 'FBR Digital Invoicing & POS Integration - Pakistan - OraDigitals',
     description:
-      'Certified FBR digital invoicing and Point of Sale (POS) integration for Tier-1 retailers and corporate taxpayers across Pakistan.',
+      'FBR digital invoicing and Point of Sale (POS) integration for Tier-1 retailers and corporate taxpayers across Pakistan.',
     sections: [
       {
         component: 'cards',
         props: {
           title: 'FBR Integration Capabilities',
-          subtitle: 'Engineered for high-volume retail chains, distributors, and corporate filers.',
+          subtitle: 'For retail chains, distributors and corporate taxpayers.',
           columns: 3,
           cards: [
             { icon: 'code', title: 'Real-Time QR & FBR Invoice No', text: 'Generates authenticated FBR invoice numbers and verifiable QR codes in under 150 milliseconds.' },
@@ -862,8 +862,8 @@ const pages = {
       {
         component: 'cta',
         props: {
-          title: 'Achieve FBR Compliance in Days, Not Months',
-          text: 'Our team will audit your existing billing system and deploy the certified FBR integration layer.',
+          title: 'Connect Your Billing to FBR',
+          text: 'Our team will review your billing system and connect it to FBR digital invoicing.',
           actions: [{ label: 'Contact FBR Integration Specialists', href: '/contact', style: 'primary' }],
         },
       },
@@ -873,18 +873,18 @@ const pages = {
   'services/tax-e-invoicing/zatca-integration': {
     title: 'Saudi ZATCA E-Invoicing Phase 1 & 2 Integration - OraDigitals',
     description:
-      'Certified ZATCA Fatoora Phase 1 & Phase 2 integration for Saudi enterprises. XML UBL 2.1, cryptographic stamps, UUIDs, and clearance.',
+      'ZATCA Fatoora Phase 1 & Phase 2 integration for Saudi businesses: UBL 2.1 XML, cryptographic stamps, UUIDs and clearance.',
     sections: [
       {
         component: 'cards',
         props: {
-          title: 'ZATCA Phase 2 Engine Architecture',
+          title: 'ZATCA Phase 2 Integration',
           subtitle: 'Tested against thousands of real B2B and B2C transactions across Saudi Arabia.',
           columns: 3,
           cards: [
             { icon: 'lock', title: 'Cryptographic Stamp (CSID)', text: 'Automated Cryptographic Stamp Identifier generation, compliance checks, and secure private key vaulting.' },
             { icon: 'file', title: 'UBL 2.1 XML Generator', text: 'Converts invoice data from Oracle, SAP, or custom databases into fully compliant ZATCA XML schemas.' },
-            { icon: 'code', title: 'Sub-Second Clearance API', text: 'High-throughput clearance for standard tax invoices and reporting for simplified tax invoices.' },
+            { icon: 'code', title: 'Clearance & Reporting API', text: 'Clearance for standard tax invoices and reporting for simplified tax invoices.' },
             { icon: 'code', title: 'Phase 2 TLV QR Codes', text: 'Generates Base64 encoded TLV QR codes containing ECDSA digital signatures and invoice hashes.' },
             { icon: 'api', title: 'Hash Chaining', text: 'Ensures strict sequential invoice hashing preventing backdated entries or tamper violations.' },
             { icon: 'code', title: 'ZATCA Portal Onboarding', text: 'Complete technical assistance with OTP verification, production CSID issuance, and renewal.' },
@@ -894,8 +894,8 @@ const pages = {
       {
         component: 'cta',
         props: {
-          title: 'Comply with ZATCA Phase 2 Confidently',
-          text: 'Avoid severe non-compliance penalties with our battle-tested ZATCA Fatoora middleware.',
+          title: 'Get Ready for ZATCA Phase 2',
+          text: 'Tell us which system issues your invoices, and we will plan the ZATCA Fatoora integration.',
           actions: [{ label: 'Get Started with ZATCA Integration', href: '/contact', style: 'primary' }],
         },
       },
@@ -919,15 +919,15 @@ const pages = {
             { icon: 'building', title: 'Free Zone Qualification', text: 'Track qualifying vs non-qualifying revenue streams to safeguard 0% Free Zone tax status.' },
             { icon: 'speed', title: 'Upcoming UAE E-Invoicing', text: 'Early integration with the UAE National E-Invoicing Framework (Peppol based) for B2B and B2G billing.' },
             { icon: 'bank', title: 'Multi-Currency Conversion', text: 'Compliant Central Bank of UAE exchange rate feeds for multi-currency transactions.' },
-            { icon: 'file', title: 'FTA FAF Audit File', text: 'Generate one-click FTA Audit Files (FAF) for rapid compliance verification during tax authority inquiries.' },
+            { icon: 'file', title: 'FTA FAF Audit File', text: 'FTA Audit Files (FAF) generated from your books when the tax authority asks for them.' },
           ],
         },
       },
       {
         component: 'cta',
         props: {
-          title: 'Ensure 100% UAE Tax Compliance',
-          text: 'Speak with our Dubai enterprise tax technology team today.',
+          title: 'Prepare Your UAE VAT & Corporate Tax',
+          text: 'Talk to our UAE tax integration team about your VAT returns and corporate tax.',
           actions: [{ label: 'Book UAE Tax Consultation', href: '/contact', style: 'primary' }],
         },
       },
@@ -937,7 +937,7 @@ const pages = {
   'services/system-integration': {
     title: 'Enterprise System Integration & Middleware - OraDigitals',
     description:
-      'High-performance middleware, REST, SOAP, GraphQL, and event-driven architectures connecting ERPs, CRMs, and databases.',
+      'Middleware and REST, SOAP and GraphQL APIs that connect your ERP, CRM, databases, banks and couriers.',
     sections: [
       {
         component: 'cards',
@@ -954,24 +954,24 @@ const pages = {
       {
         component: 'cards',
         props: {
-          title: 'Enterprise Integration Vectors',
-          subtitle: 'Robust bridges for real-time synchronization and mission-critical workflows.',
+          title: 'Other Integrations We Build',
+          subtitle: 'Connections between your ERP and the other systems your business uses.',
           columns: 3,
           cards: [
             { icon: 'api', title: 'ERP to CRM Connectors', text: 'Bi-directional synchronization between Oracle/SAP and Salesforce, HubSpot, or Microsoft Dynamics.' },
-            { icon: 'code', title: 'Event-Driven Queues', text: 'Message brokers (RabbitMQ, Apache Kafka, AWS SQS) for high-throughput, asynchronous decoupled processing.' },
+            { icon: 'code', title: 'Event-Driven Queues', text: 'Message queues (RabbitMQ, Apache Kafka, AWS SQS) so busy periods are processed in order without overloading your systems.' },
             { icon: 'lock', title: 'Secure API Gateways', text: 'Rate limiting, OAuth2 authentication, payload encryption, and API lifecycle monitoring.' },
             { icon: 'refresh', title: 'ETL Data Pipelines', text: 'Scheduled and real-time extraction, transformation, and ingestion into corporate data warehouses.' },
-            { icon: 'api', title: 'Legacy Database Adapters', text: 'Modernize legacy AS400, FoxPro, or vintage Oracle/SQL Server setups without full software overhauls.' },
-            { icon: 'chart', title: 'Health & Telemetry Dashboards', text: 'Real-time observability into API latency, throughput, error rates, and automated alerts.' },
+            { icon: 'api', title: 'Legacy Database Adapters', text: 'Connect older AS400, FoxPro, Oracle or SQL Server systems without replacing them.' },
+            { icon: 'chart', title: 'Health & Telemetry Dashboards', text: 'Dashboards showing API response times, volumes and errors, with alerts when something fails.' },
           ],
         },
       },
       {
         component: 'cta',
         props: {
-          title: 'Connect Your Systems Seamlessly',
-          text: 'Eliminate manual double-entry and fragmented business data.',
+          title: 'Connect Your Systems',
+          text: 'Stop typing the same data into two systems. Tell us which systems need to share data.',
           actions: [{ label: 'Talk to an Integration Engineer', href: '/contact', style: 'primary' }],
         },
       },
@@ -1055,29 +1055,29 @@ const pages = {
   'services/ecommerce-solutions/shopify-solutions': {
     title: 'Shopify Plus Solutions & Custom Apps - OraDigitals',
     description:
-      'Custom private Shopify Plus apps, bi-directional ERP synchronization, custom checkouts, and high-volume B2B e-commerce architectures.',
+      'Custom Shopify Plus apps, two-way ERP sync, checkout extensions and B2B wholesale setups for busy online stores.',
     sections: [
       {
         component: 'cards',
         props: {
           title: 'Shopify Plus Capabilities',
-          subtitle: 'Built for enterprise retail merchants pushing thousands of daily orders.',
+          subtitle: 'For retailers and wholesalers with large catalogues and busy order days.',
           columns: 3,
           cards: [
-            { icon: 'shopping', title: 'Custom Private Shopify Apps', text: 'Tailored backend applications built with Node.js and GraphQL for specialized business logic.' },
+            { icon: 'shopping', title: 'Custom Private Shopify Apps', text: 'Backend apps built with Node.js and GraphQL for business rules Shopify does not cover out of the box.' },
             { icon: 'refresh', title: 'Oracle / SAP Inventory Sync', text: 'Live multi-location stock synchronization preventing overselling across retail and online channels.' },
             { icon: 'bank', title: 'Custom Checkout Extensions', text: 'Custom validation rules, custom payment options, and tax calculation rules at checkout.' },
             { icon: 'building', title: 'Shopify B2B & Wholesale', text: 'Tiered wholesale pricing, customer credit limits, automated purchase order creation, and tax exempt setups.' },
             { icon: 'layers', title: 'Fulfillment & Logistics Sync', text: 'Automated order dispatching directly to warehouse management systems and courier APIs.' },
-            { icon: 'code', title: 'High-Speed Theme Optimization', text: 'Sub-second page speeds, Web Vitals optimization, and responsive mobile storefront UX.' },
+            { icon: 'code', title: 'Theme Speed Work', text: 'Faster page loads, Core Web Vitals fixes and a responsive mobile storefront.' },
           ],
         },
       },
       {
         component: 'cta',
         props: {
-          title: 'Elevate Your Shopify Storefront Today',
-          text: 'Let our certified Shopify Plus developers scale your e-commerce operations.',
+          title: 'Planning a Shopify Plus Project?',
+          text: 'Tell us about your store and the systems behind it, and our Shopify team will plan the work.',
           actions: [{ label: 'Start Shopify Project', href: '/contact', style: 'primary' }],
         },
       },
@@ -1109,9 +1109,9 @@ const pages = {
           subtitle: 'Whichever platform you choose.',
           columns: 3,
           cards: [
-            { icon: 'code', title: 'Mobile-First Conversion UX', text: 'Smooth, frictionless checkout journeys optimized for mobile buyers.' },
+            { icon: 'code', title: 'Mobile-First Checkout', text: 'A short, simple checkout designed for buyers on phones.' },
             { icon: 'speed', title: 'Fast Storefronts', text: 'Optimised themes, images and queries for quick page loads and good Core Web Vitals.' },
-            { icon: 'lock', title: 'PCI-DSS Security Compliance', text: 'Enterprise security standards protecting sensitive customer and payment transactions.' },
+            { icon: 'lock', title: 'Security Basics', text: 'HTTPS, regular platform updates and limited admin access on every store we build.' },
             { icon: 'bank', title: 'Payment Gateways', text: 'Visa, Mastercard, Stripe, Paymob, 2Checkout and local payment gateways.' },
             { icon: 'chart', title: 'Real-Time Inventory', text: 'One stock view across online stores, POS counters and warehouses.' },
             { icon: 'layers', title: 'Headless When You Need It', text: 'Decoupled frontends on modern web frameworks, connected to the commerce platform through its APIs.' },
@@ -1121,8 +1121,8 @@ const pages = {
       {
         component: 'cta',
         props: {
-          title: 'Launch a High-Performance E-Commerce Store',
-          text: 'Contact our e-commerce engineers to discuss your platform requirements.',
+          title: 'Planning an Online Store?',
+          text: 'Tell us what you sell and which systems you use, and we will suggest the right platform.',
           actions: [{ label: 'Get in Touch', href: '/contact', style: 'primary' }],
         },
       },
@@ -1178,7 +1178,7 @@ const pages = {
             { icon: 'truck', title: 'Courier Booking & Tracking', text: 'Courier booked, label printed and tracking sent to the customer as soon as an order is packed.' },
             { icon: 'tax', title: 'Tax E-Invoicing', text: 'An FBR digital invoice for every online order, issued from the same flow.' },
             { icon: 'users', title: 'Customer Messaging', text: 'Order confirmations and delivery updates sent to customers by WhatsApp, SMS or email.' },
-            { icon: 'chart', title: 'One Stock View', text: 'Unified inventory visibility across online stores, physical POS counters, and warehouses.' },
+            { icon: 'chart', title: 'One Stock View', text: 'One stock figure across online stores, POS counters and warehouses.' },
           ],
         },
       },
@@ -1201,13 +1201,13 @@ const pages = {
       {
         component: 'cards',
         props: {
-          title: 'Banking Integration Vectors',
-          subtitle: 'Connecting corporate finance departments with leading regional and international banks.',
+          title: 'Bank Integration Features',
+          subtitle: 'Connecting your ERP and finance team to your banks.',
           columns: 3,
           cards: [
             { icon: 'bank', title: 'Host-to-Host (H2H) SFTP/API', text: 'Encrypted direct channels for automated bulk vendor payments, utility payments, and payroll transfers.' },
             { icon: 'file', title: 'MT940 / CAMT.053 Statement Parsing', text: 'Automated ingestion and reconciliation of electronic bank statements directly into your general ledger.' },
-            { icon: 'code', title: 'Raast & 1Link Instant Transfers', text: 'Real-time payment rails connectivity for instantaneous round-the-clock Pakistani banking settlements.' },
+            { icon: 'code', title: 'Raast & 1Link Instant Transfers', text: 'Raast and 1Link instant transfers between Pakistani bank accounts, started from your ERP.' },
             { icon: 'bank', title: 'Multi-Gateway Reconciliation', text: 'Consolidate multiple payment gateways into unified accounting journals with automatic fee deductions.' },
             { icon: 'lock', title: 'Dual-Approval Security Workflows', text: 'Enforce maker-checker authorization protocols before payment instructions leave your ERP.' },
             { icon: 'building', title: 'GCC Banking Connectors', text: 'Integrations with Emirates NBD, FAB, Al Rajhi, and regional GCC banking institutions.' },
@@ -1217,8 +1217,8 @@ const pages = {
       {
         component: 'cta',
         props: {
-          title: 'Automate Corporate Cash Management Today',
-          text: 'Our financial integration architects will guide you through bank API compliance and security.',
+          title: 'Connect Your ERP to Your Bank',
+          text: 'Tell us which banks you use, and we will plan the connection, approvals and security with you.',
           actions: [{ label: 'Schedule Banking Call', href: '/contact', style: 'primary' }],
         },
       },
@@ -1228,20 +1228,20 @@ const pages = {
   'services/system-integration/courier-integration': {
     title: 'Automated Courier & Logistics Integration - OraDigitals',
     description:
-      'Seamless courier dispatch middleware for TCS, Leopard, Trax, DHL, FedEx, and Aramex with automated CN generation and live tracking.',
+      'Courier booking middleware for TCS, Leopard, Trax, DHL, FedEx and Aramex, with automatic CN generation and live tracking.',
     sections: [
       {
         component: 'cards',
         props: {
           title: 'Courier Integration Features',
-          subtitle: 'Proven connectors for leading local and international logistics providers.',
+          subtitle: 'Connections to local and international courier companies.',
           columns: 3,
           cards: [
             { icon: 'truck', title: 'Multi-Carrier Routing Engine', text: 'Automatically assign orders to TCS, Leopard, Trax, DHL, or FedEx based on cheapest rate or fastest delivery route.' },
             { icon: 'file', title: 'Automated Label Printing', text: 'One-click thermal shipping label and consignment note (CN) generation directly from the warehouse pack screen.' },
             { icon: 'api', title: 'Real-Time Tracking Webhooks', text: 'Automate delivery notifications to customers via SMS and email as courier status updates.' },
             { icon: 'bank', title: 'COD Cash Reconciliation', text: 'Reconcile Cash-on-Delivery collections and courier bank deposits against outstanding receivables.' },
-            { icon: 'refresh', title: 'Reverse Logistics & Returns', text: 'Automate return merchandise authorizations (RMA) and reverse shipment bookings seamlessly.' },
+            { icon: 'refresh', title: 'Reverse Logistics & Returns', text: 'Return requests (RMA) and return pickups booked automatically.' },
             { icon: 'chart', title: 'Delivery Performance Analytics', text: 'Measure courier SLA compliance, transit durations, and return-to-origin (RTO) ratios across carriers.' },
           ],
         },
@@ -1249,8 +1249,8 @@ const pages = {
       {
         component: 'cta',
         props: {
-          title: 'Streamline Your Logistics Today',
-          text: 'Connect your ERP and e-commerce stores with all your courier partners in hours.',
+          title: 'Connect Your Couriers',
+          text: 'Tell us which couriers you use, and we will connect them to your ERP or online store.',
           actions: [{ label: 'Integrate Couriers Now', href: '/contact', style: 'primary' }],
         },
       },
@@ -1260,16 +1260,16 @@ const pages = {
   'services/oracle-apex': {
     title: 'Oracle APEX Application Development - OraDigitals',
     description:
-      'Rapid low-code enterprise database applications built natively on Oracle Database with enterprise-grade security and scale.',
+      'Low-code business applications, portals and dashboards built on Oracle Database with Oracle APEX.',
     sections: [
       {
         component: 'cards',
         props: {
           title: 'Oracle APEX Solution Areas',
-          subtitle: 'Accelerating enterprise software delivery without compromising robustness.',
+          subtitle: 'What we build with Oracle APEX.',
           columns: 3,
           cards: [
-            { icon: 'code', title: 'Legacy Modernization', text: 'Modernize legacy Oracle Forms, Reports, or desktop MS Access systems into slick modern web portals.' },
+            { icon: 'code', title: 'Legacy Modernization', text: 'Oracle Forms, Reports and MS Access systems rebuilt as web applications.' },
             { icon: 'chart', title: 'Executive Data Portals', text: 'Interactive grids, faceted search, Gantt charts, and drill-down KPI dashboards over millions of records.' },
             { icon: 'code', title: 'Progressive Web Apps (PWA)', text: 'Installable responsive mobile applications with camera barcode scanning and offline capability.' },
             { icon: 'api', title: 'Oracle ERP Extensions', text: 'Extend Oracle Fusion Cloud or EBS functionality with custom APEX pages without modifying core code.' },
@@ -1281,8 +1281,8 @@ const pages = {
       {
         component: 'cta',
         props: {
-          title: 'Build Faster With Oracle APEX',
-          text: 'Schedule a discovery session with our Oracle APEX certified development team.',
+          title: 'Planning an Oracle APEX App?',
+          text: 'Book a discovery session with our Oracle APEX team.',
           actions: [{ label: 'Get Started with APEX', href: '/contact', style: 'primary' }],
         },
       },
@@ -1292,29 +1292,29 @@ const pages = {
   'services/data-analytics': {
     title: 'Data Analytics & Business Intelligence - OraDigitals',
     description:
-      'Transform corporate raw transactional data into executive KPI dashboards, automated financial pipelines, and predictive insights.',
+      'Power BI dashboards, data warehouses and automated reports built from your ERP, POS and sales data.',
     sections: [
       {
         component: 'cards',
         props: {
-          title: 'Analytics Architecture Offerings',
-          subtitle: 'From data ingestion to predictive machine learning algorithms.',
+          title: 'Data & Reporting Services',
+          subtitle: 'From collecting the data to the reports your managers read.',
           columns: 3,
           cards: [
             { icon: 'chart', title: 'Interactive Power BI Dashboards', text: 'Executive KPI scorecards, sales velocity charts, and financial profitability breakdowns.' },
             { icon: 'database', title: 'Cloud Data Warehousing', text: 'Snowflake, Google BigQuery, and Oracle Autonomous Data Warehouse modeling for speed.' },
-            { icon: 'refresh', title: 'Automated ETL/ELT Pipelines', text: 'Scheduled automated extraction from ERPs, POS machines, and advertising channels with zero manual cleanup.' },
+            { icon: 'refresh', title: 'Automated ETL/ELT Pipelines', text: 'Scheduled automated extraction from ERPs, POS machines, and advertising channels, so reports no longer need manual cleanup.' },
             { icon: 'chart', title: 'Inventory Demand Forecasting', text: 'Predictive models forecasting inventory replenishment needs based on seasonality and sales trends.' },
             { icon: 'search', title: 'Financial Audit & Variance Reports', text: 'Automated detection of transactional anomalies, budget variances, and margin leakages.' },
-            { icon: 'shield', title: 'Data Governance & Compliance', text: 'GDPR, SOC2, and regional corporate data compliance ensuring secure role-based metric access.' },
+            { icon: 'shield', title: 'Access Control', text: 'Role-based access, so each person sees only the figures they are allowed to see.' },
           ],
         },
       },
       {
         component: 'cta',
         props: {
-          title: 'Unlock Your Enterprise Data Potential',
-          text: 'Contact our data engineering team to design your corporate analytics architecture.',
+          title: 'Turn Your ERP Data into Reports',
+          text: 'Tell us which reports you need and where the data is kept, and we will plan the dashboards.',
           actions: [{ label: 'Consult Analytics Team', href: '/contact', style: 'primary' }],
         },
       },
@@ -1331,11 +1331,11 @@ const pages = {
         component: 'cards',
         props: {
           title: 'All Enterprise Services',
-          subtitle: 'Select any service to view full technical specifications and architectures.',
+          subtitle: 'Choose a service to see what it covers.',
           columns: 3,
           cards: [
-            { icon: 'oracle', title: 'Oracle ERP Implementation', subtitle: 'Fusion Cloud & EBS', text: 'Certified implementation and managed services for Oracle Cloud Financials, SCM, and OIC.', link: { href: '/services/oracle-erp', label: 'Explore Oracle ERP' } },
-            { icon: 'layers', title: 'Custom ERP Solutions', subtitle: 'Bespoke Architecture', text: 'Modular ERP systems engineered around your exact manufacturing and supply chain logic.', link: { href: '/services/custom-erp', label: 'Explore Custom ERP' } },
+            { icon: 'oracle', title: 'Oracle ERP Implementation', subtitle: 'Fusion Cloud & EBS', text: 'Implementation and managed services for Oracle Cloud Financials, SCM and OIC.', link: { href: '/services/oracle-erp', label: 'Explore Oracle ERP' } },
+            { icon: 'layers', title: 'Custom ERP Solutions', subtitle: 'Built Around Your Operation', text: 'ERP modules built around your manufacturing, inventory and sales processes.', link: { href: '/services/custom-erp', label: 'Explore Custom ERP' } },
             { icon: 'mobile', title: 'App Development', subtitle: 'Flutter, APEX, JavaFX & Spring Boot', text: 'Mobile, web and desktop apps on Java Spring Boot APIs, connected to your ERP and business systems.', link: { href: '/services/app-development', label: 'Explore App Development' } },
             {
               icon: 'tax',
@@ -1353,7 +1353,7 @@ const pages = {
               icon: 'api',
               title: 'System Integration',
               subtitle: 'Middleware, Banks & Couriers',
-              text: 'Connect ERPs, CRMs, banks, couriers and third-party services with high-throughput middleware.',
+              text: 'ERPs, CRMs, banks, couriers and other services connected through middleware and APIs.',
               list: [
                 { label: 'Bank API Integration', href: '/services/system-integration/bank-integration' },
                 { label: 'Courier & Logistics Integration', href: '/services/system-integration/courier-integration' },
@@ -1372,7 +1372,7 @@ const pages = {
               ],
               link: { href: '/services/ecommerce-solutions', label: 'Explore E-Commerce' },
             },
-            { icon: 'code', title: 'Oracle APEX Applications', subtitle: 'Low-Code Fast Data Apps', text: 'Rapid enterprise database applications built natively on Oracle Database.', link: { href: '/services/oracle-apex', label: 'Explore Oracle APEX' } },
+            { icon: 'code', title: 'Oracle APEX Applications', subtitle: 'Low-Code Web Apps', text: 'Business web apps, portals and dashboards built on Oracle Database.', link: { href: '/services/oracle-apex', label: 'Explore Oracle APEX' } },
             { icon: 'refresh', title: 'System Upgrade & Migration', subtitle: 'Upgrades & Data Migration', text: 'Oracle EBS and database upgrades, patching, and moving legacy systems and data to new platforms.', link: { href: '/services/system-upgrade-migration', label: 'Explore Upgrade & Migration' } },
             { icon: 'chart', title: 'Data Analytics & BI', subtitle: 'Power BI & Pipelines', text: 'Cloud data warehousing, executive KPI dashboards, and automated variance reporting.', link: { href: '/services/data-analytics', label: 'Explore Data Analytics' } },
           ],
@@ -1389,8 +1389,8 @@ const pages = {
       {
         component: 'cta',
         props: {
-          title: 'Need a Custom Multi-Service Solution?',
-          text: 'Our solution architects will craft a unified project proposal spanning all required systems.',
+          title: 'Need More Than One Service?',
+          text: 'Tell us about the whole project, and we will send one proposal covering every system involved.',
           actions: [{ label: 'Contact Us Now', href: '/contact', style: 'primary' }],
         },
       },
@@ -1425,16 +1425,16 @@ const pages = {
         component: 'split',
         props: {
           badge: 'Company Culture & Mission',
-          title: 'Built on Deep Technical Discipline',
-          subtitle: 'Transparent operations, strict regulatory compliance, and clean engineering.',
+          title: 'How We Work',
+          subtitle: 'A registered Pakistani company with its engineering team in Okara.',
           text: 'We are registered with SECP (Corporate ID: 0298255), FBR (G905514), and PRA. Our team brings decades of combined experience in database internals, fiscal security, and cloud infrastructure.',
           image: '/public/images/about-team-office.jpg',
           imageAlt: 'The OraDigitals team at work in the Okara office',
           list: [
-            '100% compliant with SECP, FBR, and regional tax authorities',
-            'Deep Oracle Database, APEX, and OIC architectural specializations',
-            'Zero tolerance for system downtime or regulatory data discrepancies',
-            'Structured internship and mentorship programs developing top national talent',
+            'Registered with SECP, FBR, PRA and PSEB',
+            'Specialists in Oracle Database, Oracle APEX and Oracle Integration Cloud (OIC)',
+            'Integrations built to keep ERP, tax and bank records in step',
+            'An internship programme that trains new engineers on real projects',
           ],
         },
       },
@@ -1445,8 +1445,8 @@ const pages = {
           items: [
             { year: '2021', title: 'Company Inception', text: 'Started with specialized Oracle Database consulting and custom desktop utilities.' },
             { year: '2023', title: 'SECP Incorporation', text: 'Incorporated as ORADIGITALS (PRIVATE) LIMITED, formalizing regional compliance practices.' },
-            { year: '2024', title: 'FBR & ZATCA Engines', text: 'Launched certified digital invoicing connectors for Pakistani and Saudi tax authorities.' },
-            { year: '2026', title: 'UAE Expansion & Full Service Catalog', text: 'Established Dubai FTA practice and a comprehensive enterprise service catalog.' },
+            { year: '2024', title: 'FBR & ZATCA Engines', text: 'Launched digital invoicing connectors for the Pakistani and Saudi tax authorities.' },
+            { year: '2026', title: 'UAE Expansion & Full Service Catalog', text: 'Began UAE Federal Tax Authority work and grew the range to nine services.' },
           ],
         },
       },
@@ -1460,8 +1460,8 @@ const pages = {
       {
         component: 'cta',
         props: {
-          title: 'Partner with a Proven Enterprise Team',
-          text: 'Let us build resilient software foundations for your organization.',
+          title: 'Work With Us',
+          text: 'Tell us about your project, and we will explain how we would approach it.',
           actions: [{ label: 'Get in Touch', href: '/contact', style: 'primary' }],
         },
       },
@@ -1472,7 +1472,7 @@ const pages = {
   team: {
     title: 'Our Team & Leadership - OraDigitals',
     description:
-      'Meet the experienced enterprise architects, ERP consultants, and software engineers behind OraDigitals.',
+      'Meet the ERP consultants and Oracle, OIC and software developers behind OraDigitals.',
     sections: [
       {
         component: 'leader-profile',
@@ -1494,25 +1494,25 @@ const pages = {
       {
         component: 'split',
         props: {
-          badge: 'Consulting Excellence',
-          title: 'Collaborative, Cross-Disciplinary Delivery',
-          subtitle: 'Working as an extension of your internal executive team.',
-          text: 'Our senior consultants work directly with your CFOs, CIOs, and IT directors to ensure business continuity, regulatory compliance, and rapid software delivery.',
+          badge: 'How We Work With You',
+          title: 'One Team From Scoping to Support',
+          subtitle: 'Working directly with your finance and IT teams.',
+          text: 'Our consultants work directly with your finance managers and IT team, from the first requirements to support after go-live.',
           image: '/public/images/team-at-work.jpg',
           imageAlt: 'OraDigitals consultants and engineers working together',
           list: [
-            'Principal Oracle Cloud & Database Architects',
-            'Tax & Fiscalization Specialists for FBR, ZATCA & FTA',
+            'Oracle EBS, Fusion Cloud and database specialists',
+            'FBR, ZATCA and UAE FTA integration developers',
             'Full-Stack Engineers (Node.js, Express, React, Java, Python)',
-            '24/7 Enterprise Support & DevOps Team',
+            'Support and DevOps after go-live',
           ],
         },
       },
       {
         component: 'cta',
         props: {
-          title: 'Work With Our Experts',
-          text: 'Schedule an initial discovery consultation with our technical leadership.',
+          title: 'Talk to Our Team',
+          text: 'Book a first call with our team to talk through your project.',
           actions: [{ label: 'Schedule Consultation', href: '/contact', style: 'primary' }],
         },
       },
@@ -1523,14 +1523,14 @@ const pages = {
   life: {
     title: 'Life at OraDigitals - Culture, Workplace & Growth',
     description:
-      'Discover life at OraDigitals: an environment of high engineering standards, continuous learning, and supportive culture.',
+      'Life at OraDigitals: our office in Okara, how the team learns together, and our team dinners and trips.',
     sections: [
       {
         component: 'split',
         props: {
           badge: 'Modern Workspace',
-          title: 'World-Class Working Environment',
-          subtitle: 'Ergonomic, distraction-free workspaces designed for deep technical focus.',
+          title: 'Our Office in Okara',
+          subtitle: 'A quiet office where the whole team works together.',
           text: 'Our offices feature high-speed fiber connectivity, dual-monitor workstations, comfortable collaborative break-out areas, and an open-door policy with leadership.',
           image: '/public/images/office-workspace.jpg',
           imageAlt: 'The OraDigitals office in Okara',
@@ -1562,8 +1562,8 @@ const pages = {
       {
         component: 'cta',
         props: {
-          title: 'Ready to Build Your Career With Us?',
-          text: 'Explore our open opportunities or apply for our competitive internship program.',
+          title: 'Want to Work With Us?',
+          text: 'See our open roles or apply for the internship programme.',
           actions: [
             { label: 'View Open Jobs', href: '/career', style: 'primary' },
             { label: 'Apply for Internship', href: '/career/internship', style: 'outline' },
@@ -1577,7 +1577,7 @@ const pages = {
   'career/internship': {
     title: 'Software Engineering Internship Program - OraDigitals',
     description:
-      'Accelerate your technology career with hands-on mentorship on enterprise ERP, Node.js, Oracle Database, and real customer deployments.',
+      'A hands-on internship in ERP, Node.js and Oracle Database work, mentored by our engineers on real client projects.',
     sections: [
       {
         component: 'split',
@@ -1603,7 +1603,7 @@ const pages = {
           subtitle: 'Core competencies developed during the 3-month paid internship.',
           columns: 3,
           cards: [
-            { icon: 'code', title: 'Backend & API Engineering', text: 'Building robust, resilient RESTful microservices and Webhook handlers in Node.js and Express.' },
+            { icon: 'code', title: 'Backend & API Engineering', text: 'Building REST APIs and webhook handlers in Node.js and Express.' },
             { icon: 'database', title: 'Database Internals', text: 'Relational database schema design, indexing, performance tuning, and PL/SQL procedures in Oracle.' },
             { icon: 'lock', title: 'Security & Encryption', text: 'Cryptographic hashing, digital signatures (ECDSA/RSA), and secure token authentication.' },
           ],
@@ -1634,7 +1634,7 @@ const pages = {
   // CAREER PAGE
   career: {
     title: 'Career Opportunities - OraDigitals',
-    description: 'Explore exciting career opportunities in enterprise ERP, backend engineering, and compliance systems.',
+    description: 'Open roles at OraDigitals in Oracle ERP consulting, backend engineering and Oracle APEX development, in Okara or hybrid.',
     sections: [
       {
         component: 'jobs',
@@ -1660,7 +1660,7 @@ const pages = {
               department: 'Software Engineering',
               location: 'Okara / Hybrid',
               type: 'Full-time',
-              description: 'Architect high-throughput fiscal middleware for FBR, ZATCA, and UAE FTA tax clearance.',
+              description: 'Build and maintain the middleware that sends invoices to FBR, ZATCA and the UAE FTA.',
               requirements: [
                 'Proficiency in Node.js, Express, TypeScript, and REST/SOAP APIs',
                 'Experience with cryptographic algorithms (SHA256, ECDSA) is a plus',
@@ -1672,7 +1672,7 @@ const pages = {
               department: 'Database Applications',
               location: 'Okara / Remote',
               type: 'Full-time',
-              description: 'Develop rapid, data-dense enterprise applications with Oracle APEX and PL/SQL.',
+              description: 'Build business applications and dashboards with Oracle APEX and PL/SQL.',
               requirements: [
                 'Solid experience writing complex SQL and PL/SQL packages',
                 'Proven portfolio of deployed Oracle APEX applications',
@@ -1706,7 +1706,7 @@ const pages = {
   // CLIENTS PAGE
   customers: {
     title: 'Our Clients & Success Stories - OraDigitals',
-    description: 'Trusted by manufacturing, e-commerce, logistics, real estate, software and investment companies in Pakistan, the UAE and beyond.',
+    description: 'Our customers in manufacturing, e-commerce, logistics, real estate, software and investment, in Pakistan, the UAE and beyond.',
     sections: [
       {
         component: 'customers',
@@ -1722,8 +1722,8 @@ const pages = {
         component: 'case-studies',
         props: {
           badge: 'Featured Success Stories',
-          title: 'Detailed Implementation Case Studies',
-          subtitle: 'Read in-depth technical breakdowns of enterprise transformations delivered by our engineering teams.',
+          title: 'Case Studies',
+          subtitle: 'What we built for these clients, how it works, and what changed.',
           categories: [
             { key: 'all', label: 'All Case Studies' },
             { key: 'erp', label: 'Oracle ERP & SCM' },
@@ -1732,9 +1732,9 @@ const pages = {
           ],
           items: caseStudyCards(),
           footerCta: {
-            title: 'Want similar transformation results for your enterprise?',
-            text: 'Connect with our systems architects to design an integration blueprint tailored to your stack.',
-            buttonLabel: 'Book Solution Workshop',
+            title: 'Have a similar project?',
+            text: 'Tell us about your systems, and we will suggest how to connect them.',
+            buttonLabel: 'Book a Consultation',
             href: '/contact',
           },
         },
@@ -1750,8 +1750,8 @@ const pages = {
       {
         component: 'cta',
         props: {
-          title: 'Join Our Satisfied Enterprise Clients',
-          text: 'Let us modernize your business operations with proven software architectures.',
+          title: 'Start a Project With Us',
+          text: 'Tell us what you need, and we will plan it with you.',
           actions: [{ label: 'Schedule Consultation', href: '/contact', style: 'primary' }],
         },
       },
@@ -1760,7 +1760,7 @@ const pages = {
 
   // DEDICATED FULL CASE STUDIES PAGE
   'customers/case-studies': {
-    title: 'Enterprise Case Studies & Transformations - OraDigitals',
+    title: 'Case Studies: Oracle ERP, E-Commerce & Tax - OraDigitals',
     description: 'Full case studies of Oracle ERP, e-commerce, courier logistics and UAE tax automation projects in Pakistan and the UAE.',
     sections: [
       {
@@ -1768,8 +1768,8 @@ const pages = {
         props: {
           compact: false,
           badge: 'Complete Implementation Deep-Dives',
-          title: 'Full Technical Case Studies & Client Stories',
-          subtitle: 'Detailed breakdowns of technical challenges, system architectures, deliverables, and quantitative ROI metrics.',
+          title: 'Client Projects in Detail',
+          subtitle: 'The problem, what we built, the technology used and the outcome, for each project.',
           categories: [
             { key: 'all', label: 'All Case Studies' },
             { key: 'erp', label: 'Oracle ERP & SCM' },
@@ -1778,9 +1778,9 @@ const pages = {
           ],
           items: caseStudyCards(),
           footerCta: {
-            title: 'Have a complex integration or compliance challenge?',
-            text: 'Our senior solution architects can analyze your ecosystem and design a custom deployment roadmap.',
-            buttonLabel: 'Schedule Architecture Audit',
+            title: 'Have an integration or compliance problem?',
+            text: 'Tell us about your systems, and we will suggest a plan.',
+            buttonLabel: 'Book a Consultation',
             href: '/contact',
           },
         },
@@ -1796,9 +1796,9 @@ const pages = {
       {
         component: 'cta',
         props: {
-          title: 'Ready to Modernize Your Enterprise Infrastructure?',
-          text: 'Speak with our enterprise architects today for a detailed system audit and compliance roadmap.',
-          actions: [{ label: 'Book Solution Workshop', href: '/contact', style: 'primary' }],
+          title: 'Tell Us What You Need to Connect',
+          text: 'Book a call with our team. We will look at the systems you use today and suggest a plan for your ERP, tax and integration work.',
+          actions: [{ label: 'Book a Consultation', href: '/contact', style: 'primary' }],
         },
       },
     ],
@@ -1821,8 +1821,8 @@ const pages = {
       {
         component: 'cta',
         props: {
-          title: 'Need a Custom Commercial Utility?',
-          text: 'Our product engineering division can develop custom desktop or server software for your workflow.',
+          title: 'Need Custom Software?',
+          text: 'We can also build custom desktop or server software for your workflow.',
           actions: [{ label: 'Discuss Custom Product', href: '/contact', style: 'primary' }],
         },
       },
@@ -1853,7 +1853,7 @@ const pages = {
             `Authorized Verification Portal: ${site.secpVerificationLink}`,
           ],
           sideTitle: 'Corporate Governance Commitment',
-          sideText: 'We enforce zero-compromise data privacy, non-disclosure agreements (NDAs) for all client data, and annual third-party financial audits.',
+          sideText: 'We sign non-disclosure agreements (NDAs) covering client data, and our accounts are audited by a third party every year.',
         },
       },
       {
