@@ -79,6 +79,8 @@ const clientReviews = [
   },
   {
     author: 'Ann',
+    // Large featured review on the Home page (owner, 1 Dec 2026)
+    featured: true,
     quote: 'Faisal and his team went above and beyond to provide what I wanted. The communication was great, and they did accommodate a lot of revisions. I will work with Faisal again and again and again. Thank you!',
     rating: 5,
   },

@@ -1,7 +1,10 @@
 <%# Reviews (Home): one large featured quote beside a column of smaller review cards. With three or more cards
     the column scrolls on its own (CSS, paused on hover, off when the visitor prefers reduced motion). %>
 <%
-  const [featured, ...others] = props.items || []
+  // The review marked `featured: true` gets the large card (the first one if none is marked)
+  const allItems = props.items || []
+  const featured = allItems.find((item) => item.featured) || allItems[0]
+  const others = allItems.filter((item) => item !== featured)
   const scrolling = others.length >= 3
   const sideCards = (copy) => others.map((item) => ({ item, copy }))
 %>
