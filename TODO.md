@@ -148,11 +148,15 @@ Phones, tablets and desktops (320–1920 px) all work without sideways scrolling
 
 ## 6. Code and repository housekeeping
 
+- [ ] **[You] The GitHub repository is public** (checked 1 Dec) — anyone can read the code, this TODO list (internal notes about clients, claims and the address) and the full history. Nothing secret was found in it (no passwords, keys or form submissions, in any commit), but making it **private** is recommended: GitHub → the repository → Settings → General → Danger Zone → Change visibility.
+- [ ] **[You] Personal email in commits** — 23 commits list a personal Gmail address as the author, visible to anyone who can see the repository. For future commits, use GitHub's private address: run `git config user.email "133050868+MuhammadQaiser1921@users.noreply.github.com"` in the project folder (and turn on GitHub → Settings → Emails → "Keep my email addresses private"). Removing it from the existing commits means rewriting history; making the repository private is the simpler fix.
 - [ ] **[You] `scratch/` folder** — scripts that scraped client websites plus the downloaded HTML. It is now left out of git; delete the folder when you no longer need it.
 
 ---
 
 ## Done
+
+- [x] **Code check** (1 Dec) — no passwords, API keys or private keys in the code or anywhere in the git history; no `.env` or submissions file ever committed; email settings come only from the server environment; form submissions store only the fields filled in (no IP address) and are never served by the website. `.gitignore` now also covers `.env` (it only covered `.env.local` files), so a future file with the SMTP password cannot be committed by mistake. Duplicate code removed: the case-study card styles were written twice in `express.css`; 129 declarations that the second copy overrode were deleted (194 lines), checked to change nothing on screen (every element on 9 pages at 3 widths compared before and after); the case-study filter list is defined once. Test emails use reserved example domains.
 
 - [x] **Company logo** (1 Dec, your file) — your logo, with the "CONSULTANT" line taken out at your request and "ORADIGITALS" centred on the symbol (letters and size unchanged), is kept in `public/images/logo/`. The header and footer keep the orange-and-white "ORADIGITALS" text (your choice, 1 Dec: no logo there). The symbol was redrawn as a sharp vector (`public/images/logo/oradigitals-mark.svg`, checked against your file) and is now the browser tab icon, the phone home-screen and app icons, and the logo Google reads; the share pictures for WhatsApp / LinkedIn carry the full logo. Files: `public/images/logo/`: white and navy versions of the logo, the original with "CONSULTANT" (`oradigitals-logo-consultant*.png`, not used on the site), and the symbol as SVG. A vector (SVG / AI / PDF) original of the full logo from your designer would make the wordmark sharper still.
 

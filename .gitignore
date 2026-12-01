@@ -24,8 +24,10 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# local env files
-.env*.local
+# local env files (server settings such as the SMTP password must never be committed)
+.env
+.env.*
+!.env.example
 
 # vercel
 .vercel

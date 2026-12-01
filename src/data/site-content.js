@@ -91,6 +91,14 @@ const clientReviews = [
   },
 ]
 
+// Filter buttons above the case study cards (Customers and Case Studies pages)
+const caseStudyCategories = [
+  { key: 'all', label: 'All Case Studies' },
+  { key: 'erp', label: 'Oracle ERP & SCM' },
+  { key: 'commerce', label: 'Commerce & Logistics' },
+  { key: 'fintech', label: 'FinTech & Corporate Tax' },
+]
+
 function clientTestimonials() {
   return clientReviews
 }
@@ -1698,12 +1706,7 @@ const pages = {
           badge: 'Featured Success Stories',
           title: 'Case Studies',
           subtitle: 'What we built for these clients, how it works, and what changed.',
-          categories: [
-            { key: 'all', label: 'All Case Studies' },
-            { key: 'erp', label: 'Oracle ERP & SCM' },
-            { key: 'commerce', label: 'Commerce & Logistics' },
-            { key: 'fintech', label: 'FinTech & Corporate Tax' },
-          ],
+          categories: caseStudyCategories,
           items: caseStudyCards(),
           footerCta: {
             title: 'Have a similar project?',
@@ -1744,12 +1747,7 @@ const pages = {
           badge: 'Complete Implementation Deep-Dives',
           title: 'Client Projects in Detail',
           subtitle: 'The problem, what we built, the technology used and the outcome, for each project.',
-          categories: [
-            { key: 'all', label: 'All Case Studies' },
-            { key: 'erp', label: 'Oracle ERP & SCM' },
-            { key: 'commerce', label: 'Commerce & Logistics' },
-            { key: 'fintech', label: 'FinTech & Corporate Tax' },
-          ],
+          categories: caseStudyCategories,
           items: caseStudyCards(),
           footerCta: {
             title: 'Have an integration or compliance problem?',

@@ -222,14 +222,14 @@ const testCases = [
   {
     path: '/api/contact',
     method: 'POST',
-    body: JSON.stringify({ name: 'Enterprise Lead', email: 'lead@enterprise.com', service: 'Oracle ERP' }),
+    body: JSON.stringify({ name: 'Enterprise Lead', email: 'lead@example.com', service: 'Oracle ERP' }),
     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
     expected: 201,
   },
   {
     path: '/api/apply',
     method: 'POST',
-    body: JSON.stringify({ name: 'Intern Candidate', email: 'intern@university.edu' }),
+    body: JSON.stringify({ name: 'Intern Candidate', email: 'intern@example.org' }),
     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
     expected: 201,
   },
@@ -260,7 +260,7 @@ const testCases = [
     body: new URLSearchParams({
       source: '/career/internship',
       name: 'Form Applicant',
-      email: 'applicant@university.edu',
+      email: 'applicant@example.org',
       phone: '+92 300 1234567',
       university: 'University of Okara',
       degree: 'BS Computer Science 2026',
@@ -273,7 +273,7 @@ const testCases = [
   {
     path: '/api/contact',
     method: 'POST',
-    body: JSON.stringify({ name: 'Sixth Try', email: 'six@enterprise.com' }),
+    body: JSON.stringify({ name: 'Sixth Try', email: 'six@example.com' }),
     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
     expected: 429,
   },
@@ -356,7 +356,7 @@ async function runTests() {
   ]);
   const message = JSON.parse(mail.message);
   assert.strictEqual(message.subject, 'Internship application from Form Applicant');
-  assert.strictEqual(message.replyTo[0].address, 'applicant@university.edu');
+  assert.strictEqual(message.replyTo[0].address, 'applicant@example.org');
   assert.ok(message.text.includes('Full Name:\nForm Applicant'), 'Email should list the submitted fields');
   console.log('Submission email verified.');
 
