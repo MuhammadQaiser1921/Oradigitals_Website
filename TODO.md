@@ -68,7 +68,7 @@ For content questions, write the answer under the item (*"Keep"*, *"Remove"*, *"
 - [ ] **[You] Product pages are thin** — they repeat the catalogue text. Send screenshots, system requirements or use cases to fill them out.
 
 ### Case studies (other than Treet)
-- [ ] **[You] Primmeshiper** — really a 3PL / fulfillment company? Peak volume 30,000 or 35,000+ orders/day? Performance figures measured in production?
+- [ ] **[You] Primmeshiper** — really a 3PL / fulfillment company? (The figures and the "VP of E-Commerce Operations" quote were not true and were removed on 1 Dec.)
 - [ ] **[You] InvestMenter** — business description (FinTech, real estate, family office, DIFC & Germany) accurate?
 
 ---
