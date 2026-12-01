@@ -573,17 +573,6 @@ const pages = {
         },
       },
       {
-        component: 'stats',
-        props: {
-          items: [
-            { value: '50+', label: 'Enterprise Customers' },
-            { value: '100+', label: 'ERP & ASP Integrations' },
-            { value: '12+', label: 'Enterprise Services' },
-            { value: '5+', label: 'Years of Experience' },
-          ],
-        },
-      },
-      {
         component: 'reviews',
         props: {
           eyebrow: 'Testimonials',

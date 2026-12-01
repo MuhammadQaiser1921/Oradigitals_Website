@@ -30,7 +30,6 @@ For content questions, write the answer under the item (*"Keep"*, *"Remove"*, *"
 - [ ] **[You] Inner page heroes** (new, 5 Nov) — every inner page now opens with its own hero: a tag line, heading, short lead, two buttons, three facts and a picture (info cards, photos or client logos). All the text is in `src/data/page-heroes.js`, one block per page; case study heroes are built from the case study record. Please read them through, especially the facts: **8** customers (Customers page, with D-Translation added 24 Nov), **PSEB registered exporter** (Compliance), **Okara, hybrid roles** (Career), and "clients in Pakistan, Saudi Arabia and the UAE" (About).
 - [ ] **[You] Home hero figures** (new, 4 Nov) — the Home hero now shows a row of figures: **10+** team members (the Team page lists 11 people), **9** enterprise services (confirmed 5 Nov), **3** countries served (Pakistan, UAE, Saudi Arabia), **5+** years in business (founded 2021 per the About page). Confirm or send the real numbers (e.g. projects delivered, clients served); they are in `src/data/site-content.js` under the home hero's `stats`.
 - [ ] **[You] Home "Who We Are" section** (new, 4 Nov) — under the hero, in the same style as the other sections: "We turn complex business operations / into simple, connected systems", then "From Oracle ERP and tax e-invoicing to bank, courier and e-commerce integrations, one team in Okara builds, connects and supports the systems your business runs on.", with the team photo and a "More About OraDigitals" button. Change the wording if you like (`src/data/site-content.js`, the home page section with `id: 'who-we-are'`).
-- [ ] **[You] Home figures shown twice** — besides the hero figures (10+ / 9 / 3 / 5+), the Home page still has an older figures strip between the case studies and the reviews: **50+ enterprise customers** (9 are listed), **100+ ERP & ASP integrations**, **12+ enterprise services** (there are 9), **5+ years**. Remove it, or confirm the figures?
 - [ ] **[You] Departments** — "product engineering division", "legal team" — do these exist?
 - [ ] **[You] Reach** — "tailored for multinational corporations", "automate enterprise systems globally" — accurate?
 - [ ] **[You] Memorandum of Association** — the pasted SECP text repeated clause (c) under (a); the Compliance page shows it once. Check against the original.
@@ -154,6 +153,8 @@ Phones, tablets and desktops (320–1920 px) all work without sideways scrolling
 ---
 
 ## Done
+
+- [x] **Old Home figures strip removed** (1 Dec, your answer) — the strip between the case studies and the reviews (50+ customers, 100+ integrations, 12+ services, 5+ years) is gone; the Home hero figures (10+ / 9 / 3 / 5+) remain.
 
 - [x] **Your answers of 1 Dec** — the name stays **House of Bangles** (already used everywhere on the site). The "certified", client-figure and absolute claims were wrong, so they were removed:
   - **"Certified"** — taken out everywhere (Oracle, FBR, ZATCA, Shopify, APEX, the About menu, the case-study call-to-action); PCI-DSS, SOC 2 and GDPR claims replaced with plain descriptions (security basics, role-based access).
