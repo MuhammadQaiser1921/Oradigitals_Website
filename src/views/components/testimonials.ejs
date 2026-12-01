@@ -10,7 +10,7 @@
           <% } %>
           <p class="quote">"<%= item.quote %>"</p>
           <h3><%= item.author %></h3>
-          <p class="card-subtitle"><%= item.role %></p>
+          <% if (item.role) { %><p class="card-subtitle"><%= item.role %></p><% } %>
         </article>
       <% }) %>
     </div>

@@ -45,14 +45,9 @@ function caseStudyShowcase() {
   }))
 }
 
-// Testimonials use the client quote stored with each case study, so every quote belongs to a real client
-// with a published project. Add a client's slug here once its quote is approved for display.
-// (Primmeshiper's case-study quote was removed on 1 Dec 2026: its figures were not accurate. Ertan's own
-// reviews below represent Primmeshiper.)
-const testimonialClients = ['investmenter-dubai']
-
-// Reviews from clients without a case study, quoted word for word. `rating` is only set when the client
-// actually gave a star rating with the review.
+// Client reviews, quoted word for word. `rating` is only set when the client actually gave a star rating
+// with the review. No country names (owner, 1 Dec 2026). The case-study quotes for Primmeshiper and
+// InvestMenter were removed on 1 Dec 2026 as untrue; add a client's quote here only once they have given it.
 const clientReviews = [
   {
     author: 'D-Translation Ltd',
@@ -64,14 +59,14 @@ const clientReviews = [
   // Two separate projects; capitalisation added and an emoji left out, wording otherwise as written
   {
     author: 'Primmeshiper',
-    role: 'Ertan, Sweden',
+    role: 'Ertan',
     quote: 'Very accommodating and professional, understands me despite my poor English and helps. He is very good at English and programming.',
     rating: 5,
     logo: '/public/images/primmeshiper-logo.png',
   },
   {
     author: 'Primmeshiper',
-    role: 'Ertan, Sweden',
+    role: 'Ertan',
     quote: 'Very understanding and very patient, very grateful for your support and professional work, thank you once again.',
     rating: 5,
     logo: '/public/images/primmeshiper-logo.png',
@@ -79,35 +74,23 @@ const clientReviews = [
   // Individual clients, no company given
   {
     author: 'Hakan',
-    role: 'Netherlands',
     quote: 'Great guy and team he works with. Good quality service.',
     rating: 5,
   },
   {
     author: 'Ann',
-    role: 'United States',
     quote: 'Faisal and his team went above and beyond to provide what I wanted. The communication was great, and they did accommodate a lot of revisions. I will work with Faisal again and again and again. Thank you!',
     rating: 5,
   },
   {
     author: 'Martin Barbenik',
-    role: 'Slovakia',
     quote: 'Perfect service, they do all the things like I wanted.',
     rating: 5,
   },
 ]
 
 function clientTestimonials() {
-  const caseStudyQuotes = testimonialClients
-    .map((slug) => caseStudiesData.find((cs) => cs.slug === slug))
-    .map((cs) => ({
-      author: cs.client,
-      role: cs.author.replace(`, ${cs.client}`, ''),
-      quote: cs.quote,
-      // No star rating: the clients gave quotes, not scores
-      logo: cs.clientLogo,
-    }))
-  return [...caseStudyQuotes, ...clientReviews]
+  return clientReviews
 }
 
 // Leadership & Team page. Names, roles and the directors' photos are confirmed.

@@ -406,8 +406,6 @@ const caseStudiesData = [
       { value: 'Corporate Tax', label: 'UAE FTA rules' },
     ],
     techStack: ['Dubai FTA Tax Engine', 'VAT 201 Automation', 'H2H Bank APIs', 'MT940 Ingestion', 'ISO 20022 XML', 'Automated Reconciliations'],
-    quote: 'OraDigitals delivered absolute financial clarity and automated our multi-entity UAE corporate tax and VAT returns. Their host-to-host banking feeds transformed our accounting workflow.',
-    author: 'Managing Director & Chief Financial Officer, InvestMenter Dubai',
     publishedDate: '2025',
   },
 ];

@@ -20,7 +20,7 @@
             <% if (featured.logo) { %><span class="review-logo"><img src="<%= featured.logo %>" alt="" loading="lazy" /></span><% } %>
             <span>
               <strong><%= featured.author %></strong>
-              <span><%= featured.role %></span>
+              <% if (featured.role) { %><span><%= featured.role %></span><% } %>
             </span>
           </figcaption>
         </figure>
@@ -47,7 +47,7 @@
               <figcaption class="review-author">
                 <span>
                   <strong><%= item.author %></strong>
-                  <span><%= item.role %></span>
+                  <% if (item.role) { %><span><%= item.role %></span><% } %>
                 </span>
                 <% if (item.logo) { %><span class="review-logo"><img src="<%= item.logo %>" alt="" loading="lazy" /></span><% } %>
               </figcaption>

@@ -14,7 +14,7 @@ For content questions, write the answer under the item (*"Keep"*, *"Remove"*, *"
 - [ ] **[You] Social media links** in the footer go to linkedin.com/company/oradigitals, facebook.com/oradigitals, instagram.com/oradigitals, youtube.com/@oradigitals and github.com/oradigitals. Do all five accounts exist? Remove any that don't. (Confirmed ones will also be added to the company details Google reads.)
 
 ### Content that could cause trouble if not true
-- [ ] **[You] Testimonials** — the reviews (Home, Customers, Case Studies) are the InvestMenter case-study quote plus the client reviews you sent on 24 Nov (D-Translation, Ertan, Hakan, Ann, Martin Barbenik). The InvestMenter quote ("absolute financial clarity … transformed our accounting workflow") reads like the removed Primmeshiper one: did InvestMenter really say it? If not, remove it. For Ertan: keep "despite my poor English"? Is Primmeshiper in Sweden or the UAE / Pakistan? A Treet quote would add Treet.
+- [ ] **[You] Testimonials** — the reviews (Home, Customers, Case Studies) are now only the client reviews you sent on 24 Nov (D-Translation, Ertan, Hakan, Ann, Martin Barbenik), without country names; the Primmeshiper and InvestMenter case-study quotes were untrue and removed on 1 Dec. For Ertan: keep "despite my poor English"? A real quote from Treet or InvestMenter would add them.
 - [ ] **[You] Real figures for Primmeshiper and InvestMenter** — the wrong figures were removed on 1 Dec (see *Done*); both case studies now show what was built, like Treet. Send any figure the client approves (orders per day, time saved) and it goes back in.
 
 ---
