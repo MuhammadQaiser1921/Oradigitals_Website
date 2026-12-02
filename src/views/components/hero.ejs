@@ -37,42 +37,39 @@
     </div>
   </div>
 
-  <%# Screens from software we've built: two rows of window frames drifting in opposite directions (paused on
-      hover, still when the visitor prefers less motion). Each row repeats the list until it has six frames, then
-      is doubled so the loop has no seam. Only the first frame of each item is read out and focusable. %>
+  <%# Screens from software we've built: one row of window frames drifting sideways (paused on hover, still when
+      the visitor prefers less motion). The row repeats the list until it has six frames, then is doubled so the
+      loop has no seam. Only the first frame of each item is read out and focusable. %>
   <% const screens = props.screens || [] %>
   <% if (screens.length) { %>
     <%
-      const fill = (list) => { const out = []; while (out.length < 6) out.push(...list); return out }
-      const half = Math.ceil(screens.length / 2)
-      const rows = [fill(screens), fill(screens.slice(half).concat(screens.slice(0, half)))]
+      const row = []
+      while (row.length < 6) row.push(...screens)
       const seen = new Set()
     %>
     <div class="hero-screens" role="region" aria-label="Software we have built">
-      <% rows.forEach((row, r) => { %>
-        <div class="hero-screens-row<%= r % 2 ? ' hero-screens-row-reverse' : '' %>">
-          <ul class="hero-screens-track">
-            <% row.concat(row).forEach((item) => { const repeat = seen.has(item.href); seen.add(item.href) %>
-              <li class="hero-shot"<%- repeat ? ' aria-hidden="true"' : '' %>>
-                <a class="hero-shot-link" href="<%= item.href %>"<%- repeat ? ' tabindex="-1"' : '' %>>
-                  <span class="hero-shot-frame">
-                    <span class="hero-shot-bar" aria-hidden="true"><i></i><i></i><i></i></span>
-                    <% if (item.image) { %>
-                      <img class="hero-shot-img" src="<%= item.image %>" alt="<%= item.imageAlt || item.title + ' screen' %>" width="1280" height="800" <%- r ? 'loading="lazy"' : '' %> />
-                    <% } else { %>
-                      <span class="hero-shot-missing">
-                        <%- include('../partials/svg-icon', { iconName: item.icon || 'monitor', iconClass: 'hero-shot-missing-icon' }) %>
-                        <span>Screenshot needed: <%= item.placeholder || item.title %></span>
-                      </span>
-                    <% } %>
-                  </span>
-                  <span class="hero-shot-caption"><strong><%= item.title %></strong> <%= item.client %></span>
-                </a>
-              </li>
-            <% }) %>
-          </ul>
-        </div>
-      <% }) %>
+      <div class="hero-screens-row">
+        <ul class="hero-screens-track">
+          <% row.concat(row).forEach((item) => { const repeat = seen.has(item.href); seen.add(item.href) %>
+            <li class="hero-shot"<%- repeat ? ' aria-hidden="true"' : '' %>>
+              <a class="hero-shot-link" href="<%= item.href %>"<%- repeat ? ' tabindex="-1"' : '' %>>
+                <span class="hero-shot-frame">
+                  <span class="hero-shot-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <% if (item.image) { %>
+                    <img class="hero-shot-img" src="<%= item.image %>" alt="<%= item.imageAlt || item.title + ' screen' %>" width="1280" height="800" />
+                  <% } else { %>
+                    <span class="hero-shot-missing">
+                      <%- include('../partials/svg-icon', { iconName: item.icon || 'monitor', iconClass: 'hero-shot-missing-icon' }) %>
+                      <span>Screenshot needed: <%= item.placeholder || item.title %></span>
+                    </span>
+                  <% } %>
+                </span>
+                <span class="hero-shot-caption"><strong><%= item.title %></strong> <%= item.client %></span>
+              </a>
+            </li>
+          <% }) %>
+        </ul>
+      </div>
     </div>
   <% } %>
 

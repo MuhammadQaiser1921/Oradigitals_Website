@@ -799,7 +799,8 @@ body {
 /* Hero figures row and wave bottom edge */
 .hero.hero-with-stats {
   border-bottom: 0;
-  padding-bottom: clamp(6rem, 11vw, 10rem);
+  padding-top: clamp(3rem, 5vw, 4.5rem);
+  padding-bottom: clamp(5.5rem, 10vw, 8.5rem);
 }
 
 .hero-stats {
@@ -807,8 +808,8 @@ body {
   z-index: 1;
   list-style: none;
   width: min(1100px, 92vw);
-  margin: clamp(3rem, 6vw, 4.5rem) auto 0;
-  padding: 2.25rem 0 0;
+  margin: clamp(2.25rem, 4vw, 3rem) auto 0;
+  padding: 1.75rem 0 0;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   border-top: 1px solid rgba(255, 255, 255, 0.16);
@@ -4727,15 +4728,13 @@ a.page-hero-panel:hover {
 }
 
 /* ==========================================================================
-   Home hero: screens from software we've built, two rows drifting in opposite directions
+   Home hero: screens from software we've built, one row drifting sideways
    ========================================================================== */
 .hero-screens {
-  --shot-w: clamp(230px, 22vw, 320px);
+  --shot-w: clamp(220px, 20vw, 290px);
   position: relative;
   z-index: 1;
-  display: grid;
-  gap: 1.1rem;
-  margin-top: clamp(2.75rem, 5vw, 4rem);
+  margin-top: clamp(2rem, 3.5vw, 2.75rem);
   /* Frames fade out at both edges of the screen */
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
   mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
@@ -4753,11 +4752,6 @@ a.page-hero-panel:hover {
   display: flex;
   width: max-content;
   animation: hero-screens-drift 70s linear infinite;
-}
-
-.hero-screens-row-reverse .hero-screens-track {
-  animation-direction: reverse;
-  animation-duration: 80s;
 }
 
 .hero-screens:hover .hero-screens-track,
@@ -4871,7 +4865,6 @@ a.page-hero-panel:hover {
 @media (max-width: 640px) {
   .hero-screens {
     --shot-w: 210px;
-    gap: 0.8rem;
   }
 
   .hero-shot {

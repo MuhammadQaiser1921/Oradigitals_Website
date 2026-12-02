@@ -63,7 +63,7 @@ For content questions, write the answer under the item (*"Keep"*, *"Remove"*, *"
 - [ ] **[You] Services page has an office map** ("Visit Us — Consult Our Engineering Team") in the middle of the service catalogue. Remove it? The map is already on About, Contact and Compliance.
 
 ### Software screenshots (Home)
-- [ ] **[You] Screenshots for the Home hero** (2 Dec) — the Home hero shows screens of software we built, as on PixelPK: two rows of window frames under the buttons, drifting slowly in opposite directions, each with its title and client and a link to the case study or product. The live site leaves the rows out until at least three screenshots arrive; your local preview shows a marked placeholder in each frame. Send one screenshot per frame (a full-screen capture of the main screen, about 1600 × 1000 px or larger, PNG; blur or use test data for customer names, phone numbers and amounts):
+- [ ] **[You] Screenshots for the Home hero** (2 Dec) — the Home hero shows screens of software we built, as on PixelPK: one row of window frames under the buttons, drifting slowly sideways, each with its title and client and a link to the case study or product. The live site leaves the row out until at least three screenshots arrive; your local preview shows a marked placeholder in each frame. Send one screenshot per frame (a full-screen capture of the main screen, about 1600 × 1000 px or larger, PNG; blur or use test data for customer names, phone numbers and amounts):
   1. Treet Order Management System: the order dashboard
   2. Treet Daraz orders in the OMS
   3. Primmeshiper: the order / courier booking screen
@@ -168,7 +168,7 @@ Phones, tablets and desktops (320–1920 px) all work without sideways scrolling
 
 ## Done
 
-- [x] **Software screens moved into the Home hero** (2 Dec, your request) — the "Software we've built" cards section after Case Studies is removed. Its screens now sit in the hero, as on PixelPK: two rows of window frames between the buttons and the figures, drifting in opposite directions, paused while the pointer is over them and still for visitors who turn off animations (they can scroll the rows instead). Each software is linked once for keyboard and screen-reader users; the repeated frames are skipped.
+- [x] **Software screens moved into the Home hero** (2 Dec, your request) — **Then (2 Dec):** one row instead of two, and less space above the heading and around the figures, so the hero is about 1,140 px tall on a laptop instead of 1,520. Before that: the "Software we've built" cards section after Case Studies is removed. Its screens now sit in the hero, as on PixelPK: two rows of window frames between the buttons and the figures, drifting in opposite directions, paused while the pointer is over them and still for visitors who turn off animations (they can scroll the rows instead). Each software is linked once for keyboard and screen-reader users; the repeated frames are skipped.
 
 - [x] **D-U-N-S number** (2 Dec) — Dun & Bradstreet D-U-N-S 775332506 added to the footer (every page), the Compliance page registrations and hero text, the Contact page registrations line, the company details Google reads (`duns`) and `llms.txt`.
 
