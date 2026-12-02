@@ -142,7 +142,25 @@ const testCases = [
 
   // Dynamic XML Sitemap
   { path: '/sitemap.xml', method: 'GET', expected: 200 },
-  { path: '/robots.txt', method: 'GET', expected: 200 },
+  {
+    path: '/robots.txt',
+    method: 'GET',
+    expected: 200,
+    check: (res, body) => {
+      for (const bot of ['GPTBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended']) assert.ok(body.includes('User-agent: ' + bot), 'robots.txt should name ' + bot);
+      assert.ok(body.includes('Sitemap: https://oradigitals.com/sitemap.xml'), 'robots.txt should point to the sitemap');
+    },
+  },
+  {
+    path: '/llms.txt',
+    method: 'GET',
+    expected: 200,
+    check: (res, body) => {
+      assert.ok(body.startsWith('# OraDigitals'), 'llms.txt should start with the company name');
+      assert.ok(body.includes('(https://oradigitals.com/services/tax-e-invoicing/fbr-integration)'), 'llms.txt should list the services');
+      assert.ok(body.includes('/customers/case-studies/treet-corporation'), 'llms.txt should list the case studies');
+    },
+  },
 
   // Static Assets & APIs
   { path: '/health', method: 'GET', expected: 200 },

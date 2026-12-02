@@ -1,0 +1,14 @@
+<%# Trustpilot "Review Collector" TrustBox: a "Review us on Trustpilot" button under the client reviews. Trustpilot's
+    script (allowed in the security policy) turns the div into the button; without it the plain link stays. %>
+<% const tp = site.trustpilot %>
+<% if (tp) { %>
+  <div class="trustpilot-row">
+    <p class="trustpilot-text">Worked with us? Share your experience on Trustpilot.</p>
+    <div class="trustpilot-collector">
+      <div class="trustpilot-widget" data-locale="en-US" data-template-id="<%= tp.collectorTemplateId %>" data-businessunit-id="<%= tp.businessUnitId %>" data-style-height="52px" data-style-width="100%">
+        <a href="<%= tp.url %>" target="_blank" rel="noopener">Review us on Trustpilot</a>
+      </div>
+    </div>
+  </div>
+  <script src="https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js" async></script>
+<% } %>

@@ -10,6 +10,8 @@ const {
   getPageBySlug,
   getAllRoutes,
   getBreadcrumbs,
+  getProducts,
+  getAllCaseStudies,
 } = require('./data/site-content')
 const { resolveSlug } = require('./data/case-studies-data')
 const { flashMessage, findForm, validateSubmission, isSpam, createRateLimiter } = require('./forms')
@@ -64,18 +66,18 @@ function cssVersion() {
   return cachedCssVersion
 }
 
-// Security headers. Pages use small inline scripts, Google Fonts and the Google Maps embed.
+// Security headers. Pages use small inline scripts, Google Fonts, the Google Maps embed and the Trustpilot widget.
 app.use(
   helmet({
     contentSecurityPolicy: {
       directives: {
         defaultSrc: ["'self'"],
-        scriptSrc: ["'self'", "'unsafe-inline'"],
+        scriptSrc: ["'self'", "'unsafe-inline'", 'https://widget.trustpilot.com'],
         styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
         fontSrc: ["'self'", 'https://fonts.gstatic.com'],
         imgSrc: ["'self'", 'data:'],
-        frameSrc: ['https://www.google.com'],
-        connectSrc: ["'self'"],
+        frameSrc: ['https://www.google.com', 'https://widget.trustpilot.com'],
+        connectSrc: ["'self'", 'https://widget.trustpilot.com'],
         formAction: ["'self'"],
         frameAncestors: ["'self'"],
         objectSrc: ["'none'"],
@@ -125,16 +127,83 @@ app.get('/apple-touch-icon.png', (req, res) => {
   res.sendFile(path.join(publicDir, 'icons', 'apple-touch-icon.png'), { maxAge: staticMaxAge })
 })
 
-// Crawler rules: index every page, skip the JSON API and health check, and point to the sitemap
+// Crawler rules: index every page, skip the JSON API and health check, and point to the sitemap and llms.txt.
+// AI crawlers are named so the choice is explicit: all are welcome, so the company can appear in AI answers
+// and search (owner, 2 Dec 2026). A named group replaces the * group for that bot, so it repeats the rules.
+const AI_BOTS = [
+  'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', // OpenAI
+  'ClaudeBot', 'Claude-SearchBot', 'Claude-User', // Anthropic
+  'PerplexityBot', 'Perplexity-User', // Perplexity
+  'Google-Extended', // Google Gemini
+  'Applebot-Extended', // Apple Intelligence
+  'Meta-ExternalAgent', // Meta AI
+  'Amazonbot', // Amazon
+  'CCBot', // Common Crawl
+]
+const CRAWL_RULES = 'Allow: /\nDisallow: /api/\nDisallow: /health'
+
 app.get('/robots.txt', (req, res) => {
   res.type('text/plain')
   res.send(`User-agent: *
-Allow: /
-Disallow: /api/
-Disallow: /health
+${CRAWL_RULES}
+
+# AI assistants and AI search
+${AI_BOTS.map((bot) => `User-agent: ${bot}`).join('\n')}
+${CRAWL_RULES}
 
 Sitemap: ${siteUrl}/sitemap.xml
+# Summary for AI tools: ${siteUrl}/llms.txt
 `)
+})
+
+// llms.txt (llmstxt.org): a plain Markdown summary of the company and its key pages for AI tools, built from
+// the same data as the site so it stays current. Only confirmed facts; the street address is left out until
+// it matches the Google listing.
+app.get('/llms.txt', (req, res) => {
+  const site = getSite()
+  const link = (label, href, desc) => `- [${label}](${siteUrl}${href})${desc ? `: ${desc}` : ''}`
+  const services = site.nav.find((item) => item.href === '/services').groups
+  const lines = [
+    `# ${site.name}`,
+    '',
+    `> ${site.legalName} is a software and consulting company in Okara, Pakistan. It implements and supports Oracle ERP (Fusion Cloud and E-Business Suite), connects ERPs to tax authorities for e-invoicing (FBR in Pakistan, ZATCA in Saudi Arabia, the UAE Federal Tax Authority), banks, couriers and online stores, and builds custom ERP, Oracle APEX, mobile, web and desktop applications.`,
+    '',
+    `- Registered with SECP (${site.secpNumber}), FBR (NTN ${site.fbrNumber}), PRA and PSEB`,
+    `- Contact: ${site.email}, ${site.phone}${site.phone2 ? `, ${site.phone2}` : ''}`,
+    `- Careers: ${site.careersEmail}; internships: ${site.internshipEmail}`,
+    '',
+    '## Services',
+    '',
+    ...services.flatMap((group) => [
+      ...(group.href ? [link(group.heading, group.href)] : []),
+      ...group.items.map((item) => link(item.label, item.href, item.desc)),
+    ]),
+    '',
+    '## Case studies',
+    '',
+    ...getAllCaseStudies().map((cs) => link(`${cs.client}: ${cs.title}`, `/customers/case-studies/${cs.slug}`, cs.summary)),
+    '',
+    '## Products',
+    '',
+    ...getProducts().map((product) => link(product.name, `/products/${product.slug}`, product.tagline)),
+    '',
+    '## Company',
+    '',
+    link('About OraDigitals', '/about'),
+    link('Leadership & Team', '/team'),
+    link('Customers', '/customers', 'client logos, case studies and client reviews'),
+    link('Compliance & Legal', '/compliance', 'SECP registration, directors and registered business activities'),
+    link('Careers', '/career'),
+    link('Contact', '/contact'),
+    '',
+    '## Optional',
+    '',
+    link('Sitemap', '/sitemap.xml'),
+    ...(site.trustpilot ? [`- [Trustpilot reviews](${site.trustpilot.url})`] : []),
+    '',
+  ]
+  res.type('text/plain; charset=utf-8')
+  res.send(lines.join('\n'))
 })
 
 // Last-modified date for the sitemap: a page's own `updated` date, or when the file holding its content last changed

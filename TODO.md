@@ -111,10 +111,11 @@ Phones, tablets and desktops (320–1920 px) all work without sideways scrolling
 | Meta description | ✓ unique per page, all ≤ 160 characters |
 | Canonical URL | ✓ one address per page (`/about/` redirects to `/about`); none on error pages |
 | Share tags (Open Graph, Twitter) | ✓ branded share picture; own picture for each case study and product |
-| Structured data (company details) | ✓ fixed (encoding, PNG logo, postal code, both phones); article data on case studies. Still to add: social profiles, Google Business Profile, map coordinates and opening hours (after the address is confirmed) |
+| Structured data (company details) | ✓ fixed (encoding, PNG logo, postal code, both phones); article data on case studies; Trustpilot profile linked (2 Dec). Still to add: social profiles, Google Business Profile, map coordinates and opening hours (after the address is confirmed) |
 | Breadcrumb markup | — (removed with the visible breadcrumb) |
 | Viewport, language, favicon, phone home-screen icon | ✓ |
-| Robots | ✓ `robots.txt`; error pages marked "noindex" |
+| Robots | ✓ `robots.txt` (AI crawlers named and allowed: ChatGPT, Claude, Perplexity, Gemini, Apple, Meta, Amazon, Common Crawl); error pages marked "noindex" |
+| `llms.txt` | ✓ summary for AI tools at `/llms.txt` (company, services, case studies, products, contact), built from the site data so it stays current |
 | `sitemap.xml` | ✓ 31 pages, with real last-changed dates |
 | Content SEO | — thin pages, near-duplicate pages, no location words, address mismatch with Google |
 
@@ -166,6 +167,8 @@ Phones, tablets and desktops (320–1920 px) all work without sideways scrolling
 ---
 
 ## Done
+
+- [x] **Trustpilot, llms.txt and AI crawlers** (2 Dec) — your Trustpilot "Review Collector" widget (a "Review us on Trustpilot" button) sits under the client reviews on Home, Customers and Case Studies, with the line "Worked with us? Share your experience on Trustpilot."; the security settings allow Trustpilot's script, and your Trustpilot profile is in the company details Google reads. The free plan's widget collects reviews but does not display them; once you have Trustpilot reviews, a few can be added word for word to the site's reviews with a link back. `/llms.txt` added and the AI crawlers named in `robots.txt` (see the SEO table).
 
 - [x] **Code check** (1 Dec) — no passwords, API keys or private keys in the code or anywhere in the git history; no `.env` or submissions file ever committed; email settings come only from the server environment; form submissions store only the fields filled in (no IP address) and are never served by the website. `.gitignore` now also covers `.env` (it only covered `.env.local` files), so a future file with the SMTP password cannot be committed by mistake. Duplicate code removed: the case-study card styles were written twice in `express.css`; 129 declarations that the second copy overrode were deleted (194 lines), checked to change nothing on screen (every element on 9 pages at 3 widths compared before and after); the case-study filter list is defined once. Test emails use reserved example domains.
 

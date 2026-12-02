@@ -38,7 +38,7 @@
         contactType: 'customer service',
       })),
       taxID: site.fbrNumber,
-      sameAs: [site.mapLink, site.secpVerificationLink],
+      sameAs: [site.mapLink, site.secpVerificationLink, ...(site.trustpilot ? [site.trustpilot.url] : [])],
     }
   %>
   <% if (page.noindex) { %>

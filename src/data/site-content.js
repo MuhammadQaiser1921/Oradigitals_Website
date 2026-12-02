@@ -305,6 +305,12 @@ const site = {
   careersEmail: 'hr@oradigitals.com',
   internshipEmail: 'internship@oradigitals.com',
   supportEmail: 'support@oradigitals.com',
+  // Trustpilot profile and the free "Review Collector" TrustBox (ids from the owner's Trustpilot account)
+  trustpilot: {
+    url: 'https://www.trustpilot.com/review/oradigitals.com',
+    businessUnitId: '69d07f2eb7e382150d9a6d83',
+    collectorTemplateId: '56278e9abfbbba0bdcd568bc',
+  },
   phone: '+92 335 5546497',
   phoneRaw: '+923355546497',
   phone2: '+92 309 1235777',

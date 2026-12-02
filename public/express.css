@@ -4928,3 +4928,44 @@ a.page-hero-panel:hover {
     transform: none;
   }
 }
+
+
+/* Trustpilot "Review us" row under the client reviews (Home, Customers, Case Studies) */
+.trustpilot-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem 1.5rem;
+  margin-top: 2.5rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.trustpilot-text {
+  margin: 0;
+  font-weight: 600;
+  color: var(--ink);
+  text-align: center;
+}
+
+.trustpilot-collector {
+  width: 100%;
+  max-width: 300px;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.trustpilot-collector .trustpilot-widget {
+  width: 100%;
+}
+
+/* Fallback link while Trustpilot's script loads (or if it is blocked) */
+.trustpilot-collector a {
+  color: var(--primary);
+  font-weight: 700;
+}
