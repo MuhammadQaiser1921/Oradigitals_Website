@@ -62,6 +62,17 @@ For content questions, write the answer under the item (*"Keep"*, *"Remove"*, *"
 - [ ] **[You] System Upgrade & Migration (new, 29 Oct)** — review the new page (`/services/system-upgrade-migration`): is the scope right (Oracle EBS upgrades to 12.2, database upgrades e.g. 11g/12c → 19c, patching, EBS → Fusion Cloud, legacy data migration, server / cloud moves)? Is the 5-step approach and the FAQ answers (rehearsal on a copy, rollback plan, cut-over window) how you actually work? Can Pimidrome be mentioned as your migration tool? Named "Upgrade" rather than "Updation" for Gulf clients — say if you prefer another name.
 - [ ] **[You] Services page has an office map** ("Visit Us — Consult Our Engineering Team") in the middle of the service catalogue. Remove it? The map is already on About, Contact and Compliance.
 
+### Software screenshots (Home)
+- [ ] **[You] Screenshots for "Software we've built"** (new, 2 Dec) — the Home page has a new section of six screenshot cards (after Case Studies), styled like PixelPK's work cards: screenshot in a window frame, tags, title, client, one sentence and a link to the case study or product. It stays hidden on the live site until screenshots arrive; your local preview shows a marked placeholder in each card. Send one screenshot per card (a full-screen capture of the main screen, about 1600 × 1000 px or larger, PNG; blur or use test data for customer names, phone numbers and amounts):
+  1. Treet Order Management System: the order dashboard
+  2. Treet Daraz orders in the OMS
+  3. Primmeshiper: the order / courier booking screen
+  4. InvestMenter: the VAT return or bank reconciliation screen
+  5. EastFTP: the main window
+  6. Pimidrome: the column-mapping screen
+
+  Make sure each client is happy for a screen of their system to be shown. Cards can be swapped for other software you built. Each card is an entry in `softwareScreens` in `src/data/site-content.js`; screenshots go in `public/images/work/`.
+
 ### Products
 - [ ] **[You] EastFTP and Pimidrome** — both shipped and licensable today, with every listed feature implemented?
 - [ ] **[You] Product pages are thin** — they repeat the catalogue text. Send screenshots, system requirements or use cases to fill them out.

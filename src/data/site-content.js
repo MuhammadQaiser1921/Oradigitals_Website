@@ -45,6 +45,75 @@ function caseStudyShowcase() {
   }))
 }
 
+// Software we've built (Home): one card per delivered system, with a screenshot in public/images/work/.
+// `image` stays null until a real screenshot is supplied. Such cards show a marked placeholder locally and are
+// left out of the live site (NODE_ENV=production); the section is dropped when no card has a screenshot.
+const softwareScreens = [
+  {
+    title: 'Order Management System',
+    client: 'Treet Corporation',
+    tags: ['Web app', 'WooCommerce', 'Oracle EBS'],
+    text: "Orders, stock, payments, courier bookings and FBR invoices for Treet's online store, on one dashboard connected to Oracle EBS.",
+    href: '/customers/case-studies/treet-corporation',
+    image: null,
+    placeholder: 'OMS order dashboard',
+    icon: 'monitor',
+  },
+  {
+    title: 'Daraz Marketplace Orders',
+    client: 'Treet Corporation',
+    tags: ['Marketplace integration', 'Oracle EBS'],
+    text: 'Daraz orders, stock and dispatch handled in the same OMS as the web store, and created as sales orders in Oracle.',
+    href: '/customers/case-studies/treet-daraz-integration',
+    image: null,
+    placeholder: 'Daraz orders in the OMS',
+    icon: 'shopping',
+  },
+  {
+    title: 'Store, Stock & Courier Sync',
+    client: 'Primmeshiper',
+    tags: ['Shopify Plus', 'Courier APIs'],
+    text: 'Two-way stock sync with Shopify Plus and airway bills booked automatically with TCS, DHL, Leopard and Trax.',
+    href: '/customers/case-studies/primmeshiper',
+    image: null,
+    placeholder: 'order and courier screen',
+    icon: 'truck',
+  },
+  {
+    title: 'UAE VAT & Bank Reconciliation',
+    client: 'InvestMenter Dubai',
+    tags: ['UAE FTA', 'Bank feeds'],
+    text: 'VAT 201 returns and corporate tax prepared from the books, with bank statements matched to the ledger.',
+    href: '/customers/case-studies/investmenter-dubai',
+    image: null,
+    placeholder: 'VAT return or reconciliation screen',
+    icon: 'chart',
+  },
+  {
+    title: 'EastFTP',
+    client: 'OraDigitals product',
+    tags: ['Desktop app', 'JavaFX'],
+    text: 'Scheduled, encrypted FTPS downloads, with files delivered automatically to folders on your local servers.',
+    href: '/products/eastftp',
+    linkLabel: 'See EastFTP',
+    image: null,
+    placeholder: 'EastFTP main window',
+    icon: 'desktop',
+  },
+  {
+    title: 'Pimidrome',
+    client: 'OraDigitals product',
+    tags: ['Data migration'],
+    text: 'Moves data out of legacy flat files and databases, with column mapping, validation and XML, CSV and JSON conversion.',
+    href: '/products/pimidrome',
+    linkLabel: 'See Pimidrome',
+    image: null,
+    placeholder: 'Pimidrome mapping screen',
+    icon: 'refresh',
+  },
+]
+const shownSoftwareScreens = softwareScreens.filter((item) => item.image || process.env.NODE_ENV !== 'production')
+
 // Client reviews, quoted word for word. `rating` is only set when the client actually gave a star rating
 // with the review. No country names (owner, 1 Dec 2026). The case-study quotes for Primmeshiper and
 // InvestMenter were removed on 1 Dec 2026 as untrue; add a client's quote here only once they have given it.
@@ -582,6 +651,18 @@ const pages = {
           items: caseStudyShowcase(),
         },
       },
+      ...(shownSoftwareScreens.length
+        ? [
+            {
+              component: 'software-screens',
+              props: {
+                titleMain: "Software we've built",
+                titleSub: 'screens from systems we delivered and products we make',
+                items: shownSoftwareScreens,
+              },
+            },
+          ]
+        : []),
       {
         component: 'reviews',
         props: {
@@ -1982,6 +2063,7 @@ const componentCatalog = {
   'page-hero': { description: 'Inner page hero: tag line, two-part heading, actions, facts and a page-specific picture.' },
   customers: { description: 'Customer logo grid (the confirmed customers only).' },
   'case-study-showcase': { description: 'Home case studies: wide cards that move on their own, with counter and arrows.' },
+  'software-screens': { description: 'Home: grid of screenshot cards of software we built, each linking to its case study or product.' },
   reviews: { description: 'Home reviews: featured quote beside a column of review cards and the Google rating.' },
   'case-studies': { description: 'Enterprise case studies showcase with client badges, challenges, solutions, ROI metrics, and tech stacks.' },
   'case-study-single': { description: 'Dedicated single case study breakdown with metrics, challenges, solutions, and testimonial.' },

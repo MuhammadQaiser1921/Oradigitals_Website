@@ -1,0 +1,36 @@
+<%# Software we've built (Home): a grid of cards, each a screenshot of a system we delivered in a simple window
+    frame, then tags, title, client, one sentence and a link to its case study or product page.
+    Items without a screenshot show a marked placeholder; site-content.js leaves those out in production. %>
+<% const items = props.items || [] %>
+<section class="section work-section" id="<%= props.id || 'our-work' %>">
+  <div class="container">
+    <%- include('../partials/section-header', { props }) %>
+
+    <ul class="work-grid">
+      <% items.forEach((item) => { %>
+        <li class="work-card">
+          <a class="work-card-link" href="<%= item.href %>">
+            <div class="work-shot">
+              <div class="work-shot-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+              <% if (item.image) { %>
+                <img class="work-shot-img" src="<%= item.image %>" alt="<%= item.imageAlt || item.title %>" loading="lazy" width="1280" height="800" />
+              <% } else { %>
+                <div class="work-shot-missing">
+                  <%- include('../partials/svg-icon', { iconName: item.icon || 'monitor', iconClass: 'work-shot-missing-icon' }) %>
+                  <span>Screenshot needed: <%= item.placeholder || item.title %></span>
+                </div>
+              <% } %>
+            </div>
+            <div class="work-body">
+              <p class="work-tags"><%= (item.tags || []).join(' · ') %></p>
+              <h3 class="work-title"><%= item.title %></h3>
+              <p class="work-client"><%= item.client %></p>
+              <p class="work-text"><%= item.text %></p>
+              <span class="work-more"><%= item.linkLabel || 'Read the case study' %> <%- include('../partials/svg-icon', { iconName: 'arrow-right', iconClass: 'link-arrow' }) %></span>
+            </div>
+          </a>
+        </li>
+      <% }) %>
+    </ul>
+  </div>
+</section>

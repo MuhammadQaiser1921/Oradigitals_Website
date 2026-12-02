@@ -4740,3 +4740,175 @@ a.page-hero-panel:hover {
     right: 4px;
   }
 }
+
+/* ==========================================================================
+   Software we've built (Home): screenshot cards
+   ========================================================================== */
+.work-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem;
+  margin-top: 2.25rem;
+}
+
+.work-card {
+  display: flex;
+}
+
+.work-card-link {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.work-card-link:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* The screenshot sits in a simple dark window frame */
+.work-shot {
+  position: relative;
+  background: var(--navy-900);
+  padding: 0 0.6rem 0.6rem;
+}
+
+.work-shot-bar {
+  display: flex;
+  gap: 0.35rem;
+  align-items: center;
+  height: 1.6rem;
+}
+
+.work-shot-bar span {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.work-shot-img,
+.work-shot-missing {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  height: auto;
+  border-radius: var(--radius-sm);
+}
+
+.work-shot-img {
+  object-fit: cover;
+  object-position: top center;
+  background: var(--surface);
+  transition: transform 0.4s ease;
+}
+
+.work-card-link:hover .work-shot-img {
+  transform: scale(1.02);
+}
+
+/* Shown only on the local preview until a screenshot is supplied (never on the live site) */
+.work-shot-missing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 1rem;
+  border: 1px dashed rgba(255, 255, 255, 0.35);
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.work-shot-missing-icon {
+  width: 30px;
+  height: 30px;
+  color: var(--accent);
+}
+
+.work-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.35rem 1.5rem 1.5rem;
+}
+
+.work-tags {
+  margin: 0 0 0.55rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.work-title {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.work-client {
+  margin: 0.2rem 0 0.7rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.work-text {
+  margin: 0 0 1.1rem;
+  font-size: 0.93rem;
+  line-height: 1.6;
+  color: var(--text-body);
+}
+
+.work-more {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.work-card-link:hover .work-more .link-arrow {
+  transform: translateX(3px);
+}
+
+@media (max-width: 1024px) {
+  .work-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .work-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-card-link,
+  .work-shot-img {
+    transition: none;
+  }
+
+  .work-card-link:hover,
+  .work-card-link:hover .work-shot-img {
+    transform: none;
+  }
+}
