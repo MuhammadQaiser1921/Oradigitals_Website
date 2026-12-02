@@ -5036,7 +5036,7 @@ a.page-hero-panel:hover {
   box-shadow: 0 0 0 3px rgba(240, 155, 74, 0.2);
 }
 
-/* Oracle column: E-Business Suite beside the first three rows, Fusion Cloud beside the last */
+/* Oracle column: E-Business Suite beside the first four rows, Fusion Cloud beside the last */
 .imap-source {
   grid-column: 1;
   display: flex;
@@ -5048,8 +5048,8 @@ a.page-hero-panel:hover {
   text-align: center;
 }
 
-.imap-source-1 { grid-row: 2 / span 3; }
-.imap-source-2 { grid-row: 5; }
+.imap-source-1 { grid-row: 2 / span 4; }
+.imap-source-2 { grid-row: 6; }
 
 
 .imap-oracle-word {

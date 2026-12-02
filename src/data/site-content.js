@@ -122,8 +122,8 @@ const integrationMap = {
   middleware: [
     { id: 'haball', name: 'Haball', note: 'FBR digital invoicing', color: '#1f9a54' },
     { id: 'flick', name: 'Flick', note: 'ZATCA and UAE e-invoicing', logo: '/public/images/flick-logo.svg' },
-    { id: 'oms', name: 'Custom OMS', note: 'Order management system we build', icon: 'layers' },
-    { id: 'boomi', name: 'Dell Boomi', note: 'Integration platform (iPaaS)', color: '#0b6fb8' },
+    { id: 'oms', name: 'Custom OMS', note: 'Order management system we build', icon: 'layers', row: '4 / span 2' },
+    { id: 'boomi', name: 'Dell Boomi', note: 'Integration platform (iPaaS)', color: '#0b6fb8', row: '6' },
   ],
   // Systems the data reaches, in boxes grouped by kind
   targets: [
@@ -157,11 +157,16 @@ const integrationMap = {
       ],
     },
     {
-      id: 'finance',
-      label: 'Banks and PLM',
+      id: 'banks',
+      label: 'Banks',
       icon: 'bank',
+      items: [{ id: 'bank', name: 'Bank APIs', icon: 'bank' }],
+    },
+    {
+      id: 'plm',
+      label: 'Product lifecycle (PLM)',
+      icon: 'layers',
       items: [
-        { id: 'bank', name: 'Bank APIs', icon: 'bank' },
         { id: 'plm', name: 'Windchill PLM', note: 'PTC', color: '#5bb135' },
       ],
     },
