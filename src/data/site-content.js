@@ -325,6 +325,8 @@ const site = {
   psebNumber: 'Z-25-17706/25',
   fbrNumber: 'G905514',
   praNumber: 'G905514-6',
+  // Dun & Bradstreet D-U-N-S number (owner, 2 Dec 2026)
+  dunsNumber: '775332506',
   secpVerificationLink: 'https://leap.secp.gov.pk/#/verify-company-info/0298255',
   // The footer lists only these main services, then links to the Services page for the rest
   footerServices: [
@@ -1914,6 +1916,7 @@ const pages = {
             `Pakistan Software Export Board (PSEB) Reg: ${site.psebNumber}`,
             `Federal Board of Revenue (FBR) NTN: ${site.fbrNumber}`,
             `Punjab Revenue Authority (PRA) STRN: ${site.praNumber}`,
+            `Dun & Bradstreet D-U-N-S Number: ${site.dunsNumber}`,
             `Registered Corporate Office: ${site.address}, ${site.cityAddress}`,
             `Authorized Verification Portal: ${site.secpVerificationLink}`,
           ],
@@ -2002,7 +2005,7 @@ const pages = {
             `General Inquiries: ${site.email}`,
             `Client Support Desk: ${site.supportEmail}`,
             'Business Hours: Monday - Friday 9:00 AM - 6:00 PM (PKT / GST)',
-            `SECP: ${site.secpNumber} | PSEB: ${site.psebNumber} | FBR: ${site.fbrNumber} | PRA: ${site.praNumber}`,
+            `SECP: ${site.secpNumber} | PSEB: ${site.psebNumber} | FBR: ${site.fbrNumber} | PRA: ${site.praNumber} | D-U-N-S: ${site.dunsNumber}`,
           ],
           sideTitle: 'Fast Project Estimates',
           sideText: 'Share your system architecture, user counts, and target go-live date in the contact form to receive an expedited technical proposal and budgetary estimate.',

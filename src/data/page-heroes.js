@@ -647,7 +647,7 @@ function pageHeroes({ site, pages, products, caseStudies }) {
       titleSub: 'registrations and governance',
       lead: 'A registered Pakistani company,',
       leadAccent: 'with records you can check.',
-      text: `${site.legalName} is registered with SECP, PSEB, FBR and PRA. Our registration numbers, directors and business activities are listed below.`,
+      text: `${site.legalName} is registered with SECP, PSEB, FBR and PRA, and listed with Dun & Bradstreet. Our registration numbers, directors and business activities are listed below.`,
       actions: [{ label: 'See our directors', href: '#directors', style: 'primary' }, { label: 'Contact us', href: '/contact', style: 'outline' }],
       facts: [
         { value: site.secpNumber, label: 'SECP registration' },

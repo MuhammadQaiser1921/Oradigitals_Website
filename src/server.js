@@ -168,7 +168,7 @@ app.get('/llms.txt', (req, res) => {
     '',
     `> ${site.legalName} is a software and consulting company in Okara, Pakistan. It implements and supports Oracle ERP (Fusion Cloud and E-Business Suite), connects ERPs to tax authorities for e-invoicing (FBR in Pakistan, ZATCA in Saudi Arabia, the UAE Federal Tax Authority), banks, couriers and online stores, and builds custom ERP, Oracle APEX, mobile, web and desktop applications.`,
     '',
-    `- Registered with SECP (${site.secpNumber}), FBR (NTN ${site.fbrNumber}), PRA and PSEB`,
+    `- Registered with SECP (${site.secpNumber}), FBR (NTN ${site.fbrNumber}), PRA and PSEB; Dun & Bradstreet D-U-N-S ${site.dunsNumber}`,
     `- Contact: ${site.email}, ${site.phone}${site.phone2 ? `, ${site.phone2}` : ''}`,
     `- Careers: ${site.careersEmail}; internships: ${site.internshipEmail}`,
     '',

@@ -38,6 +38,7 @@
         contactType: 'customer service',
       })),
       taxID: site.fbrNumber,
+      duns: site.dunsNumber,
       sameAs: [site.mapLink, site.secpVerificationLink, ...(site.trustpilot ? [site.trustpilot.url] : [])],
     }
   %>
@@ -222,7 +223,8 @@
           <p><%= site.tagline %></p>
           <p style="margin-top: 1rem; font-size: 0.85rem;">
             SECP Reg: <strong><%= site.secpNumber %></strong> | PSEB Reg: <strong><%= site.psebNumber %></strong><br />
-            FBR NTN: <strong><%= site.fbrNumber %></strong> | PRA: <strong><%= site.praNumber %></strong>
+            FBR NTN: <strong><%= site.fbrNumber %></strong> | PRA: <strong><%= site.praNumber %></strong><br />
+            D-U-N-S: <strong><%= site.dunsNumber %></strong>
           </p>
           <div class="footer-socials" aria-label="Social Media">
             <!-- 1. LinkedIn -->

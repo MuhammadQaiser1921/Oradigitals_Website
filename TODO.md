@@ -168,6 +168,8 @@ Phones, tablets and desktops (320–1920 px) all work without sideways scrolling
 
 ## Done
 
+- [x] **D-U-N-S number** (2 Dec) — Dun & Bradstreet D-U-N-S 775332506 added to the footer (every page), the Compliance page registrations and hero text, the Contact page registrations line, the company details Google reads (`duns`) and `llms.txt`.
+
 - [x] **Hero tag lines removed** (2 Dec, your request) — the small rounded line above each page heading (orange tag, text and arrow, e.g. "SECP · A registered company: see our registrations", "Part of Tax & E-Invoicing Integration", "Case study") is gone from all 31 page heroes and the case studies; pages now open with the heading.
 
 - [x] **Trustpilot, llms.txt and AI crawlers** (2 Dec) — your Trustpilot "Review Collector" widget (a "Review us on Trustpilot" button) sits under the client reviews on Home, Customers and Case Studies, with the line "Worked with us? Share your experience on Trustpilot."; the security settings allow Trustpilot's script, and your Trustpilot profile is in the company details Google reads. The free plan's widget collects reviews but does not display them; once you have Trustpilot reviews, a few can be added word for word to the site's reviews with a link back. `/llms.txt` added and the AI crawlers named in `robots.txt` (see the SEO table).
