@@ -7,15 +7,6 @@
 <section class="hero hero-dark page-hero">
   <div class="page-hero-grid">
     <div class="page-hero-content">
-      <% if (props.pill) { %>
-        <% const pillTag = props.pill.href ? 'a' : 'span' %>
-        <<%= pillTag %> class="page-hero-pill"<% if (props.pill.href) { %> href="<%= props.pill.href %>"<%- external(props.pill.href) %><% } %>>
-          <% if (props.pill.tag) { %><span class="page-hero-pill-tag"><%= props.pill.tag %></span><% } %>
-          <span><%= props.pill.text %></span>
-          <% if (props.pill.href) { %><%- include('../partials/svg-icon', { iconName: 'arrow-right', iconClass: 'link-arrow' }) %><% } %>
-        </<%= pillTag %>>
-      <% } %>
-
       <h1 class="page-hero-title">
         <span class="page-hero-title-main"><%= props.titleMain %></span>
         <% if (props.titleSub) { %><span class="page-hero-title-sub"><%= props.titleSub %></span><% } %>

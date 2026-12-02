@@ -5,7 +5,7 @@
   --primary-glow: rgba(40, 71, 99, 0.2);
   --accent: #f09b4a;
   --accent-hover: #db8837;
-  /* Orange buttons, pill tags and icon tiles: the brand orange with dark navy text and icons (8.1 : 1; hover 6.5 : 1).
+  /* Orange buttons and icon tiles: the brand orange with dark navy text and icons (8.1 : 1; hover 6.5 : 1).
      White on the brand orange is only 2.2 : 1. */
   --accent-fill: var(--accent);
   --accent-fill-hover: var(--accent-hover);
@@ -882,37 +882,6 @@ body {
   grid-template-columns: 1.05fr 0.95fr;
   gap: clamp(2.5rem, 5vw, 4.5rem);
   align-items: center;
-}
-
-.page-hero-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin-bottom: 1.5rem;
-  padding: 0.3rem 0.85rem 0.3rem 0.3rem;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
-  color: rgba(255, 255, 255, 0.88);
-  font-size: 0.88rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: background 0.2s ease, border-color 0.2s ease;
-}
-
-a.page-hero-pill:hover {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.3);
-}
-
-.page-hero-pill-tag {
-  padding: 0.2rem 0.6rem;
-  border-radius: 999px;
-  background: var(--accent-fill);
-  color: var(--on-accent);
-  font-size: 0.75rem;
-  font-weight: 800;
-  letter-spacing: 0.02em;
 }
 
 .page-hero-title {

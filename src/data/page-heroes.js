@@ -12,7 +12,6 @@ const INVESTMENTER = caseStudyLink('investmenter-dubai', 'InvestMenter')
 const TAX = '/services/tax-e-invoicing'
 const SI = '/services/system-integration'
 const EC = '/services/ecommerce-solutions'
-const partOf = (tag, href, parent) => ({ tag, text: `Part of ${parent}`, href })
 
 function pageHeroes({ site, pages, products, caseStudies }) {
   const jobs = pages.career.sections.find((section) => section.component === 'jobs').props.items
@@ -20,7 +19,6 @@ function pageHeroes({ site, pages, products, caseStudies }) {
 
   return {
     services: {
-      pill: { tag: '9', text: 'core services, one team' },
       titleMain: 'Enterprise Services',
       titleSub: 'for the systems your business runs on',
       lead: 'Oracle ERP, tax e-invoicing, integrations and custom software,',
@@ -43,7 +41,6 @@ function pageHeroes({ site, pages, products, caseStudies }) {
     },
 
     'services/oracle-erp': {
-      pill: { tag: 'Oracle', text: 'Fusion Cloud & E-Business Suite' },
       titleMain: 'Oracle ERP',
       titleSub: 'implementation & support',
       lead: 'Financials, supply chain, procurement and HR on Oracle,',
@@ -66,7 +63,6 @@ function pageHeroes({ site, pages, products, caseStudies }) {
     },
 
     'services/custom-erp': {
-      pill: { tag: 'ERP', text: 'Built for your operation' },
       titleMain: 'Custom ERP',
       titleSub: 'software built around your business',
       lead: 'When off-the-shelf ERP does not fit,',
@@ -89,7 +85,6 @@ function pageHeroes({ site, pages, products, caseStudies }) {
     },
 
     'services/app-development': {
-      pill: { tag: 'Apps', text: 'Flutter · Oracle APEX · JavaFX · Spring Boot' },
       titleMain: 'App Development',
       titleSub: 'mobile, web and desktop apps for your business',
       lead: 'Apps your customers and teams use every day,',
@@ -112,7 +107,6 @@ function pageHeroes({ site, pages, products, caseStudies }) {
     },
 
     'services/tax-e-invoicing': {
-      pill: { tag: '3', text: 'tax authorities: Pakistan, Saudi Arabia, UAE' },
       titleMain: 'Tax & E-Invoicing Integration',
       titleSub: 'FBR, ZATCA and UAE FTA from your ERP',
       lead: 'Invoices and returns sent to the tax authority',
@@ -135,7 +129,6 @@ function pageHeroes({ site, pages, products, caseStudies }) {
     },
 
     'services/tax-e-invoicing/fbr-integration': {
-      pill: partOf('FBR', TAX, 'Tax & E-Invoicing Integration'),
       titleMain: 'FBR Integration',
       titleSub: 'digital invoicing from your ERP or POS',
       lead: 'Every sale reported to FBR',
@@ -158,7 +151,6 @@ function pageHeroes({ site, pages, products, caseStudies }) {
     },
 
     'services/tax-e-invoicing/zatca-integration': {
-      pill: partOf('ZATCA', TAX, 'Tax & E-Invoicing Integration'),
       titleMain: 'ZATCA Integration',
       titleSub: 'e-invoicing for Saudi Arabia',
       lead: 'Phase 2 invoices cleared and reported',
@@ -181,7 +173,6 @@ function pageHeroes({ site, pages, products, caseStudies }) {
     },
 
     'services/tax-e-invoicing/dubai-fta-integration': {
-      pill: partOf('UAE FTA', TAX, 'Tax & E-Invoicing Integration'),
       titleMain: 'UAE FTA Integration',
       titleSub: 'corporate tax & VAT for Dubai and the UAE',
       lead: 'VAT returns, corporate tax and audit files',
@@ -204,7 +195,6 @@ function pageHeroes({ site, pages, products, caseStudies }) {
     },
 
     'services/system-integration': {
-      pill: { tag: 'APIs', text: 'REST · SOAP · GraphQL · events' },
       titleMain: 'System Integration',
       titleSub: 'one connected set of systems',
       lead: 'Your ERP, CRM, store and databases',
@@ -227,7 +217,6 @@ function pageHeroes({ site, pages, products, caseStudies }) {
     },
 
     'services/system-upgrade-migration': {
-      pill: { tag: 'Upgrade', text: 'EBS 12.2 · Database 19c · Fusion Cloud' },
       titleMain: 'System Upgrade & Migration',
       titleSub: 'to supported, current platforms',
       lead: 'Upgrades and moves planned and rehearsed',
@@ -250,7 +239,6 @@ function pageHeroes({ site, pages, products, caseStudies }) {
     },
 
     'services/ecommerce-solutions/shopify-solutions': {
-      pill: partOf('Shopify', EC, 'E-Commerce Solutions'),
       titleMain: 'Shopify Plus Solutions',
       titleSub: 'custom apps and ERP sync',
       lead: 'Your Shopify store and back office',
@@ -273,7 +261,6 @@ function pageHeroes({ site, pages, products, caseStudies }) {
     },
 
     'services/ecommerce-solutions': {
-      pill: { tag: 'Commerce', text: 'Shopify · WordPress · integration' },
       titleMain: 'E-Commerce Solutions',
       titleSub: 'stores built to sell, connected to your business',
       lead: 'Shopify and WooCommerce stores',
@@ -296,7 +283,6 @@ function pageHeroes({ site, pages, products, caseStudies }) {
     },
 
     'services/ecommerce-solutions/wordpress-woocommerce': {
-      pill: partOf('WordPress', EC, 'E-Commerce Solutions'),
       titleMain: 'WordPress & WooCommerce',
       titleSub: 'online stores you can grow with',
       lead: 'WooCommerce stores built for your catalogue',
@@ -319,7 +305,6 @@ function pageHeroes({ site, pages, products, caseStudies }) {
     },
 
     'services/ecommerce-solutions/ecommerce-integration': {
-      pill: partOf('Integration', EC, 'E-Commerce Solutions'),
       titleMain: 'E-Commerce Integration',
       titleSub: 'your store connected to everything behind it',
       lead: 'Orders, stock, payments and deliveries',
@@ -342,7 +327,6 @@ function pageHeroes({ site, pages, products, caseStudies }) {
     },
 
     'services/system-integration/bank-integration': {
-      pill: partOf('Banking', SI, 'System Integration'),
       titleMain: 'Bank API Integration',
       titleSub: 'payments and statements inside your ERP',
       lead: 'Pay vendors and reconcile statements',
@@ -365,7 +349,6 @@ function pageHeroes({ site, pages, products, caseStudies }) {
     },
 
     'services/system-integration/courier-integration': {
-      pill: partOf('Logistics', SI, 'System Integration'),
       titleMain: 'Courier Integration',
       titleSub: 'bookings, labels and tracking automated',
       lead: 'Orders booked with the right courier',
@@ -388,7 +371,6 @@ function pageHeroes({ site, pages, products, caseStudies }) {
     },
 
     'services/oracle-apex': {
-      pill: { tag: 'APEX', text: 'Low-code on Oracle Database' },
       titleMain: 'Oracle APEX',
       titleSub: 'web apps on your Oracle data',
       lead: 'Replace old Forms, spreadsheets and Access databases',
@@ -411,7 +393,6 @@ function pageHeroes({ site, pages, products, caseStudies }) {
     },
 
     'services/data-analytics': {
-      pill: { tag: 'BI', text: 'Power BI · data warehouses · ETL' },
       titleMain: 'Data Analytics & BI',
       titleSub: 'decisions from the data you already have',
       lead: 'ERP, POS and sales data',
@@ -434,7 +415,6 @@ function pageHeroes({ site, pages, products, caseStudies }) {
     },
 
     about: {
-      pill: { tag: 'SECP', text: 'A registered company: see our registrations', href: '/compliance' },
       titleMain: 'About OraDigitals',
       titleSub: 'Oracle ERP, compliance and integration specialists',
       lead: 'One team in Okara building and supporting',
@@ -457,7 +437,6 @@ function pageHeroes({ site, pages, products, caseStudies }) {
     },
 
     team: {
-      pill: { tag: 'Hiring', text: 'Join the team', href: '/career' },
       titleMain: 'Meet the Team',
       titleSub: 'behind every OraDigitals delivery',
       lead: 'Consultants and engineers who',
@@ -480,7 +459,6 @@ function pageHeroes({ site, pages, products, caseStudies }) {
     },
 
     life: {
-      pill: { tag: 'Hiring', text: 'See open positions', href: '/career' },
       titleMain: 'Life at OraDigitals',
       titleSub: 'learning, teamwork and good company',
       lead: 'Real projects, weekly tech talks',
@@ -503,7 +481,6 @@ function pageHeroes({ site, pages, products, caseStudies }) {
     },
 
     'career/internship': {
-      pill: { tag: 'Internship', text: 'Apply below', href: '#apply' },
       titleMain: 'Software Engineering Internship',
       titleSub: 'learn on real client systems',
       lead: 'Work on production systems',
@@ -527,7 +504,6 @@ function pageHeroes({ site, pages, products, caseStudies }) {
     },
 
     career: {
-      pill: { tag: 'Jobs', text: `${jobs.length} open positions`, href: '#openings' },
       titleMain: 'Careers at OraDigitals',
       titleSub: 'build the systems businesses run on',
       lead: 'Join a team working on Oracle ERP,',
@@ -553,7 +529,6 @@ function pageHeroes({ site, pages, products, caseStudies }) {
     },
 
     customers: {
-      pill: { tag: `${caseStudies.length}`, text: 'detailed case studies', href: '/customers/case-studies' },
       titleMain: 'Customers',
       titleSub: 'who trust us with their systems',
       lead: 'Manufacturers, retailers, real estate and finance firms',
@@ -582,7 +557,6 @@ function pageHeroes({ site, pages, products, caseStudies }) {
     },
 
     'customers/case-studies': {
-      pill: { tag: `${caseStudies.length}`, text: 'detailed case studies' },
       titleMain: 'Case Studies',
       titleSub: 'real projects, explained',
       lead: 'The problem, the build and the stack',
@@ -607,7 +581,6 @@ function pageHeroes({ site, pages, products, caseStudies }) {
     },
 
     products: {
-      pill: { tag: `${products.length}`, text: 'in-house products' },
       titleMain: 'Our Products',
       titleSub: 'software we build and maintain ourselves',
       lead: 'Tools for file transfer and data migration,',
@@ -626,7 +599,6 @@ function pageHeroes({ site, pages, products, caseStudies }) {
     },
 
     'products/eastftp': {
-      pill: { tag: 'Product', text: product('eastftp').tagline },
       titleMain: 'EastFTP',
       titleSub: 'scheduled, encrypted file downloads',
       lead: 'Files fetched from FTPS servers on a schedule',
@@ -649,7 +621,6 @@ function pageHeroes({ site, pages, products, caseStudies }) {
     },
 
     'products/pimidrome': {
-      pill: { tag: 'Product', text: product('pimidrome').tagline },
       titleMain: 'Pimidrome',
       titleSub: 'data migration and conversion',
       lead: 'Data moved out of legacy files and databases',
@@ -672,7 +643,6 @@ function pageHeroes({ site, pages, products, caseStudies }) {
     },
 
     compliance: {
-      pill: { tag: 'SECP', text: 'Verify us on the SECP portal', href: site.secpVerificationLink },
       titleMain: 'Compliance',
       titleSub: 'registrations and governance',
       lead: 'A registered Pakistani company,',
@@ -695,7 +665,6 @@ function pageHeroes({ site, pages, products, caseStudies }) {
     },
 
     contact: {
-      pill: { tag: 'Okara', text: 'Visit our office', href: site.mapLink },
       titleMain: 'Contact Us',
       titleSub: "let's talk about your project",
       lead: 'Tell us about',
@@ -724,7 +693,6 @@ function pageHeroes({ site, pages, products, caseStudies }) {
 // Hero for a case study page, built from its record
 function caseStudyHero(cs) {
   return {
-    pill: { tag: cs.category, text: 'Case study', href: '/customers/case-studies' },
     titleMain: cs.client,
     titleSub: cs.title,
     text: cs.subtitle,
