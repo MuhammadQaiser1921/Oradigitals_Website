@@ -5114,9 +5114,20 @@ a.page-hero-panel:hover {
 /* Connected systems: one cluster per kind, each system a round logo badge with its name underneath */
 .imap-group {
   grid-column: 3;
-  padding: 0.8rem 1rem 1rem;
-  border-radius: 28px;
+  justify-self: start;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.9rem 1.6rem 1.1rem;
 }
+
+/* Each cluster is only as wide as its logos, with its own blob outline and a different sideways offset,
+   so they sit loosely like pebbles rather than in a column of equal boxes */
+.imap-group-1 { margin-left: 6%; border-radius: 52px 74px 60px 44px / 44px 58px 66px 50px; }
+.imap-group-2 { margin-left: 0; border-radius: 70px 44px 76px 54px / 54px 66px 44px 62px; }
+.imap-group-3 { margin-left: 16%; border-radius: 46px 80px 52px 72px / 62px 46px 70px 48px; }
+.imap-group-4 { margin-left: 3%; border-radius: 78px 56px 64px 42px / 48px 70px 52px 66px; }
+.imap-group-5 { margin-left: 22%; border-radius: 58px 48px 80px 60px / 66px 52px 58px 44px; }
+.imap-group-6 { margin-left: 9%; border-radius: 44px 70px 50px 76px / 56px 44px 68px 52px; }
 
 .imap-group-label {
   display: flex;
@@ -5280,7 +5291,7 @@ a.page-hero-panel:hover {
   .imap-col-label-2 { order: 3; }
   .imap-mid { order: 4; min-height: 0; }
   .imap-col-label-3 { order: 5; }
-  .imap-group { order: 6; }
+  .imap-group { order: 6; margin-left: 0; width: auto; justify-self: stretch; }
 
 }
 

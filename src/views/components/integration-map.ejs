@@ -56,7 +56,7 @@
       <% }) %>
 
       <% targets.forEach((g, i) => { %>
-        <div class="imap-group" data-group="<%= g.id %>" style="grid-row: <%= i + 2 %>" aria-hidden="true">
+        <div class="imap-group imap-group-<%= i + 1 %>" data-group="<%= g.id %>" style="grid-row: <%= i + 2 %>" aria-hidden="true">
           <p class="imap-group-label">
             <%- include('../partials/svg-icon', { iconName: g.icon, iconClass: 'imap-group-icon' }) %>
             <%= g.label %>
