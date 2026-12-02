@@ -55,9 +55,12 @@
         </div>
       <% }) %>
 
-      <%# The clusters share one free-flowing area beside the middleware, so they spread over the whole right side %>
+      <%# The clusters sit in two columns that each stack tightly (`col: 2` in the data picks the right one), so no
+          space is left over; lines to the right column run through the gaps in the left one %>
       <div class="imap-targets">
-      <% targets.forEach((g, i) => { %>
+      <% [1, 2].forEach((colNo) => { %>
+      <div class="imap-targets-col">
+      <% targets.forEach((g, i) => { if ((g.col || 1) !== colNo) return %>
         <div class="imap-group imap-group-<%= i + 1 %>" data-group="<%= g.id %>" aria-hidden="true">
           <p class="imap-group-label">
             <%- include('../partials/svg-icon', { iconName: g.icon, iconClass: 'imap-group-icon' }) %>
@@ -79,6 +82,8 @@
             <% }) %>
           </div>
         </div>
+      <% }) %>
+      </div>
       <% }) %>
       </div>
     </div>
@@ -188,12 +193,21 @@
             end = { x: b.left - 6, y: best, dx: 1, dy: 0 }
             d = b.left - gx > 30 ? curve(x1, y1, gx, best, xm + y2) + 'L' + end.x + ' ' + best : curve(x1, y1, end.x, best, xm + y2)
           } else {
-            // 2. Along the gap above it (or below, when the line comes from lower down), then down (or up) into it
-            var ex = b.left + Math.min(60, (b.right - b.left) / 3)
-            var s = y1 < b.mid ? 1 : -1
-            var gy = s > 0 ? b.top - 13 : b.bottom + 13
-            end = { x: ex, y: s > 0 ? b.top - 6 : b.bottom + 6, dx: 0, dy: s }
-            d = curve(x1, y1, gx, gy, xm + y2) + 'L' + (ex - 12) + ' ' + gy + 'Q' + ex + ' ' + gy + ' ' + ex + ' ' + (gy + s * 12) + 'L' + ex + ' ' + end.y
+            // 2. Across a gap in the clusters in front of it, down (or up) the channel just left of it, then in
+            var area = box(map.querySelector('.imap-targets'))
+            var xc = b.left - 12
+            var yg = null
+            for (var gyy = area.top - 14; gyy <= area.bottom + 14; gyy += 3) {
+              if (clear(gyy, gx, xc + 2) && (yg === null || Math.abs(gyy - b.mid) < Math.abs(yg - b.mid))) yg = gyy
+            }
+            if (yg === null) yg = area.bottom + 14
+            var yt = clamp(yg, b.top + 18, b.bottom - 18)
+            var s = yt > yg ? 1 : -1
+            end = { x: b.left - 6, y: yt, dx: 1, dy: 0 }
+            d = curve(x1, y1, gx, yg, xm + y2) + 'L' + (xc - 8) + ' ' + yg
+            d += Math.abs(yt - yg) > 16
+              ? 'Q' + xc + ' ' + yg + ' ' + xc + ' ' + (yg + s * 8) + 'L' + xc + ' ' + (yt - s * 8) + 'Q' + xc + ' ' + yt + ' ' + (xc + 6) + ' ' + yt + 'L' + end.x + ' ' + yt
+              : 'L' + end.x + ' ' + yt
           }
         }
         path.setAttribute('d', d)

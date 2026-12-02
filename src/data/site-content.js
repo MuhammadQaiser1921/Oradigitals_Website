@@ -130,7 +130,7 @@ const integrationMap = {
     { id: 'oms', name: 'Custom OMS', note: 'Order management system we build; two-way with Oracle', icon: 'layers', row: '4 / span 3', twoWay: true },
     { id: 'boomi', name: 'Dell Boomi', note: 'Integration platform (iPaaS)', logo: '/public/images/integrations/boomi.svg', logoClass: 'imap-logo-boomi', row: '7' },
   ],
-  // Systems the data reaches, in boxes grouped by kind
+  // Systems the data reaches, in clusters grouped by kind; `col: 2` puts a cluster in the right-hand column
   targets: [
     {
       id: 'tax-pk',
@@ -140,6 +140,7 @@ const integrationMap = {
     },
     {
       id: 'tax-gulf',
+      col: 2,
       label: 'Tax authorities: Saudi Arabia and UAE',
       icon: 'tax',
       items: [
@@ -159,6 +160,7 @@ const integrationMap = {
     },
     {
       id: 'stores',
+      col: 2,
       label: 'Online stores and marketplaces',
       icon: 'shopping',
       items: [
@@ -171,6 +173,7 @@ const integrationMap = {
     },
     {
       id: 'banks',
+      col: 2,
       label: 'Banks',
       icon: 'bank',
       items: [

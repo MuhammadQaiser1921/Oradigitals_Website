@@ -5114,23 +5114,26 @@ a.page-hero-panel:hover {
 /* Connected systems: one cluster per kind, each system a round logo badge with its name underneath */
 /* The clusters flow freely over the whole right side, each only as wide as its logos, with its own blob
    outline and a small nudge, so they sit loosely like pebbles */
-/* Clusters packed like a mosaic so no space is wasted: two small ones share a row, the Saudi/UAE one spans
-   two rows beside them, the wide stores cluster has its own row, PLM (fed by Boomi at the bottom) sits under it
-   beside the banks, and the lines thread through the gaps */
+/* Clusters in two columns that each stack tightly, whatever their heights, so no space is left over. The
+   lines to the right-hand column cross a gap in the left one and run down the channel between them */
 .imap-targets {
   grid-column: 3;
   grid-row: 2 / span 6;
-  display: grid;
-  grid-template-columns: auto auto;
-  grid-template-areas:
-    'pk gulf'
-    'couriers gulf'
-    'stores stores'
-    'plm banks';
-  justify-content: start;
-  align-content: center;
+  display: flex;
   align-items: center;
-  gap: 1.6rem 1.4rem;
+  gap: 1.5rem;
+}
+
+.imap-targets-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.1rem;
+  min-width: 0;
+}
+
+.imap-targets-col:last-child {
+  flex: 1;
 }
 
 .imap-group {
@@ -5139,12 +5142,12 @@ a.page-hero-panel:hover {
   padding: 0.85rem 1.3rem 1rem;
 }
 
-.imap-group-1 { grid-area: pk; border-radius: 52px 74px 60px 44px / 44px 58px 66px 50px; }
-.imap-group-2 { grid-area: gulf; border-radius: 70px 44px 76px 54px / 54px 66px 44px 62px; }
-.imap-group-3 { grid-area: couriers; border-radius: 46px 80px 52px 72px / 62px 46px 70px 48px; }
-.imap-group-4 { grid-area: stores; border-radius: 78px 56px 64px 42px / 48px 70px 52px 66px; }
-.imap-group-5 { grid-area: banks; border-radius: 58px 48px 80px 60px / 66px 52px 58px 44px; }
-.imap-group-6 { grid-area: plm; border-radius: 44px 70px 50px 76px / 56px 44px 68px 52px; }
+.imap-group-1 { border-radius: 52px 74px 60px 44px / 44px 58px 66px 50px; }
+.imap-group-2 { border-radius: 70px 44px 76px 54px / 54px 66px 44px 62px; }
+.imap-group-3 { border-radius: 46px 80px 52px 72px / 62px 46px 70px 48px; }
+.imap-group-4 { border-radius: 78px 56px 64px 42px / 48px 70px 52px 66px; }
+.imap-group-5 { border-radius: 58px 48px 80px 60px / 66px 52px 58px 44px; }
+.imap-group-6 { border-radius: 44px 70px 50px 76px / 56px 44px 68px 52px; }
 
 .imap-group-label {
   display: flex;
@@ -5308,7 +5311,8 @@ a.page-hero-panel:hover {
   .imap-col-label-2 { order: 3; }
   .imap-mid { order: 4; min-height: 0; }
   .imap-col-label-3 { order: 5; }
-  .imap-targets { order: 6; grid-column: 1 / -1 !important; display: flex; flex-direction: column; align-items: stretch; gap: 0.75rem; }
+  .imap-targets { order: 6; grid-column: 1 / -1 !important; flex-direction: column; align-items: stretch; gap: 0.75rem; }
+  .imap-targets-col { align-items: stretch; gap: 0.75rem; }
   .imap-group { width: auto; margin: 0 !important; align-self: stretch; }
 
 }
