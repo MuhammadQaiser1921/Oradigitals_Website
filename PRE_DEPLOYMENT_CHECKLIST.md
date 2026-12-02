@@ -18,7 +18,7 @@
 
 - [ ] `NODE_ENV=production` set
 - [ ] `TRUST_PROXY=1` set if the app runs behind a proxy
-- [ ] SMTP settings, `MAIL_FROM` and `MAIL_TO` set; start-up log shows `Form emails: on`
+- [ ] SMTP settings and `MAIL_FROM` set; start-up log shows `Form emails: on`; the info@, hr@ and internship@ mailboxes exist and receive a test submission each
 - [ ] HTTPS on; `http://` and `www.` redirect to `https://oradigitals.com`
 - [ ] Submissions file backed up regularly
 

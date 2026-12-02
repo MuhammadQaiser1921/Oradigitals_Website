@@ -26,11 +26,12 @@ On cPanel: create a Node.js app with application mode *Production*, the project 
 | `TRUST_PROXY=1` | Set when the app runs behind nginx or a hosting proxy, so visitor IPs (used by the form limit) are read correctly. Leave unset otherwise. |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | Mail server for form emails. Port 587 (default) uses STARTTLS; 465 uses SSL. |
 | `MAIL_FROM` | Sender, e.g. `OraDigitals Website <website@oradigitals.com>` |
-| `MAIL_TO` | Who receives submissions, e.g. `info@oradigitals.com` (comma-separate several) |
+| `MAIL_TO_CONTACT`, `MAIL_TO_JOBS`, `MAIL_TO_INTERNSHIP` | Optional: change who receives each form. By default the contact form goes to `info@oradigitals.com`, job applications to `hr@oradigitals.com` and internship applications to `internship@oradigitals.com` (set in `src/data/site-content.js`). Comma-separate several addresses. |
+| `MAIL_TO` | Optional: send every form to this one address instead (e.g. while testing) |
 | `SUBMISSIONS_FILE` | Optional: where submissions are saved (default `data/submissions.json`) |
 | `FORM_RATE_LIMIT`, `FORM_RATE_WINDOW_MINUTES` | Optional: submissions allowed per visitor and window (default 5 per 10 minutes) |
 
-Form emails stay off until `SMTP_HOST`, `MAIL_FROM` and `MAIL_TO` are set; the start-up log says `Form emails: on` or `off`. Every submission is also saved to the submissions file, so nothing is lost if email is off or a send fails. Back that file up; it is not in git.
+Form emails stay off until `SMTP_HOST` and `MAIL_FROM` are set; the start-up log says `Form emails: on` or `off`. Every submission is also saved to the submissions file, so nothing is lost if email is off or a send fails. Back that file up; it is not in git.
 
 ## Domain and HTTPS
 

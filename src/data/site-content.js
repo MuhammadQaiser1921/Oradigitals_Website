@@ -299,7 +299,11 @@ const site = {
   name: 'OraDigitals',
   legalName: 'ORADIGITALS (PRIVATE) LIMITED',
   tagline: 'Enterprise Digital Systems, Oracle ERP & Compliance Integrations',
+  // Inboxes (owner, 2 Dec 2026): general enquiries and the contact form, job applications, internships.
+  // Form emails go to these (src/mailer.js).
   email: 'info@oradigitals.com',
+  careersEmail: 'hr@oradigitals.com',
+  internshipEmail: 'internship@oradigitals.com',
   supportEmail: 'support@oradigitals.com',
   phone: '+92 335 5546497',
   phoneRaw: '+923355546497',
@@ -1678,6 +1682,7 @@ const pages = {
           id: 'apply',
           title: 'Apply for the Internship Program',
           subtitle: 'Submit your application and portfolio for our upcoming cohort.',
+          emailNote: { text: 'Prefer email? Send your CV and portfolio to', email: site.internshipEmail },
           type: 'career',
           fields: [
             { name: 'name', label: 'Full Name', required: true },
@@ -1751,6 +1756,7 @@ const pages = {
           id: 'apply',
           title: 'Direct Application Submission',
           subtitle: 'Do not see a role that matches? Send us an open application.',
+          emailNote: { text: 'Prefer email? Send your CV to', email: site.careersEmail },
           type: 'career',
           fields: [
             { name: 'name', label: 'Full Name', required: true },

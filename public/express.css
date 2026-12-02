@@ -2554,6 +2554,22 @@ a.page-hero-panel:hover {
   max-width: 800px;
 }
 
+/* "Prefer email? …" line under the application forms */
+.form-email-note {
+  margin: 1.25rem 0 0;
+  font-size: 0.95rem;
+  color: var(--text-body);
+}
+
+.form-email-note a {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.form-email-note a:hover {
+  color: var(--primary-hover);
+}
+
 .api-form {
   margin-top: 1.5rem;
   display: grid;

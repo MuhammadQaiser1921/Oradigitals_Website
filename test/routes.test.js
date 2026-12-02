@@ -357,6 +357,10 @@ async function runTests() {
   const message = JSON.parse(mail.message);
   assert.strictEqual(message.subject, 'Internship application from Form Applicant');
   assert.strictEqual(message.replyTo[0].address, 'applicant@example.org');
+  assert.strictEqual(message.to[0].address, 'internship@oradigitals.com', 'Internship applications go to the internship inbox');
+  const { recipientFor } = require('../src/mailer');
+  assert.strictEqual(recipientFor('contact'), 'info@oradigitals.com', 'Contact form goes to info@');
+  assert.strictEqual(recipientFor('jobs'), 'hr@oradigitals.com', 'Job applications go to hr@');
   assert.ok(message.text.includes('Full Name:\nForm Applicant'), 'Email should list the submitted fields');
   console.log('Submission email verified.');
 

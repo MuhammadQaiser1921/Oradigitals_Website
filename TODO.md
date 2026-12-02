@@ -10,7 +10,7 @@ For content questions, write the answer under the item (*"Keep"*, *"Remove"*, *"
 ## 1. Must fix before the site goes live
 
 ### Website functions
-- [ ] **[You] Form emails — ready to switch on.** Contact, job and internship submissions are saved on the server and the email sending is built, but it stays off until it has a mail account to send from. Send: (1) which address(es) should receive submissions (e.g. info@oradigitals.com), and (2) the mail account to send from — SMTP server, port, username and password (from your email provider or hosting). These go in the server settings, not in the code (see `DEPLOYMENT.md`).
+- [ ] **[You] Form emails — ready to switch on.** Contact, job and internship submissions are saved on the server and the email sending is built, but it stays off until it has a mail account to send from. Recipients are set (your answer, 2 Dec): contact form → info@oradigitals.com, job applications → hr@oradigitals.com, internship applications → internship@oradigitals.com; the Career and Internship forms also show hr@ / internship@ for applicants who prefer email. Still needed: the mail account to send from — SMTP server, port, username and password (from your email provider or hosting). These go in the server settings, not in the code (see `DEPLOYMENT.md`).
 - [ ] **[You] Social media links** in the footer go to linkedin.com/company/oradigitals, facebook.com/oradigitals, instagram.com/oradigitals, youtube.com/@oradigitals and github.com/oradigitals. Do all five accounts exist? Remove any that don't. (Confirmed ones will also be added to the company details Google reads.)
 
 ### Content that could cause trouble if not true

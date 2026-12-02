@@ -42,5 +42,8 @@
       <% }) %>
       <button class="btn btn-primary" type="submit" data-label="<%= props.submitLabel || 'Submit' %>"><%= props.submitLabel || 'Submit' %></button>
     </form>
+    <% if (props.emailNote) { %>
+      <p class="form-email-note"><%= props.emailNote.text %> <a href="mailto:<%= props.emailNote.email %>"><%= props.emailNote.email %></a>.</p>
+    <% } %>
   </div>
 </section>

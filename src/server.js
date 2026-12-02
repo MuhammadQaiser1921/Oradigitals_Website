@@ -393,7 +393,7 @@ app.use((err, req, res, next) => {
 
 const server = app.listen(port, host, () => {
   console.log(`Express API-rendered app running on http://${host}:${port}`)
-  console.log(isEmailEnabled() ? 'Form emails: on' : 'Form emails: off (set SMTP_HOST, MAIL_FROM and MAIL_TO to turn on)')
+  console.log(isEmailEnabled() ? 'Form emails: on' : 'Form emails: off (set SMTP_HOST and MAIL_FROM to turn on)')
 })
 
 app.server = server
