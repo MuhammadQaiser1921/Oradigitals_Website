@@ -63,7 +63,6 @@ For content questions, write the answer under the item (*"Keep"*, *"Remove"*, *"
 - [ ] **[You] Services page has an office map** ("Visit Us — Consult Our Engineering Team") in the middle of the service catalogue. Remove it? The map is already on About, Contact and Compliance.
 
 ### Integration map logos (Home)
-- [ ] **[You] Integration map: check the logos and routes** (2 Dec) — the map now uses each brand's own logo (Oracle, PTC, ZATCA, Boomi, Shopify and WooCommerce from Wikipedia; FBR, FTA, Haball, TCS, Leopards and Flick from their own websites; DHL from Simple Icons). Oracle EBS and Fusion Cloud share one box, since either connects to every system; each signal starts from one of them at random. Confirm the routes: Bank APIs through the Custom OMS, Windchill PLM through Dell Boomi. Routes are `integrationMap.routes` in `src/data/site-content.js`.
 
 ### Software screenshots (Home)
 - [ ] **[You] Screenshots for the Home hero** (2 Dec) — the Home hero shows screens of software we built, as on PixelPK: one row of window frames under the buttons, drifting slowly sideways, each with its title and client and a link to the case study or product. The live site leaves the row out until at least three screenshots arrive; your local preview shows a marked placeholder in each frame. Send one screenshot per frame (a full-screen capture of the main screen, about 1600 × 1000 px or larger, PNG; blur or use test data for customer names, phone numbers and amounts):
@@ -170,6 +169,8 @@ Phones, tablets and desktops (320–1920 px) all work without sideways scrolling
 ---
 
 ## Done
+
+- [x] **Integration map routes confirmed** (2 Dec, you) — Bank APIs go through the Custom OMS and Windchill PLM through Dell Boomi. The OMS also sends data back to Oracle, so its line to Oracle has arrowheads at both ends and about one in three of its signals runs from the OMS into Oracle (EBS or Fusion). Logos are the brands' own (Oracle, PTC, ZATCA, Boomi, Shopify, WooCommerce from Wikipedia; FBR, FTA, Haball, TCS, Leopards, Flick from their websites; DHL from Simple Icons).
 
 - [x] **"How we connect Oracle" map on Home** (2 Dec, your request, from your diagram) — after Our Services: Oracle EBS and Fusion Cloud on the left, Haball, Flick, Custom OMS and Dell Boomi (ORDS until 2 Dec) in the middle, and tax authorities, couriers, online stores, banks and PLM on the right, joined by grey dotted lines drawn in HTML/CSS/SVG (no image). Every 5 seconds a random route sends an orange signal along its lines and lights up each box it passes; it only runs while the map is on screen. Phones stack the columns and light the boxes in turn. Corrections to the diagram: "Dubai FTA" is the UAE Federal Tax Authority, reached through Flick (not through ZATCA); the two FBR boxes are one.
 

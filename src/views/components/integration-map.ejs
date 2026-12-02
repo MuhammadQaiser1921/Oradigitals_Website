@@ -17,13 +17,14 @@
   // The script needs each route's boxes, the group box its line ends at, and the Oracle products a signal starts from
   const routeData = routes.map((r) => ({ path: r, group: groupOf[r[r.length - 1]] }))
   const sourceIds = sources.map((n) => n.id)
+  const twoWay = middleware.filter((n) => n.twoWay).map((n) => n.id)
   const oracleName = 'Oracle ' + sources.map((n) => n.name).join(' or ')
 %>
 <section class="section imap-section" id="<%= props.id || 'integrations' %>">
   <div class="container">
     <%- include('../partials/section-header', { props }) %>
 
-    <div class="imap" data-imap data-routes="<%= JSON.stringify(routeData) %>" data-sources="<%= JSON.stringify(sourceIds) %>">
+    <div class="imap" data-imap data-routes="<%= JSON.stringify(routeData) %>" data-sources="<%= JSON.stringify(sourceIds) %>" data-two-way="<%= JSON.stringify(twoWay) %>">
       <svg class="imap-lines" aria-hidden="true" focusable="false"></svg>
 
       <% columns.forEach((c, i) => { %>
@@ -84,6 +85,9 @@
       <% routes.forEach((r) => { %>
         <li><%= [oracleName].concat(r.map((id) => nodeName[id])).join(' to ') %></li>
       <% }) %>
+      <% twoWay.forEach((id) => { %>
+        <li><%= nodeName[id] %> to <%= oracleName %></li>
+      <% }) %>
     </ul>
   </div>
 </section>
@@ -96,6 +100,7 @@
     var routes = JSON.parse(map.getAttribute('data-routes'))
     var sources = JSON.parse(map.getAttribute('data-sources'))
     var oracle = map.querySelector('[data-node="oracle"]')
+    var twoWay = JSON.parse(map.getAttribute('data-two-way') || '[]')
     var NS = 'http://www.w3.org/2000/svg'
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
     var wide = window.matchMedia('(min-width: 900px)')
@@ -164,6 +169,15 @@
         svg.appendChild(tip)
         e.path = path
         e.tip = tip
+        // Two-way link (Oracle and the OMS): a second arrowhead points back into the Oracle box
+        if (e.from === 'oracle' && twoWay.indexOf(e.to) !== -1) {
+          path.setAttribute('d', elbow(a.right + 6, y1, b.left - 6, y2, xm))
+          var back = document.createElementNS(NS, 'path')
+          back.setAttribute('d', 'M' + (a.right + 7) + ' ' + (y1 - 4) + 'L' + (a.right + 1) + ' ' + y1 + 'L' + (a.right + 7) + ' ' + (y1 + 4))
+          back.setAttribute('class', 'imap-tip')
+          svg.appendChild(back)
+          e.back = back
+        }
       })
     }
 
@@ -171,9 +185,9 @@
       els.forEach(function (el) { if (el) el.classList.toggle('is-live', on) })
     }
 
-    // Moves an orange dot along a line, then calls done
-    function travel(edge, done) {
-      light([edge.path, edge.tip], true)
+    // Moves an orange dot along a line (backwards when reverse is set), then calls done
+    function travel(edge, done, reverse) {
+      light([edge.path, reverse ? edge.back : edge.tip], true)
       if (reduceMotion.matches) { setTimeout(done, 500); return }
       var len = edge.path.getTotalLength()
       var dot = document.createElementNS(NS, 'circle')
@@ -184,7 +198,7 @@
       function step(t) {
         if (start === null) start = t
         var k = Math.min(1, (t - start) / dur)
-        var p = edge.path.getPointAtLength(len * k)
+        var p = edge.path.getPointAtLength(len * (reverse ? 1 - k : k))
         dot.setAttribute('cx', p.x)
         dot.setAttribute('cy', p.y)
         if (k < 1) requestAnimationFrame(step)
@@ -202,6 +216,18 @@
       var lit = []
       function on(els) { light(els, true); lit = lit.concat(els) }
       function finish() { setTimeout(function () { light(lit, false) }, 1400) }
+      // About one signal in three on a two-way link runs the other way: from the OMS into Oracle
+      if (twoWay.indexOf(r.path[0]) !== -1 && Math.random() < 0.35) {
+        var back = edges['oracle>' + r.path[0]]
+        on([nodes[1]])
+        if (!wide.matches || !back) {
+          setTimeout(function () { on([oracle, nodes[0]]); finish() }, 600)
+          return
+        }
+        lit = lit.concat([back.path, back.back])
+        travel(back, function () { on([oracle, nodes[0]]); finish() }, true)
+        return
+      }
       on([oracle, nodes[0]])
       if (!wide.matches) {
         // Phones: no lines, the boxes light up one after the other

@@ -107,7 +107,8 @@ const heroScreens = (() => {
 
 // How we connect Oracle to other systems (Home): one Oracle box (E-Business Suite and Fusion Cloud, since either can
 // connect to every system) on the left, the middleware in the centre, the systems the data reaches on the right.
-// Every 5 seconds one route ([middleware, system]) lights up with an orange signal from EBS or Fusion, picked at random.
+// Every 5 seconds one route ([middleware, system]) lights up with an orange signal from EBS or Fusion, picked at random;
+// a `twoWay` middleware (the OMS) also sends data back to Oracle, so some of its signals run from it to Oracle.
 // Logos are the brands' own files in public/images/integrations/: Oracle, PTC, ZATCA, Boomi, Shopify and WooCommerce
 // from Wikipedia / Wikimedia Commons; FBR, FTA, Haball, TCS, Leopards and Flick from their own websites; DHL from
 // Simple Icons. `logoOnly` when the logo already spells the name (the name is still read out to screen readers).
@@ -125,7 +126,7 @@ const integrationMap = {
   middleware: [
     { id: 'haball', name: 'Haball', note: 'FBR digital invoicing', logo: '/public/images/integrations/haball.png', logoClass: 'imap-logo-haball' },
     { id: 'flick', name: 'Flick', note: 'ZATCA and UAE e-invoicing', logo: '/public/images/integrations/flick.svg', logoClass: 'imap-logo-flick' },
-    { id: 'oms', name: 'Custom OMS', note: 'Order management system we build', icon: 'layers', row: '4 / span 3' },
+    { id: 'oms', name: 'Custom OMS', note: 'Order management system we build; two-way with Oracle', icon: 'layers', row: '4 / span 3', twoWay: true },
     { id: 'boomi', name: 'Dell Boomi', note: 'Integration platform (iPaaS)', logo: '/public/images/integrations/boomi.svg', logoClass: 'imap-logo-boomi', row: '7' },
   ],
   // Systems the data reaches, in boxes grouped by kind
