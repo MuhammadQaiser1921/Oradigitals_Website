@@ -105,25 +105,28 @@ const heroScreens = (() => {
   return withImages.length >= 3 ? withImages : []
 })()
 
-// How we connect Oracle to other systems (Home): Oracle on the left, the middleware in the centre, the systems the
-// data reaches on the right. Every 5 seconds one route (a list of node ids) lights up with an orange signal.
-// Brand logos are files in public/images/integrations/ (Shopify, WooCommerce and DHL from Simple Icons, CC0; logoOnly
-// when the logo already spells the name); a node without `logo` shows its name as a coloured wordmark until the official logo file is supplied.
+// How we connect Oracle to other systems (Home): one Oracle box (E-Business Suite and Fusion Cloud, since either can
+// connect to every system) on the left, the middleware in the centre, the systems the data reaches on the right.
+// Every 5 seconds one route ([middleware, system]) lights up with an orange signal from EBS or Fusion, picked at random.
+// Logos are the brands' own files in public/images/integrations/: Oracle, PTC, ZATCA, Boomi, Shopify and WooCommerce
+// from Wikipedia / Wikimedia Commons; FBR, FTA, Haball, TCS, Leopards and Flick from their own websites; DHL from
+// Simple Icons. `logoOnly` when the logo already spells the name (the name is still read out to screen readers).
 const integrationMap = {
   columns: [
     { id: 'oracle', label: 'Oracle ERP' },
     { id: 'middleware', label: 'Middleware' },
     { id: 'targets', label: 'Connected systems' },
   ],
+  oracleLogo: '/public/images/integrations/oracle.svg',
   sources: [
-    { id: 'ebs', name: 'E-Business Suite', brand: 'Oracle' },
-    { id: 'fusion', name: 'Fusion Cloud', brand: 'Oracle' },
+    { id: 'ebs', name: 'E-Business Suite' },
+    { id: 'fusion', name: 'Fusion Cloud' },
   ],
   middleware: [
-    { id: 'haball', name: 'Haball', note: 'FBR digital invoicing', color: '#1f9a54' },
-    { id: 'flick', name: 'Flick', note: 'ZATCA and UAE e-invoicing', logo: '/public/images/flick-logo.svg' },
+    { id: 'haball', name: 'Haball', note: 'FBR digital invoicing', logo: '/public/images/integrations/haball.png', logoClass: 'imap-logo-haball' },
+    { id: 'flick', name: 'Flick', note: 'ZATCA and UAE e-invoicing', logo: '/public/images/integrations/flick.svg', logoClass: 'imap-logo-flick' },
     { id: 'oms', name: 'Custom OMS', note: 'Order management system we build', icon: 'layers', row: '4 / span 3' },
-    { id: 'boomi', name: 'Dell Boomi', note: 'Integration platform (iPaaS)', color: '#0b6fb8', row: '7' },
+    { id: 'boomi', name: 'Dell Boomi', note: 'Integration platform (iPaaS)', logo: '/public/images/integrations/boomi.svg', logoClass: 'imap-logo-boomi', row: '7' },
   ],
   // Systems the data reaches, in boxes grouped by kind
   targets: [
@@ -131,17 +134,15 @@ const integrationMap = {
       id: 'tax-pk',
       label: 'Tax authority: Pakistan',
       icon: 'tax',
-      items: [
-        { id: 'fbr', name: 'FBR', note: 'Pakistan', color: '#0b6b3a' },
-      ],
+      items: [{ id: 'fbr', name: 'FBR, Federal Board of Revenue', logo: '/public/images/integrations/fbr.png', logoClass: 'imap-logo-fbr', logoOnly: true }],
     },
     {
       id: 'tax-gulf',
       label: 'Tax authorities: Saudi Arabia and UAE',
       icon: 'tax',
       items: [
-        { id: 'zatca', name: 'ZATCA', note: 'Saudi Arabia', color: '#1d6f74' },
-        { id: 'fta', name: 'FTA', note: 'UAE', color: '#9a7b2f' },
+        { id: 'zatca', name: 'ZATCA, Saudi Arabia', logo: '/public/images/integrations/zatca.svg', logoClass: 'imap-logo-zatca', logoOnly: true },
+        { id: 'fta', name: 'Federal Tax Authority, UAE', logo: '/public/images/integrations/fta.png', logoClass: 'imap-logo-fta', logoOnly: true },
       ],
     },
     {
@@ -149,8 +150,8 @@ const integrationMap = {
       label: 'Couriers',
       icon: 'truck',
       items: [
-        { id: 'tcs', name: 'TCS', color: '#e2231a' },
-        { id: 'leopards', name: 'Leopards', color: '#c8102e' },
+        { id: 'tcs', name: 'TCS', logo: '/public/images/integrations/tcs.png', logoClass: 'imap-logo-tcs', logoOnly: true },
+        { id: 'leopards', name: 'Leopards Courier', logo: '/public/images/integrations/leopards.png', logoClass: 'imap-logo-leopards', logoOnly: true },
         { id: 'dhl', name: 'DHL', logo: '/public/images/integrations/dhl.svg', logoClass: 'imap-logo-dhl', logoOnly: true },
       ],
     },
@@ -159,8 +160,8 @@ const integrationMap = {
       label: 'Online stores',
       icon: 'shopping',
       items: [
-        { id: 'shopify', name: 'Shopify', logo: '/public/images/integrations/shopify.svg' },
-        { id: 'woocommerce', name: 'WooCommerce', logo: '/public/images/integrations/woocommerce.svg', logoClass: 'imap-logo-wide', logoOnly: true },
+        { id: 'shopify', name: 'Shopify', logo: '/public/images/integrations/shopify.svg', logoClass: 'imap-logo-shopify', logoOnly: true },
+        { id: 'woocommerce', name: 'WooCommerce', logo: '/public/images/integrations/woocommerce.svg', logoClass: 'imap-logo-woo', logoOnly: true },
       ],
     },
     {
@@ -173,22 +174,20 @@ const integrationMap = {
       id: 'plm',
       label: 'Product lifecycle (PLM)',
       icon: 'layers',
-      items: [
-        { id: 'plm', name: 'Windchill PLM', note: 'PTC', color: '#5bb135' },
-      ],
+      items: [{ id: 'plm', name: 'Windchill PLM', logo: '/public/images/integrations/ptc.svg', logoClass: 'imap-logo-ptc' }],
     },
   ],
   routes: [
-    ['ebs', 'haball', 'fbr'],
-    ['ebs', 'flick', 'zatca'],
-    ['ebs', 'flick', 'fta'],
-    ['ebs', 'oms', 'tcs'],
-    ['ebs', 'oms', 'leopards'],
-    ['ebs', 'oms', 'dhl'],
-    ['ebs', 'oms', 'shopify'],
-    ['ebs', 'oms', 'woocommerce'],
-    ['ebs', 'oms', 'bank'],
-    ['fusion', 'boomi', 'plm'],
+    ['haball', 'fbr'],
+    ['flick', 'zatca'],
+    ['flick', 'fta'],
+    ['oms', 'tcs'],
+    ['oms', 'leopards'],
+    ['oms', 'dhl'],
+    ['oms', 'shopify'],
+    ['oms', 'woocommerce'],
+    ['oms', 'bank'],
+    ['boomi', 'plm'],
   ],
 }
 

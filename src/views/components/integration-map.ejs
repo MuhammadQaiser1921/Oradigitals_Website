@@ -1,6 +1,7 @@
-<%# How we connect Oracle (Home): Oracle on the left, middleware in the centre and the connected systems on the
-    right, in six rows. Grey dotted lines (drawn by the script below from the boxes' positions) join them; every
-    5 seconds a random route sends an orange signal along its lines and lights up each box it passes.
+<%# How we connect Oracle (Home): one Oracle box (E-Business Suite and Fusion Cloud, either can connect to every
+    system) on the left, middleware in the centre and the connected systems on the right, in six rows. Grey dotted
+    lines (drawn by the script below from the boxes' positions) join them; every 5 seconds a random route sends an
+    orange signal from EBS or Fusion along its lines and lights up each box it passes.
     Phones stack the three columns and light the boxes in turn instead of drawing lines.
     Screen readers get the routes as a plain list. %>
 <%
@@ -10,39 +11,37 @@
   const routes = props.routes || []
   const columns = props.columns || []
   const nodeName = {}
-  sources.forEach((n) => { nodeName[n.id] = `${n.brand} ${n.name}` })
   middleware.forEach((n) => { nodeName[n.id] = n.name })
   const groupOf = {}
   targets.forEach((g) => g.items.forEach((n) => { nodeName[n.id] = n.name; groupOf[n.id] = g.id }))
-  // The script needs each route's last box and the group box the line ends at
+  // The script needs each route's boxes, the group box its line ends at, and the Oracle products a signal starts from
   const routeData = routes.map((r) => ({ path: r, group: groupOf[r[r.length - 1]] }))
-  const brandMark = (n) => {
-    if (n.logo) return `<img class="imap-logo ${n.logoClass || ''}" src="${n.logo}" alt="" width="24" height="24" />`
-    return ''
-  }
+  const sourceIds = sources.map((n) => n.id)
+  const oracleName = 'Oracle ' + sources.map((n) => n.name).join(' or ')
 %>
 <section class="section imap-section" id="<%= props.id || 'integrations' %>">
   <div class="container">
     <%- include('../partials/section-header', { props }) %>
 
-    <div class="imap" data-imap data-routes="<%= JSON.stringify(routeData) %>">
+    <div class="imap" data-imap data-routes="<%= JSON.stringify(routeData) %>" data-sources="<%= JSON.stringify(sourceIds) %>">
       <svg class="imap-lines" aria-hidden="true" focusable="false"></svg>
 
       <% columns.forEach((c, i) => { %>
         <p class="imap-col-label imap-col-label-<%= i + 1 %>" aria-hidden="true"><%= c.label %></p>
       <% }) %>
 
-      <% sources.forEach((n, i) => { %>
-        <div class="imap-node imap-source imap-source-<%= i + 1 %>" data-node="<%= n.id %>" aria-hidden="true">
-          <span class="imap-oracle-word"><%= n.brand %></span>
-          <span class="imap-source-name"><%= n.name %></span>
-        </div>
-      <% }) %>
+      <%# Oracle: both products in one box %>
+      <div class="imap-node imap-source" data-node="oracle" aria-hidden="true">
+        <img class="imap-oracle-logo" src="<%= props.oracleLogo %>" alt="" />
+        <% sources.forEach((n) => { %>
+          <div class="imap-item imap-source-item" data-node="<%= n.id %>"><span class="imap-item-name"><%= n.name %></span></div>
+        <% }) %>
+      </div>
 
       <% middleware.forEach((n, i) => { %>
         <div class="imap-node imap-mid" data-node="<%= n.id %>" style="grid-row: <%= n.row || i + 2 %>" aria-hidden="true">
           <% if (n.logo) { %>
-            <img class="imap-mid-logo" src="<%= n.logo %>" alt="" />
+            <img class="imap-mid-logo <%= n.logoClass || '' %>" src="<%= n.logo %>" alt="" />
           <% } else if (n.icon) { %>
             <span class="imap-mid-title">
               <%- include('../partials/svg-icon', { iconName: n.icon, iconClass: 'imap-mid-icon' }) %>
@@ -65,8 +64,8 @@
             <% g.items.forEach((n) => { %>
               <div class="imap-item" data-node="<%= n.id %>">
                 <% if (n.logo) { %>
-                  <%- brandMark(n) %>
-                  <% if (n.logoOnly) { %><span class="sr-only"><%= n.name %></span><% } else { %><span class="imap-item-name"><%= n.name %></span><% } %>
+                  <img class="imap-logo <%= n.logoClass || '' %>" src="<%= n.logo %>" alt="" />
+                  <% if (!n.logoOnly) { %><span class="imap-item-name"><%= n.name %></span><% } %>
                 <% } else if (n.icon) { %>
                   <%- include('../partials/svg-icon', { iconName: n.icon, iconClass: 'imap-item-icon' }) %>
                   <span class="imap-item-name"><%= n.name %></span>
@@ -83,7 +82,7 @@
 
     <ul class="sr-only">
       <% routes.forEach((r) => { %>
-        <li><%= r.map((id) => nodeName[id]).join(' to ') %></li>
+        <li><%= [oracleName].concat(r.map((id) => nodeName[id])).join(' to ') %></li>
       <% }) %>
     </ul>
   </div>
@@ -95,6 +94,8 @@
     if (!map) return
     var svg = map.querySelector('.imap-lines')
     var routes = JSON.parse(map.getAttribute('data-routes'))
+    var sources = JSON.parse(map.getAttribute('data-sources'))
+    var oracle = map.querySelector('[data-node="oracle"]')
     var NS = 'http://www.w3.org/2000/svg'
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
     var wide = window.matchMedia('(min-width: 900px)')
@@ -119,7 +120,7 @@
         'V' + (y2 - s * r) + 'Q' + xm + ' ' + y2 + ' ' + (xm + r) + ' ' + y2 + 'H' + x2
     }
 
-    // One line per pair of boxes a route passes through; a line from the centre column ends at the group box
+    // One line from the Oracle box to each middleware box, and one from each middleware box to each group box it serves
     function layout() {
       svg.innerHTML = ''
       edges = {}
@@ -128,8 +129,8 @@
       svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h)
       var pairs = []
       routes.forEach(function (r) {
-        pairs.push([r.path[0], r.path[1], '[data-node="' + r.path[1] + '"]'])
-        pairs.push([r.path[1], r.group, '[data-group="' + r.group + '"]'])
+        pairs.push(['oracle', r.path[0], '[data-node="' + r.path[0] + '"]'])
+        pairs.push([r.path[0], r.group, '[data-group="' + r.group + '"]'])
       })
       // Lines into the same box arrive spread over its height
       var incoming = {}
@@ -193,20 +194,22 @@
     }
 
     function send() {
+      // A random route, starting from EBS or Fusion at random (both connect to every system)
       var r = routes[Math.floor(Math.random() * routes.length)]
-      var nodes = r.path.map(function (id) { return map.querySelector('[data-node="' + id + '"]') })
+      var src = sources[Math.floor(Math.random() * sources.length)]
+      var nodes = [src].concat(r.path).map(function (id) { return map.querySelector('[data-node="' + id + '"]') })
       var group = map.querySelector('[data-group="' + r.group + '"]')
       var lit = []
       function on(els) { light(els, true); lit = lit.concat(els) }
       function finish() { setTimeout(function () { light(lit, false) }, 1400) }
-      on([nodes[0]])
+      on([oracle, nodes[0]])
       if (!wide.matches) {
         // Phones: no lines, the boxes light up one after the other
         setTimeout(function () { on([nodes[1]]) }, 500)
         setTimeout(function () { on([group, nodes[2]]); finish() }, 1000)
         return
       }
-      var e1 = edges[r.path[0] + '>' + r.path[1]], e2 = edges[r.path[1] + '>' + r.group]
+      var e1 = edges['oracle>' + r.path[0]], e2 = edges[r.path[0] + '>' + r.group]
       if (!e1 || !e2) return
       lit = lit.concat([e1.path, e1.tip, e2.path, e2.tip])
       travel(e1, function () {
