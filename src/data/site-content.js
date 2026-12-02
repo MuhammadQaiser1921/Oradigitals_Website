@@ -122,17 +122,24 @@ const integrationMap = {
   middleware: [
     { id: 'haball', name: 'Haball', note: 'FBR digital invoicing', color: '#1f9a54' },
     { id: 'flick', name: 'Flick', note: 'ZATCA and UAE e-invoicing', logo: '/public/images/flick-logo.svg' },
-    { id: 'oms', name: 'Custom OMS', note: 'Order management system we build', icon: 'layers', row: '4 / span 2' },
-    { id: 'boomi', name: 'Dell Boomi', note: 'Integration platform (iPaaS)', color: '#0b6fb8', row: '6' },
+    { id: 'oms', name: 'Custom OMS', note: 'Order management system we build', icon: 'layers', row: '4 / span 3' },
+    { id: 'boomi', name: 'Dell Boomi', note: 'Integration platform (iPaaS)', color: '#0b6fb8', row: '7' },
   ],
   // Systems the data reaches, in boxes grouped by kind
   targets: [
     {
-      id: 'tax',
-      label: 'Tax authorities',
+      id: 'tax-pk',
+      label: 'Tax authority: Pakistan',
       icon: 'tax',
       items: [
         { id: 'fbr', name: 'FBR', note: 'Pakistan', color: '#0b6b3a' },
+      ],
+    },
+    {
+      id: 'tax-gulf',
+      label: 'Tax authorities: Saudi Arabia and UAE',
+      icon: 'tax',
+      items: [
         { id: 'zatca', name: 'ZATCA', note: 'Saudi Arabia', color: '#1d6f74' },
         { id: 'fta', name: 'FTA', note: 'UAE', color: '#9a7b2f' },
       ],
