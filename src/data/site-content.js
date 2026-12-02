@@ -109,7 +109,8 @@ const heroScreens = (() => {
 // connect to every system) on the left, the middleware in the centre, the systems the data reaches on the right.
 // Every 5 seconds one route ([middleware, system]) lights up with an orange signal from EBS or Fusion, picked at random;
 // a `twoWay` middleware (the OMS) also sends data back to Oracle, so some of its signals run from it to Oracle.
-// Logos are the brands' own files in public/images/integrations/: Oracle, PTC, ZATCA, Boomi, Shopify and WooCommerce
+// Logos are the brands' own files in public/images/integrations/: Oracle, PTC, ZATCA, Boomi, Shopify, WooCommerce, Daraz,
+// Amazon, eBay, MCB and Bank Alfalah
 // from Wikipedia / Wikimedia Commons; FBR, FTA, Haball, TCS, Leopards and Flick from their own websites; DHL from
 // Simple Icons. `logoOnly` when the logo already spells the name (the name is still read out to screen readers).
 const integrationMap = {
@@ -158,18 +159,25 @@ const integrationMap = {
     },
     {
       id: 'stores',
-      label: 'Online stores',
+      label: 'Online stores and marketplaces',
       icon: 'shopping',
       items: [
         { id: 'shopify', name: 'Shopify', logo: '/public/images/integrations/shopify.svg', logoClass: 'imap-logo-shopify', logoOnly: true },
         { id: 'woocommerce', name: 'WooCommerce', logo: '/public/images/integrations/woocommerce.svg', logoClass: 'imap-logo-woo', logoOnly: true },
+        { id: 'daraz', name: 'Daraz', logo: '/public/images/integrations/daraz.png', logoClass: 'imap-logo-daraz', logoOnly: true },
+        { id: 'amazon', name: 'Amazon', logo: '/public/images/integrations/amazon.svg', logoClass: 'imap-logo-amazon', logoOnly: true },
+        { id: 'ebay', name: 'eBay', logo: '/public/images/integrations/ebay.svg', logoClass: 'imap-logo-ebay', logoOnly: true },
       ],
     },
     {
       id: 'banks',
       label: 'Banks',
       icon: 'bank',
-      items: [{ id: 'bank', name: 'Bank APIs', icon: 'bank' }],
+      items: [
+        { id: 'mcb', name: 'MCB Bank', logo: '/public/images/integrations/mcb.svg', logoClass: 'imap-logo-mcb' },
+        { id: 'alfalah', name: 'Bank Alfalah', logo: '/public/images/integrations/alfalah.png', logoClass: 'imap-logo-alfalah', logoOnly: true },
+        { id: 'bank', name: 'Other banks', icon: 'bank' },
+      ],
     },
     {
       id: 'plm',
@@ -187,6 +195,11 @@ const integrationMap = {
     ['oms', 'dhl'],
     ['oms', 'shopify'],
     ['oms', 'woocommerce'],
+    ['oms', 'daraz'],
+    ['oms', 'amazon'],
+    ['oms', 'ebay'],
+    ['oms', 'mcb'],
+    ['oms', 'alfalah'],
     ['oms', 'bank'],
     ['boomi', 'plm'],
   ],
