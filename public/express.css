@@ -4951,17 +4951,22 @@ a.page-hero-panel:hover {
   text-align: center;
 }
 
+/* Trustpilot draws its button (182 x 38 px) centred at the top of a 300 x 52 px frame. Negative margins take
+   the empty frame edges out of the layout, so the button itself lines up with the text and the row stays centred. */
 .trustpilot-collector {
-  width: 100%;
-  max-width: 300px;
-  min-height: 52px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  flex: 0 0 300px;
+  width: 300px;
+  height: 52px;
+  margin: 0 -59px -14px;
+  text-align: center;
 }
 
 .trustpilot-collector .trustpilot-widget {
   width: 100%;
+}
+
+.trustpilot-collector .trustpilot-widget > a {
+  line-height: 38px;
 }
 
 /* Fallback link while Trustpilot's script loads (or if it is blocked) */
