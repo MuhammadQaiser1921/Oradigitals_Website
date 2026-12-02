@@ -1,6 +1,6 @@
 # To-Do — OraDigitals website
 
-Full review of all 31 pages on 28 Oct 2026; all development items that didn't need your input were done on 29 Oct 2026 (see *Done* at the end). Every page loads, there are no broken links, nothing overflows on phones, and no page shows a browser error. What remains is listed below.
+Full review of all 31 pages on 28 Oct 2026; all development items that didn't need your input were done on 29 Oct 2026 (see *Done* at the end). **Checked again 2 Dec 2026:** all 36 pages load, there are no broken links or missing anchors, nothing overflows on phones (390 px), and all 94 automated checks pass. What remains is listed below.
 
 **[You]** = needs your answer, a decision or material (photos, text). **[Dev]** = development work that can be done as soon as you say go.
 For content questions, write the answer under the item (*"Keep"*, *"Remove"*, *"Change to: …"*).
@@ -65,8 +65,9 @@ For content questions, write the answer under the item (*"Keep"*, *"Remove"*, *"
 ### Integration map logos (Home)
 
 ### Software screenshots (Home)
-- [ ] **[You] Screenshots for the Home hero** (2 Dec) — the Home hero shows screens of software we built, as on PixelPK: one row of window frames under the buttons, drifting slowly sideways, each with its title and client and a link to the case study or product. The live site leaves the row out until at least three screenshots arrive; your local preview shows a marked placeholder in each frame. Send one screenshot per frame (a full-screen capture of the main screen, about 1600 × 1000 px or larger, PNG; blur or use test data for customer names, phone numbers and amounts):
-  1. Treet Order Management System: the order dashboard
+- [ ] **[You] Treet data in the screenshots** (2 Dec) — the OMS dashboard (Home hero and Treet case study) shows real order numbers, courier tracking numbers and FBR invoice numbers; the dispatch note (Treet case study) shows Treet product names, SKUs and a dispatch number. Confirm Treet is happy for these to be public, or send blurred versions.
+- [ ] **[You] Screenshots for the Home hero** (2 Dec) — the Home hero shows screens of software we built, as on PixelPK: one row of window frames under the buttons, drifting slowly sideways, each with its title and client and a link to the case study or product. **2 of 7 frames have a screenshot now** (Vacuum Forming Quality Prediction and the Treet OMS dashboard, 2 Dec); the live site leaves the row out until at least three do, so **one more is needed**. Your local preview shows a marked placeholder in the others. Send one screenshot per frame (a full-screen capture of the main screen, about 1600 × 1000 px or larger, PNG; blur or use test data for customer names, phone numbers and amounts):
+  1. ~~Treet Order Management System: the order dashboard~~ (done 2 Dec)
   2. Treet Daraz orders in the OMS
   3. Primmeshiper: the order / courier booking screen
   4. InvestMenter: the VAT return or bank reconciliation screen
@@ -169,6 +170,10 @@ Phones, tablets and desktops (320–1920 px) all work without sideways scrolling
 ---
 
 ## Done
+
+- [x] **Treet case study screenshots** (2 Dec) — the OMS dashboard (under *Centralized Order Management Dashboard*) and the dispatch note form (under *Automated Courier and Dispatch Integration*), each with a caption. See *Treet data in the screenshots* above.
+- [x] **Hero screenshot frames** (2 Dec) — the three window dots are red, yellow and green, like macOS / Linux window buttons.
+- [x] **Integration map** (2 Dec) — Oracle, middleware and connected systems are all clusters of round logo badges on a dot-grid panel; the connected systems pack into two columns with curved dotted lines routed through the gaps; every 5 s two or three signals run at once; Punjab Revenue Authority added beside FBR (through Haball, confirmed); ZATCA shows its emblem; "two-way with Oracle" removed from the OMS label.
 
 - [x] **First hero screenshot** (2 Dec) — the Vacuum Forming Quality Prediction app (a machine-learning app) is the first frame in the Home hero row, linking to App Development. The live site shows the row once at least three frames have screenshots, so two more are needed.
 
