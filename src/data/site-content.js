@@ -127,16 +127,19 @@ const integrationMap = {
   middleware: [
     { id: 'haball', name: 'Haball', note: 'FBR digital invoicing', logo: '/public/images/integrations/haball.png', logoClass: 'imap-logo-haball' },
     { id: 'flick', name: 'Flick', note: 'ZATCA and UAE e-invoicing', logo: '/public/images/integrations/flick.svg', logoClass: 'imap-logo-flick' },
-    { id: 'oms', name: 'Custom OMS', note: 'Order management, two-way with Oracle', icon: 'layers', row: '4 / span 3', twoWay: true },
+    { id: 'oms', name: 'Custom OMS', note: 'Order management', icon: 'layers', row: '4 / span 3', twoWay: true },
     { id: 'boomi', name: 'Dell Boomi', note: 'Integration platform (iPaaS)', logo: '/public/images/integrations/boomi.svg', logoClass: 'imap-logo-boomi', row: '7' },
   ],
   // Systems the data reaches, in clusters grouped by kind; `col: 2` puts a cluster in the right-hand column
   targets: [
     {
       id: 'tax-pk',
-      label: 'Tax authority: Pakistan',
+      label: 'Tax authorities: Pakistan',
       icon: 'tax',
-      items: [{ id: 'fbr', name: 'FBR, Federal Board of Revenue', short: 'FBR', logo: '/public/images/integrations/fbr.png', logoClass: 'imap-logo-fbr' }],
+      items: [
+        { id: 'fbr', name: 'FBR, Federal Board of Revenue', short: 'FBR', logo: '/public/images/integrations/fbr.png', logoClass: 'imap-logo-fbr' },
+        { id: 'pra', name: 'Punjab Revenue Authority', short: 'PRA', logo: '/public/images/integrations/pra.png', logoClass: 'imap-logo-pra' },
+      ],
     },
     {
       id: 'tax-gulf',
@@ -144,7 +147,7 @@ const integrationMap = {
       label: 'Tax authorities: Saudi Arabia and UAE',
       icon: 'tax',
       items: [
-        { id: 'zatca', name: 'ZATCA, Saudi Arabia', short: 'ZATCA', logo: '/public/images/integrations/zatca.svg', logoClass: 'imap-logo-zatca' },
+        { id: 'zatca', name: 'ZATCA, Saudi Arabia', short: 'ZATCA', logo: '/public/images/integrations/zatca-emblem.png', logoClass: 'imap-logo-zatca' },
         { id: 'fta', name: 'Federal Tax Authority, UAE', short: 'FTA (UAE)', logo: '/public/images/integrations/fta.png', logoClass: 'imap-logo-fta' },
       ],
     },
@@ -191,6 +194,7 @@ const integrationMap = {
   ],
   routes: [
     ['haball', 'fbr'],
+    ['haball', 'pra'],
     ['flick', 'zatca'],
     ['flick', 'fta'],
     ['oms', 'tcs'],
