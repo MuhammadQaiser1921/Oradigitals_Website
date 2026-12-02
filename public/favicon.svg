@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="9.5 235 1300 1300" width="64" height="64">
-  <!-- The OraDigitals symbol in white on the logo navy -->
-  <rect x="9.5" y="235" width="1300" height="1300" rx="280" fill="#233b56"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-130.5 95 1580 1580" width="64" height="64">
+  <!-- The OraDigitals symbol in white on a round logo-navy badge -->
+  <circle cx="659.5" cy="885" r="790" fill="#233b56"/>
   <g fill="none" stroke="#ffffff" stroke-width="71">
     <path d="M266,667 V1271.5 A44.5,44.5 0 0 0 310.5,1316 H835"/>
     <path d="M484,454.5 H1007.5 A44.5,44.5 0 0 1 1052,499 V1103"/>
