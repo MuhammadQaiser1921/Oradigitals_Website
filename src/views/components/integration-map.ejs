@@ -61,19 +61,18 @@
             <%- include('../partials/svg-icon', { iconName: g.icon, iconClass: 'imap-group-icon' }) %>
             <%= g.label %>
           </p>
-          <div class="imap-group-items">
+          <%# A cluster of round logo badges, each with its short name underneath %>
+          <div class="imap-group-items imap-cluster">
             <% g.items.forEach((n) => { %>
-              <div class="imap-item" data-node="<%= n.id %>">
-                <% if (n.logo) { %>
-                  <img class="imap-logo <%= n.logoClass || '' %>" src="<%= n.logo %>" alt="" />
-                  <% if (!n.logoOnly) { %><span class="imap-item-name"><%= n.name %></span><% } %>
-                <% } else if (n.icon) { %>
-                  <%- include('../partials/svg-icon', { iconName: n.icon, iconClass: 'imap-item-icon' }) %>
-                  <span class="imap-item-name"><%= n.name %></span>
-                <% } else { %>
-                  <span class="imap-wordmark" style="--brand: <%= n.color %>"><%= n.name %></span>
-                <% } %>
-                <% if (n.note) { %><span class="imap-note"><%= n.note %></span><% } %>
+              <div class="imap-item imap-bubble-item" data-node="<%= n.id %>">
+                <span class="imap-bubble">
+                  <% if (n.logo) { %>
+                    <img class="imap-logo <%= n.logoClass || '' %>" src="<%= n.logo %>" alt="" />
+                  <% } else { %>
+                    <%- include('../partials/svg-icon', { iconName: n.icon || 'building', iconClass: 'imap-item-icon' }) %>
+                  <% } %>
+                </span>
+                <span class="imap-bubble-name"><%= n.short || n.name %></span>
               </div>
             <% }) %>
           </div>

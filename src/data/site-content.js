@@ -112,7 +112,7 @@ const heroScreens = (() => {
 // Logos are the brands' own files in public/images/integrations/: Oracle, PTC, ZATCA, Boomi, Shopify, WooCommerce, Daraz,
 // Amazon, eBay, MCB and Bank Alfalah
 // from Wikipedia / Wikimedia Commons; FBR, FTA, Haball, TCS, Leopards and Flick from their own websites; DHL from
-// Simple Icons. `logoOnly` when the logo already spells the name (the name is still read out to screen readers).
+// Simple Icons. Each connected system shows as a round logo badge with its `short` name (or `name`) underneath.
 const integrationMap = {
   columns: [
     { id: 'oracle', label: 'Oracle ERP' },
@@ -136,15 +136,15 @@ const integrationMap = {
       id: 'tax-pk',
       label: 'Tax authority: Pakistan',
       icon: 'tax',
-      items: [{ id: 'fbr', name: 'FBR, Federal Board of Revenue', logo: '/public/images/integrations/fbr.png', logoClass: 'imap-logo-fbr', logoOnly: true }],
+      items: [{ id: 'fbr', name: 'FBR, Federal Board of Revenue', short: 'FBR', logo: '/public/images/integrations/fbr.png', logoClass: 'imap-logo-fbr' }],
     },
     {
       id: 'tax-gulf',
       label: 'Tax authorities: Saudi Arabia and UAE',
       icon: 'tax',
       items: [
-        { id: 'zatca', name: 'ZATCA, Saudi Arabia', logo: '/public/images/integrations/zatca.svg', logoClass: 'imap-logo-zatca', logoOnly: true },
-        { id: 'fta', name: 'Federal Tax Authority, UAE', logo: '/public/images/integrations/fta.png', logoClass: 'imap-logo-fta', logoOnly: true },
+        { id: 'zatca', name: 'ZATCA, Saudi Arabia', short: 'ZATCA', logo: '/public/images/integrations/zatca.svg', logoClass: 'imap-logo-zatca' },
+        { id: 'fta', name: 'Federal Tax Authority, UAE', short: 'FTA (UAE)', logo: '/public/images/integrations/fta.png', logoClass: 'imap-logo-fta' },
       ],
     },
     {
@@ -152,9 +152,9 @@ const integrationMap = {
       label: 'Couriers',
       icon: 'truck',
       items: [
-        { id: 'tcs', name: 'TCS', logo: '/public/images/integrations/tcs.png', logoClass: 'imap-logo-tcs', logoOnly: true },
-        { id: 'leopards', name: 'Leopards Courier', logo: '/public/images/integrations/leopards.png', logoClass: 'imap-logo-leopards', logoOnly: true },
-        { id: 'dhl', name: 'DHL', logo: '/public/images/integrations/dhl.svg', logoClass: 'imap-logo-dhl', logoOnly: true },
+        { id: 'tcs', name: 'TCS', logo: '/public/images/integrations/tcs.png', logoClass: 'imap-logo-tcs' },
+        { id: 'leopards', name: 'Leopards Courier', short: 'Leopards', logo: '/public/images/integrations/leopards.png', logoClass: 'imap-logo-leopards' },
+        { id: 'dhl', name: 'DHL', logo: '/public/images/integrations/dhl.svg', logoClass: 'imap-logo-dhl' },
       ],
     },
     {
@@ -162,11 +162,11 @@ const integrationMap = {
       label: 'Online stores and marketplaces',
       icon: 'shopping',
       items: [
-        { id: 'shopify', name: 'Shopify', logo: '/public/images/integrations/shopify.svg', logoClass: 'imap-logo-shopify', logoOnly: true },
-        { id: 'woocommerce', name: 'WooCommerce', logo: '/public/images/integrations/woocommerce.svg', logoClass: 'imap-logo-woo', logoOnly: true },
-        { id: 'daraz', name: 'Daraz', logo: '/public/images/integrations/daraz.png', logoClass: 'imap-logo-daraz', logoOnly: true },
-        { id: 'amazon', name: 'Amazon', logo: '/public/images/integrations/amazon.svg', logoClass: 'imap-logo-amazon', logoOnly: true },
-        { id: 'ebay', name: 'eBay', logo: '/public/images/integrations/ebay.svg', logoClass: 'imap-logo-ebay', logoOnly: true },
+        { id: 'shopify', name: 'Shopify', logo: '/public/images/integrations/shopify.svg', logoClass: 'imap-logo-shopify' },
+        { id: 'woocommerce', name: 'WooCommerce', logo: '/public/images/integrations/woocommerce.svg', logoClass: 'imap-logo-woo' },
+        { id: 'daraz', name: 'Daraz', logo: '/public/images/integrations/daraz.png', logoClass: 'imap-logo-daraz' },
+        { id: 'amazon', name: 'Amazon', logo: '/public/images/integrations/amazon.svg', logoClass: 'imap-logo-amazon' },
+        { id: 'ebay', name: 'eBay', logo: '/public/images/integrations/ebay.svg', logoClass: 'imap-logo-ebay' },
       ],
     },
     {
@@ -175,7 +175,7 @@ const integrationMap = {
       icon: 'bank',
       items: [
         { id: 'mcb', name: 'MCB Bank', logo: '/public/images/integrations/mcb.svg', logoClass: 'imap-logo-mcb' },
-        { id: 'alfalah', name: 'Bank Alfalah', logo: '/public/images/integrations/alfalah.png', logoClass: 'imap-logo-alfalah', logoOnly: true },
+        { id: 'alfalah', name: 'Bank Alfalah', logo: '/public/images/integrations/alfalah.png', logoClass: 'imap-logo-alfalah' },
         { id: 'bank', name: 'Other banks', icon: 'bank' },
       ],
     },
