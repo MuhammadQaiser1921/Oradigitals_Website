@@ -94,11 +94,19 @@ const caseStudiesData = [
     <li>Coordination of order fulfillment across connected systems.</li>
   </ul>
   <p>The dashboard provides operations teams with a unified view of relevant e-commerce processes, reducing the need to manage each integration independently.</p>
+  <figure class="cs-figure">
+    <img src="/public/images/work/treet-oms-dashboard.jpg" alt="OMS dashboard showing total orders, sales and units sold, pending orders, dispatch, FBR, bank and customer verification counts, and the orders summary table" width="1506" height="719" loading="lazy" />
+    <figcaption>The OMS dashboard: order and sales totals, pending dispatch, FBR, bank and customer verification counts, and the orders summary.</figcaption>
+  </figure>
 
   <h3>3. Automated Courier and Dispatch Integration</h3>
   <p>OraDigitals integrated the OMS with designated courier service providers through their APIs.</p>
   <p>The integration supports automated shipment booking, tracking information, and delivery status updates. These workflows connect order processing with logistics operations, improving visibility into the movement of orders from dispatch through delivery.</p>
   <p>Custom Oracle EBS forms were also developed to support e-commerce operations, including a Dispatch Order form for dispatch management and tracking.</p>
+  <figure class="cs-figure">
+    <img src="/public/images/work/treet-oms-dispatch-note.jpg" alt="OMS dispatch note form showing a dispatch number verified by the gate, with the orders, SKUs, product names and quantities it contains" width="1311" height="780" loading="lazy" />
+    <figcaption>The dispatch note form: each dispatch is verified at the gate, with the orders, SKUs and quantities it carries.</figcaption>
+  </figure>
 
   <h3>4. Banking Integration and Payment Verification</h3>
   <p>To support payment validation, the OMS integrates with partner banking APIs to verify eligible transactions.</p>

@@ -4137,6 +4137,28 @@ a.page-hero-panel:hover {
   line-height: 1.35;
 }
 
+/* Screenshots inside a case study, framed like a window, with a caption */
+.cs-figure {
+  margin: 1.75rem 0 2rem;
+}
+
+.cs-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.cs-figure figcaption {
+  margin-top: 0.7rem;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  text-align: center;
+}
+
 .cs-article-section h4 {
   font-size: 1.02rem;
   font-weight: 700;
