@@ -126,29 +126,6 @@
       return 'M' + x1 + ' ' + y1 + 'C' + (x1 + dx * 0.5) + ' ' + (y1 + wob) + ' ' + (x2 - dx * 0.5) + ' ' + (y2 - wob) + ' ' + x2 + ' ' + y2
     }
 
-    // Curve from (x1, y1) into an end point approached along (dx, dy); returns the path and points along it
-    function sideCurve(x1, y1, end, seed) {
-      var wob = ((Math.round(seed * 7) % 9) - 4) * 5
-      var reach = Math.max(60, Math.hypot(end.x - x1, end.y - y1) * 0.4)
-      var c1 = { x: x1 + (end.x - x1) * 0.5, y: y1 + wob }
-      var c2 = end.dy === 0 ? { x: end.x - (end.x - x1) * 0.5, y: end.y - wob } : { x: end.x, y: end.y - end.dy * reach }
-      var points = []
-      for (var t = 0.08; t < 0.95; t += 0.04) {
-        var u = 1 - t
-        points.push({
-          x: u * u * u * x1 + 3 * u * u * t * c1.x + 3 * u * t * t * c2.x + t * t * t * end.x,
-          y: u * u * u * y1 + 3 * u * u * t * c1.y + 3 * u * t * t * c2.y + t * t * t * end.y,
-        })
-      }
-      return { d: 'M' + x1 + ' ' + y1 + 'C' + c1.x + ' ' + c1.y + ' ' + c2.x + ' ' + c2.y + ' ' + end.x + ' ' + end.y, points: points }
-    }
-
-    function blocked(points, rects) {
-      return points.some(function (p) {
-        return rects.some(function (r) { return p.x > r.left - 6 && p.x < r.right + 6 && p.y > r.top - 6 && p.y < r.bottom + 6 })
-      })
-    }
-
     // Arrowhead at (x, y) pointing along (dx, dy)
     function arrow(x, y, dx, dy) {
       var px = -dy, py = dx
@@ -193,21 +170,30 @@
         var x1 = e.from === 'oracle' && twoWay.indexOf(e.to) !== -1 ? a.right + 6 : a.right
         var end = { x: b.left - 6, y: y2, dx: 1, dy: 0 }
         var d = curve(x1, y1, end.x, end.y, xm + y2)
-        // A line into a cluster that would pass behind another cluster comes in from above or below instead
+        // Clusters are packed tightly, so a line threads through the gaps between them: it curves to the edge
+        // of the cluster area, then runs along a gap that is clear all the way to its cluster
         if (e.sel.indexOf('data-group') !== -1) {
           var target = map.querySelector(e.sel)
           var others = Array.prototype.filter.call(map.querySelectorAll('.imap-group'), function (g) { return g !== target }).map(box)
-          var ex = b.left + Math.min(70, (b.right - b.left) / 3)
-          var options = [
-            end,
-            { x: ex, y: b.top - 6, dx: 0, dy: 1 },
-            { x: ex, y: b.bottom + 6, dx: 0, dy: -1 },
-          ]
-          if (y1 > b.mid) options.splice(1, 0, options.pop())
-          for (var o = 0; o < options.length; o++) {
-            var opt = options[o]
-            var od = sideCurve(x1, y1, opt, xm + y2)
-            if (!blocked(od.points, others)) { end = opt; d = od.d; break }
+          var gx = box(map.querySelector('.imap-targets')).left - 10
+          var clear = function (y, xa, xb) {
+            return !others.some(function (r) { return y > r.top - 8 && y < r.bottom + 8 && r.right > xa && r.left < xb })
+          }
+          // 1. Straight in from the left, at the clear height nearest the line's own
+          var best = null
+          for (var yy = b.top + 16; yy <= b.bottom - 16; yy += 3) {
+            if (clear(yy, gx, b.left) && (best === null || Math.abs(yy - y2) < Math.abs(best - y2))) best = yy
+          }
+          if (best !== null) {
+            end = { x: b.left - 6, y: best, dx: 1, dy: 0 }
+            d = b.left - gx > 30 ? curve(x1, y1, gx, best, xm + y2) + 'L' + end.x + ' ' + best : curve(x1, y1, end.x, best, xm + y2)
+          } else {
+            // 2. Along the gap above it (or below, when the line comes from lower down), then down (or up) into it
+            var ex = b.left + Math.min(60, (b.right - b.left) / 3)
+            var s = y1 < b.mid ? 1 : -1
+            var gy = s > 0 ? b.top - 13 : b.bottom + 13
+            end = { x: ex, y: s > 0 ? b.top - 6 : b.bottom + 6, dx: 0, dy: s }
+            d = curve(x1, y1, gx, gy, xm + y2) + 'L' + (ex - 12) + ' ' + gy + 'Q' + ex + ' ' + gy + ' ' + ex + ' ' + (gy + s * 12) + 'L' + ex + ' ' + end.y
           }
         }
         path.setAttribute('d', d)
