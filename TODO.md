@@ -170,6 +170,8 @@ Phones, tablets and desktops (320–1920 px) all work without sideways scrolling
 
 ## Done
 
+- [x] **Customer logos five per row** (2 Dec, your request) — the logo grid (Home and Customers) shows 5 logos per row (2 on phones). The 9 logos leave one empty cell, filled with a "Your logo here" placeholder; when you send a new customer logo it replaces the placeholder (`src/views/components/customers.ejs`, the placeholder count is noted there).
+
 - [x] **Integration map routes confirmed** (2 Dec, you) — Bank APIs go through the Custom OMS and Windchill PLM through Dell Boomi. The OMS also sends data back to Oracle, so its line to Oracle has arrowheads at both ends and about one in three of its signals runs from the OMS into Oracle (EBS or Fusion). Logos are the brands' own (Oracle, PTC, ZATCA, Boomi, Shopify, WooCommerce from Wikipedia; FBR, FTA, Haball, TCS, Leopards, Flick from their websites; DHL from Simple Icons).
 
 - [x] **"How we connect Oracle" map on Home** (2 Dec, your request, from your diagram) — after Our Services: Oracle EBS and Fusion Cloud on the left, Haball, Flick, Custom OMS and Dell Boomi (ORDS until 2 Dec) in the middle, and tax authorities, couriers, online stores, banks and PLM on the right, joined by grey dotted lines drawn in HTML/CSS/SVG (no image). Every 5 seconds a random route sends an orange signal along its lines and lights up each box it passes; it only runs while the map is on screen. Phones stack the columns and light the boxes in turn. Corrections to the diagram: "Dubai FTA" is the UAE Federal Tax Authority, reached through Flick (not through ZATCA); the two FBR boxes are one.

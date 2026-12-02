@@ -103,6 +103,17 @@
           <image href="/public/images/houseofbangle-logo.svg" xlink:href="/public/images/houseofbangle-logo.svg" x="0" y="0" width="150" height="50" preserveAspectRatio="xMidYMid meet"/>
         </svg>
       </div>
+
+      <%# Placeholders fill the last row of five until more customer logos are added. With 9 logos there is one;
+          when you add a logo above, remove one placeholder (10 logos need none, 11 need four). %>
+      <% for (let p = 0; p < 1; p++) { %>
+        <div class="customer-grid-item customer-grid-placeholder" aria-hidden="true">
+          <span class="customer-placeholder-mark">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          </span>
+          <span class="customer-placeholder-text">Your logo here</span>
+        </div>
+      <% } %>
     </div>
 
     <% if (props.ctaLabel !== false) { %>
