@@ -56,7 +56,7 @@
                 <span class="hero-shot-frame">
                   <span class="hero-shot-bar" aria-hidden="true"><i></i><i></i><i></i></span>
                   <% if (item.image) { %>
-                    <img class="hero-shot-img" src="<%= item.image %>" alt="<%= item.imageAlt || item.title + ' screen' %>" width="1280" height="800" />
+                    <img class="hero-shot-img" src="<%= item.image %>" alt="<%= item.imageAlt || item.title + ' screen' %>" width="1280" height="800"<% if (item.imagePosition) { %> style="object-position: <%= item.imagePosition %>"<% } %> />
                   <% } else { %>
                     <span class="hero-shot-missing">
                       <%- include('../partials/svg-icon', { iconName: item.icon || 'monitor', iconClass: 'hero-shot-missing-icon' }) %>

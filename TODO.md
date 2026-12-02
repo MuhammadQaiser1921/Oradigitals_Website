@@ -170,6 +170,8 @@ Phones, tablets and desktops (320–1920 px) all work without sideways scrolling
 
 ## Done
 
+- [x] **First hero screenshot** (2 Dec) — the Vacuum Forming Quality Prediction app (a machine-learning app) is the first frame in the Home hero row, linking to App Development. The live site shows the row once at least three frames have screenshots, so two more are needed.
+
 - [x] **Customer logos five per row** (2 Dec, your request) — the logo grid (Home and Customers) shows 5 logos per row (2 on phones). The 9 logos leave one empty cell, filled with a "Your logo here" placeholder; when you send a new customer logo it replaces the placeholder (`src/views/components/customers.ejs`, the placeholder count is noted there).
 
 - [x] **Integration map routes confirmed** (2 Dec, you) — Bank APIs go through the Custom OMS and Windchill PLM through Dell Boomi. The OMS also sends data back to Oracle, so its line to Oracle has arrowheads at both ends and about one in three of its signals runs from the OMS into Oracle (EBS or Fusion). Logos are the brands' own (Oracle, PTC, ZATCA, Boomi, Shopify, WooCommerce from Wikipedia; FBR, FTA, Haball, TCS, Leopards, Flick from their websites; DHL from Simple Icons).

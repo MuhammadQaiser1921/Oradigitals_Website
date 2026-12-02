@@ -51,6 +51,16 @@ function caseStudyShowcase() {
 // screenshot are shown, and the wall is left out until at least three have one, so it never repeats one image.
 const softwareScreens = [
   {
+    title: 'Vacuum Forming Quality Prediction',
+    client: 'Machine-learning app',
+    href: '/services/app-development',
+    image: '/public/images/work/vacuum-forming-quality.png',
+    imageAlt: 'Vacuum Forming Quality Prediction System: machine settings, a predicted quality score and a trend chart',
+    // The screenshot is wider than the frame, so the frame shows its left side (title and control panel)
+    imagePosition: 'left top',
+    icon: 'chart',
+  },
+  {
     title: 'Order Management System',
     client: 'Treet Corporation',
     href: '/customers/case-studies/treet-corporation',
