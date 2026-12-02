@@ -63,7 +63,7 @@ For content questions, write the answer under the item (*"Keep"*, *"Remove"*, *"
 - [ ] **[You] Services page has an office map** ("Visit Us — Consult Our Engineering Team") in the middle of the service catalogue. Remove it? The map is already on About, Contact and Compliance.
 
 ### Software screenshots (Home)
-- [ ] **[You] Screenshots for "Software we've built"** (new, 2 Dec) — the Home page has a new section of six screenshot cards (after Case Studies), styled like PixelPK's work cards: screenshot in a window frame, tags, title, client, one sentence and a link to the case study or product. It stays hidden on the live site until screenshots arrive; your local preview shows a marked placeholder in each card. Send one screenshot per card (a full-screen capture of the main screen, about 1600 × 1000 px or larger, PNG; blur or use test data for customer names, phone numbers and amounts):
+- [ ] **[You] Screenshots for the Home hero** (2 Dec) — the Home hero shows screens of software we built, as on PixelPK: two rows of window frames under the buttons, drifting slowly in opposite directions, each with its title and client and a link to the case study or product. The live site leaves the rows out until at least three screenshots arrive; your local preview shows a marked placeholder in each frame. Send one screenshot per frame (a full-screen capture of the main screen, about 1600 × 1000 px or larger, PNG; blur or use test data for customer names, phone numbers and amounts):
   1. Treet Order Management System: the order dashboard
   2. Treet Daraz orders in the OMS
   3. Primmeshiper: the order / courier booking screen
@@ -71,7 +71,7 @@ For content questions, write the answer under the item (*"Keep"*, *"Remove"*, *"
   5. EastFTP: the main window
   6. Pimidrome: the column-mapping screen
 
-  Make sure each client is happy for a screen of their system to be shown. Cards can be swapped for other software you built. Each card is an entry in `softwareScreens` in `src/data/site-content.js`; screenshots go in `public/images/work/`.
+  Make sure each client is happy for a screen of their system to be shown. Frames can be swapped for other software you built, and more can be added. Each frame is an entry in `softwareScreens` in `src/data/site-content.js`; screenshots go in `public/images/work/`.
 
 ### Products
 - [ ] **[You] EastFTP and Pimidrome** — both shipped and licensable today, with every listed feature implemented?
@@ -167,6 +167,8 @@ Phones, tablets and desktops (320–1920 px) all work without sideways scrolling
 ---
 
 ## Done
+
+- [x] **Software screens moved into the Home hero** (2 Dec, your request) — the "Software we've built" cards section after Case Studies is removed. Its screens now sit in the hero, as on PixelPK: two rows of window frames between the buttons and the figures, drifting in opposite directions, paused while the pointer is over them and still for visitors who turn off animations (they can scroll the rows instead). Each software is linked once for keyboard and screen-reader users; the repeated frames are skipped.
 
 - [x] **D-U-N-S number** (2 Dec) — Dun & Bradstreet D-U-N-S 775332506 added to the footer (every page), the Compliance page registrations and hero text, the Contact page registrations line, the company details Google reads (`duns`) and `llms.txt`.
 

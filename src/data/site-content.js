@@ -45,15 +45,14 @@ function caseStudyShowcase() {
   }))
 }
 
-// Software we've built (Home): one card per delivered system, with a screenshot in public/images/work/.
-// `image` stays null until a real screenshot is supplied. Such cards show a marked placeholder locally and are
-// left out of the live site (NODE_ENV=production); the section is dropped when no card has a screenshot.
+// Screens from software we've built, shown as two drifting rows of window frames in the Home hero (as on
+// PixelPK). Screenshots go in public/images/work/; `image` stays null until a real one is supplied. Frames without
+// one show a marked placeholder locally only. On the live site (NODE_ENV=production) only frames with a
+// screenshot are shown, and the wall is left out until at least three have one, so it never repeats one image.
 const softwareScreens = [
   {
     title: 'Order Management System',
     client: 'Treet Corporation',
-    tags: ['Web app', 'WooCommerce', 'Oracle EBS'],
-    text: "Orders, stock, payments, courier bookings and FBR invoices for Treet's online store, on one dashboard connected to Oracle EBS.",
     href: '/customers/case-studies/treet-corporation',
     image: null,
     placeholder: 'OMS order dashboard',
@@ -62,8 +61,6 @@ const softwareScreens = [
   {
     title: 'Daraz Marketplace Orders',
     client: 'Treet Corporation',
-    tags: ['Marketplace integration', 'Oracle EBS'],
-    text: 'Daraz orders, stock and dispatch handled in the same OMS as the web store, and created as sales orders in Oracle.',
     href: '/customers/case-studies/treet-daraz-integration',
     image: null,
     placeholder: 'Daraz orders in the OMS',
@@ -72,8 +69,6 @@ const softwareScreens = [
   {
     title: 'Store, Stock & Courier Sync',
     client: 'Primmeshiper',
-    tags: ['Shopify Plus', 'Courier APIs'],
-    text: 'Two-way stock sync with Shopify Plus and airway bills booked automatically with TCS, DHL, Leopard and Trax.',
     href: '/customers/case-studies/primmeshiper',
     image: null,
     placeholder: 'order and courier screen',
@@ -82,8 +77,6 @@ const softwareScreens = [
   {
     title: 'UAE VAT & Bank Reconciliation',
     client: 'InvestMenter Dubai',
-    tags: ['UAE FTA', 'Bank feeds'],
-    text: 'VAT 201 returns and corporate tax prepared from the books, with bank statements matched to the ledger.',
     href: '/customers/case-studies/investmenter-dubai',
     image: null,
     placeholder: 'VAT return or reconciliation screen',
@@ -92,10 +85,7 @@ const softwareScreens = [
   {
     title: 'EastFTP',
     client: 'OraDigitals product',
-    tags: ['Desktop app', 'JavaFX'],
-    text: 'Scheduled, encrypted FTPS downloads, with files delivered automatically to folders on your local servers.',
     href: '/products/eastftp',
-    linkLabel: 'See EastFTP',
     image: null,
     placeholder: 'EastFTP main window',
     icon: 'desktop',
@@ -103,16 +93,17 @@ const softwareScreens = [
   {
     title: 'Pimidrome',
     client: 'OraDigitals product',
-    tags: ['Data migration'],
-    text: 'Moves data out of legacy flat files and databases, with column mapping, validation and XML, CSV and JSON conversion.',
     href: '/products/pimidrome',
-    linkLabel: 'See Pimidrome',
     image: null,
     placeholder: 'Pimidrome mapping screen',
     icon: 'refresh',
   },
 ]
-const shownSoftwareScreens = softwareScreens.filter((item) => item.image || process.env.NODE_ENV !== 'production')
+const heroScreens = (() => {
+  if (process.env.NODE_ENV !== 'production') return softwareScreens
+  const withImages = softwareScreens.filter((item) => item.image)
+  return withImages.length >= 3 ? withImages : []
+})()
 
 // Client reviews, quoted word for word. `rating` is only set when the client actually gave a star rating
 // with the review. No country names (owner, 1 Dec 2026). The case-study quotes for Primmeshiper and
@@ -517,6 +508,7 @@ const pages = {
             { label: 'Schedule Consultation', href: '/contact', style: 'primary' },
             { label: 'Explore Services', href: '/services', style: 'outline' },
           ],
+          screens: heroScreens,
           // Figures the site already supports (Team page, Services page, client countries, About timeline); the
           // service count is confirmed, the others still need confirming before launch
           stats: [
@@ -663,18 +655,6 @@ const pages = {
           items: caseStudyShowcase(),
         },
       },
-      ...(shownSoftwareScreens.length
-        ? [
-            {
-              component: 'software-screens',
-              props: {
-                titleMain: "Software we've built",
-                titleSub: 'screens from systems we delivered and products we make',
-                items: shownSoftwareScreens,
-              },
-            },
-          ]
-        : []),
       {
         component: 'reviews',
         props: {
@@ -2074,11 +2054,10 @@ Object.entries(pageHeroes({ site, pages, products, caseStudies: caseStudiesData 
 })
 
 const componentCatalog = {
-  hero: { description: 'Top page banner with headline, orbit graphics, and actions.' },
-  'page-hero': { description: 'Inner page hero: tag line, two-part heading, actions, facts and a page-specific picture.' },
+  hero: { description: 'Home banner: headline, actions, two drifting rows of screenshots of software we built, and figures.' },
+  'page-hero': { description: 'Inner page hero: two-part heading, actions, facts and a page-specific picture.' },
   customers: { description: 'Customer logo grid (the confirmed customers only).' },
   'case-study-showcase': { description: 'Home case studies: wide cards that move on their own, with counter and arrows.' },
-  'software-screens': { description: 'Home: grid of screenshot cards of software we built, each linking to its case study or product.' },
   reviews: { description: 'Home reviews: featured quote beside a column of review cards and the Google rating.' },
   'case-studies': { description: 'Enterprise case studies showcase with client badges, challenges, solutions, ROI metrics, and tech stacks.' },
   'case-study-single': { description: 'Dedicated single case study breakdown with metrics, challenges, solutions, and testimonial.' },
