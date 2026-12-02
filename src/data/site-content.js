@@ -123,7 +123,7 @@ const integrationMap = {
     { id: 'haball', name: 'Haball', note: 'FBR digital invoicing', color: '#1f9a54' },
     { id: 'flick', name: 'Flick', note: 'ZATCA and UAE e-invoicing', logo: '/public/images/flick-logo.svg' },
     { id: 'oms', name: 'Custom OMS', note: 'Order management system we build', icon: 'layers' },
-    { id: 'ords', name: 'ORDS', note: 'Oracle REST Data Services', icon: 'api' },
+    { id: 'boomi', name: 'Dell Boomi', note: 'Integration platform (iPaaS)', color: '#0b6fb8' },
   ],
   // Systems the data reaches, in boxes grouped by kind
   targets: [
@@ -176,7 +176,7 @@ const integrationMap = {
     ['ebs', 'oms', 'shopify'],
     ['ebs', 'oms', 'woocommerce'],
     ['ebs', 'oms', 'bank'],
-    ['fusion', 'ords', 'plm'],
+    ['fusion', 'boomi', 'plm'],
   ],
 }
 
