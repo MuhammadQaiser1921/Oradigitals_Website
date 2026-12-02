@@ -5112,22 +5112,31 @@ a.page-hero-panel:hover {
 }
 
 /* Connected systems: one cluster per kind, each system a round logo badge with its name underneath */
-.imap-group {
+/* The clusters flow freely over the whole right side, each only as wide as its logos, with its own blob
+   outline and a small nudge, so they sit loosely like pebbles */
+.imap-targets {
   grid-column: 3;
-  justify-self: start;
+  grid-row: 2 / span 6;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.9rem;
+}
+
+.imap-group {
   width: fit-content;
   max-width: 100%;
   padding: 0.9rem 1.6rem 1.1rem;
 }
 
-/* Each cluster is only as wide as its logos, with its own blob outline and a different sideways offset,
-   so they sit loosely like pebbles rather than in a column of equal boxes */
-.imap-group-1 { margin-left: 6%; border-radius: 52px 74px 60px 44px / 44px 58px 66px 50px; }
-.imap-group-2 { margin-left: 0; border-radius: 70px 44px 76px 54px / 54px 66px 44px 62px; }
-.imap-group-3 { margin-left: 16%; border-radius: 46px 80px 52px 72px / 62px 46px 70px 48px; }
-.imap-group-4 { margin-left: 3%; border-radius: 78px 56px 64px 42px / 48px 70px 52px 66px; }
-.imap-group-5 { margin-left: 22%; border-radius: 58px 48px 80px 60px / 66px 52px 58px 44px; }
-.imap-group-6 { margin-left: 9%; border-radius: 44px 70px 50px 76px / 56px 44px 68px 52px; }
+/* Zigzag: clusters alternate left and right and tuck slightly under each other, so the right side is used
+   and every line still has a clear way into its cluster */
+.imap-group-1 { align-self: flex-start; margin-left: 3%; border-radius: 52px 74px 60px 44px / 44px 58px 66px 50px; }
+.imap-group-2 { align-self: flex-end; margin-right: 2%; margin-top: -3.25rem; border-radius: 70px 44px 76px 54px / 54px 66px 44px 62px; }
+.imap-group-3 { align-self: flex-start; margin-left: 12%; margin-top: -2rem; border-radius: 46px 80px 52px 72px / 62px 46px 70px 48px; }
+.imap-group-4 { align-self: flex-end; margin-right: 0; border-radius: 78px 56px 64px 42px / 48px 70px 52px 66px; }
+.imap-group-5 { align-self: flex-start; margin-left: 1%; border-radius: 58px 48px 80px 60px / 66px 52px 58px 44px; }
+.imap-group-6 { align-self: flex-end; margin-right: 8%; margin-top: -3.5rem; border-radius: 44px 70px 50px 76px / 56px 44px 68px 52px; }
 
 .imap-group-label {
   display: flex;
@@ -5291,7 +5300,8 @@ a.page-hero-panel:hover {
   .imap-col-label-2 { order: 3; }
   .imap-mid { order: 4; min-height: 0; }
   .imap-col-label-3 { order: 5; }
-  .imap-group { order: 6; margin-left: 0; width: auto; justify-self: stretch; }
+  .imap-targets { order: 6; grid-column: 1 / -1 !important; flex-direction: column; align-items: stretch; gap: 0.75rem; }
+  .imap-group { width: auto; margin: 0 !important; align-self: stretch; }
 
 }
 
