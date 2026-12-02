@@ -127,7 +127,7 @@ const integrationMap = {
   middleware: [
     { id: 'haball', name: 'Haball', note: 'FBR digital invoicing', logo: '/public/images/integrations/haball.png', logoClass: 'imap-logo-haball' },
     { id: 'flick', name: 'Flick', note: 'ZATCA and UAE e-invoicing', logo: '/public/images/integrations/flick.svg', logoClass: 'imap-logo-flick' },
-    { id: 'oms', name: 'Custom OMS', note: 'Order management system we build; two-way with Oracle', icon: 'layers', row: '4 / span 3', twoWay: true },
+    { id: 'oms', name: 'Custom OMS', note: 'Order management, two-way with Oracle', icon: 'layers', row: '4 / span 3', twoWay: true },
     { id: 'boomi', name: 'Dell Boomi', note: 'Integration platform (iPaaS)', logo: '/public/images/integrations/boomi.svg', logoClass: 'imap-logo-boomi', row: '7' },
   ],
   // Systems the data reaches, in clusters grouped by kind; `col: 2` puts a cluster in the right-hand column

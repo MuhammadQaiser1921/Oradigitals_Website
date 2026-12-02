@@ -1,7 +1,7 @@
-<%# How we connect Oracle (Home): one Oracle box (E-Business Suite and Fusion Cloud, either can connect to every
+<%# How we connect Oracle (Home): an Oracle cluster (E-Business Suite and Fusion Cloud, either can connect to every
     system) on the left, middleware in the centre and the connected systems on the right, in six rows. Grey dotted
-    lines (drawn by the script below from the boxes' positions) join them; every 5 seconds a random route sends an
-    orange signal from EBS or Fusion along its lines and lights up each box it passes.
+    lines (drawn by the script below from the clusters' positions) join them; every 5 seconds two or three random
+    routes send orange signals from EBS or Fusion along their lines, lighting up each cluster they pass.
     Phones stack the three columns and light the boxes in turn instead of drawing lines.
     Screen readers get the routes as a plain list. %>
 <%
@@ -31,27 +31,40 @@
         <p class="imap-col-label imap-col-label-<%= i + 1 %>" aria-hidden="true"><%= c.label %></p>
       <% }) %>
 
-      <%# Oracle: both products in one box %>
+      <%# Oracle and each middleware are clusters like the connected systems: a label, then round logo badges %>
       <div class="imap-node imap-source" data-node="oracle" aria-hidden="true">
-        <img class="imap-oracle-logo" src="<%= props.oracleLogo %>" alt="" />
-        <% sources.forEach((n) => { %>
-          <div class="imap-item imap-source-item" data-node="<%= n.id %>"><span class="imap-item-name"><%= n.name %></span></div>
-        <% }) %>
+        <p class="imap-group-label">
+          <%- include('../partials/svg-icon', { iconName: 'erp', iconClass: 'imap-group-icon' }) %>
+          Oracle Applications
+        </p>
+        <div class="imap-cluster">
+          <% sources.forEach((n) => { %>
+            <div class="imap-item imap-bubble-item" data-node="<%= n.id %>">
+              <span class="imap-bubble"><img class="imap-logo imap-logo-oracle" src="<%= props.oracleLogo %>" alt="" /></span>
+              <span class="imap-bubble-name"><%= n.name %></span>
+            </div>
+          <% }) %>
+        </div>
       </div>
 
       <% middleware.forEach((n, i) => { %>
         <div class="imap-node imap-mid" data-node="<%= n.id %>" style="grid-row: <%= n.row || i + 2 %>" aria-hidden="true">
-          <% if (n.logo) { %>
-            <img class="imap-mid-logo <%= n.logoClass || '' %>" src="<%= n.logo %>" alt="" />
-          <% } else if (n.icon) { %>
-            <span class="imap-mid-title">
-              <%- include('../partials/svg-icon', { iconName: n.icon, iconClass: 'imap-mid-icon' }) %>
-              <%= n.name %>
-            </span>
-          <% } else { %>
-            <span class="imap-wordmark" style="--brand: <%= n.color || 'var(--ink)' %>"><%= n.name %></span>
-          <% } %>
-          <% if (n.note) { %><span class="imap-note"><%= n.note %></span><% } %>
+          <p class="imap-group-label">
+            <%- include('../partials/svg-icon', { iconName: n.labelIcon || 'integration', iconClass: 'imap-group-icon' }) %>
+            <%= n.note %>
+          </p>
+          <div class="imap-cluster">
+            <div class="imap-item imap-bubble-item">
+              <span class="imap-bubble">
+                <% if (n.logo) { %>
+                  <img class="imap-logo <%= n.logoClass || '' %>" src="<%= n.logo %>" alt="" />
+                <% } else { %>
+                  <%- include('../partials/svg-icon', { iconName: n.icon || 'layers', iconClass: 'imap-mid-icon' }) %>
+                <% } %>
+              </span>
+              <span class="imap-bubble-name"><%= n.name %></span>
+            </div>
+          </div>
         </div>
       <% }) %>
 
@@ -230,8 +243,14 @@
       })
     }
 
+    // Several signals can light the same box or line at once, so each keeps a count and stays lit until the
+    // last signal using it has finished
     function light(els, on) {
-      els.forEach(function (el) { if (el) el.classList.toggle('is-live', on) })
+      els.forEach(function (el) {
+        if (!el) return
+        el.imapLit = Math.max(0, (el.imapLit || 0) + (on ? 1 : -1))
+        el.classList.toggle('is-live', el.imapLit > 0)
+      })
     }
 
     // Moves an orange dot along a line (backwards when reverse is set), then calls done
@@ -293,9 +312,15 @@
       })
     }
 
+    // Every 5 seconds two or three signals set off a moment apart, each on its own random route
+    function burst() {
+      var count = 2 + Math.floor(Math.random() * 2)
+      for (var i = 0; i < count; i++) setTimeout(send, i * 450)
+    }
+
     function update() {
       var should = onScreen && !document.hidden
-      if (should && !running) { running = true; setTimeout(send, 800); timer = setInterval(send, 5000) }
+      if (should && !running) { running = true; setTimeout(burst, 800); timer = setInterval(burst, 5000) }
       if (!should && running) { running = false; clearInterval(timer) }
     }
 
