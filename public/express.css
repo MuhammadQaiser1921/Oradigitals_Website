@@ -4826,7 +4826,11 @@ a.page-hero-panel:hover {
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.3);
 }
-/* Window buttons in the familiar close / minimise / zoom colours */.hero-shot-bar i:nth-child(1) { background: #ff5f57; }.hero-shot-bar i:nth-child(2) { background: #febc2e; }.hero-shot-bar i:nth-child(3) { background: #28c840; }
+
+/* Window buttons in the familiar close / minimise / zoom colours */
+.hero-shot-bar i:nth-child(1) { background: #ff5f57; }
+.hero-shot-bar i:nth-child(2) { background: #febc2e; }
+.hero-shot-bar i:nth-child(3) { background: #28c840; }
 
 .hero-shot-img,
 .hero-shot-missing {
