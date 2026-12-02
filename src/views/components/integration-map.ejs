@@ -1,0 +1,233 @@
+<%# How we connect Oracle (Home): Oracle on the left, middleware in the centre and the connected systems on the
+    right, in four rows. Grey dotted lines (drawn by the script below from the boxes' positions) join them; every
+    5 seconds a random route sends an orange signal along its lines and lights up each box it passes.
+    Phones stack the three columns and light the boxes in turn instead of drawing lines.
+    Screen readers get the routes as a plain list. %>
+<%
+  const sources = props.sources || []
+  const middleware = props.middleware || []
+  const targets = props.targets || []
+  const routes = props.routes || []
+  const columns = props.columns || []
+  const nodeName = {}
+  sources.forEach((n) => { nodeName[n.id] = `${n.brand} ${n.name}` })
+  middleware.forEach((n) => { nodeName[n.id] = n.name })
+  const groupOf = {}
+  targets.forEach((g) => g.items.forEach((n) => { nodeName[n.id] = n.name; groupOf[n.id] = g.id }))
+  // The script needs each route's last box and the group box the line ends at
+  const routeData = routes.map((r) => ({ path: r, group: groupOf[r[r.length - 1]] }))
+  const brandMark = (n) => {
+    if (n.logo) return `<img class="imap-logo ${n.logoClass || ''}" src="${n.logo}" alt="" width="24" height="24" />`
+    return ''
+  }
+%>
+<section class="section imap-section" id="<%= props.id || 'integrations' %>">
+  <div class="container">
+    <%- include('../partials/section-header', { props }) %>
+
+    <div class="imap" data-imap data-routes="<%= JSON.stringify(routeData) %>">
+      <svg class="imap-lines" aria-hidden="true" focusable="false"></svg>
+
+      <% columns.forEach((c, i) => { %>
+        <p class="imap-col-label imap-col-label-<%= i + 1 %>" aria-hidden="true"><%= c.label %></p>
+      <% }) %>
+
+      <% sources.forEach((n, i) => { %>
+        <div class="imap-node imap-source imap-source-<%= i + 1 %>" data-node="<%= n.id %>" aria-hidden="true">
+          <span class="imap-oracle-word"><%= n.brand %></span>
+          <span class="imap-source-name"><%= n.name %></span>
+        </div>
+      <% }) %>
+
+      <% middleware.forEach((n, i) => { %>
+        <div class="imap-node imap-mid" data-node="<%= n.id %>" style="grid-row: <%= i + 2 %>" aria-hidden="true">
+          <% if (n.logo) { %>
+            <img class="imap-mid-logo" src="<%= n.logo %>" alt="" />
+          <% } else if (n.icon) { %>
+            <span class="imap-mid-title">
+              <%- include('../partials/svg-icon', { iconName: n.icon, iconClass: 'imap-mid-icon' }) %>
+              <%= n.name %>
+            </span>
+          <% } else { %>
+            <span class="imap-wordmark" style="--brand: <%= n.color || 'var(--ink)' %>"><%= n.name %></span>
+          <% } %>
+          <% if (n.note) { %><span class="imap-note"><%= n.note %></span><% } %>
+        </div>
+      <% }) %>
+
+      <% targets.forEach((g, i) => { %>
+        <div class="imap-group" data-group="<%= g.id %>" style="grid-row: <%= i + 2 %>" aria-hidden="true">
+          <p class="imap-group-label">
+            <%- include('../partials/svg-icon', { iconName: g.icon, iconClass: 'imap-group-icon' }) %>
+            <%= g.label %>
+          </p>
+          <div class="imap-group-items">
+            <% g.items.forEach((n) => { %>
+              <div class="imap-item" data-node="<%= n.id %>">
+                <% if (n.logo) { %>
+                  <%- brandMark(n) %>
+                  <% if (n.logoOnly) { %><span class="sr-only"><%= n.name %></span><% } else { %><span class="imap-item-name"><%= n.name %></span><% } %>
+                <% } else if (n.icon) { %>
+                  <%- include('../partials/svg-icon', { iconName: n.icon, iconClass: 'imap-item-icon' }) %>
+                  <span class="imap-item-name"><%= n.name %></span>
+                <% } else { %>
+                  <span class="imap-wordmark" style="--brand: <%= n.color %>"><%= n.name %></span>
+                <% } %>
+                <% if (n.note) { %><span class="imap-note"><%= n.note %></span><% } %>
+              </div>
+            <% }) %>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+
+    <ul class="sr-only">
+      <% routes.forEach((r) => { %>
+        <li><%= r.map((id) => nodeName[id]).join(' to ') %></li>
+      <% }) %>
+    </ul>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var map = document.querySelector('[data-imap]')
+    if (!map) return
+    var svg = map.querySelector('.imap-lines')
+    var routes = JSON.parse(map.getAttribute('data-routes'))
+    var NS = 'http://www.w3.org/2000/svg'
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    var wide = window.matchMedia('(min-width: 900px)')
+    var edges = {}
+    var timer = null
+    var running = false
+    var onScreen = false
+
+    function box(el) {
+      var m = map.getBoundingClientRect()
+      var r = el.getBoundingClientRect()
+      return { left: r.left - m.left, right: r.right - m.left, top: r.top - m.top, bottom: r.bottom - m.top, mid: (r.top + r.bottom) / 2 - m.top }
+    }
+    function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)) }
+
+    // Right-angle line with rounded bends: out of a at y1, across to xm, up or down, then into b at y2
+    function elbow(x1, y1, x2, y2, xm) {
+      var dy = y2 - y1
+      if (Math.abs(dy) < 1) return 'M' + x1 + ' ' + y1 + 'H' + x2
+      var r = Math.min(10, Math.abs(dy) / 2), s = dy > 0 ? 1 : -1
+      return 'M' + x1 + ' ' + y1 + 'H' + (xm - r) + 'Q' + xm + ' ' + y1 + ' ' + xm + ' ' + (y1 + s * r) +
+        'V' + (y2 - s * r) + 'Q' + xm + ' ' + y2 + ' ' + (xm + r) + ' ' + y2 + 'H' + x2
+    }
+
+    // One line per pair of boxes a route passes through; a line from the centre column ends at the group box
+    function layout() {
+      svg.innerHTML = ''
+      edges = {}
+      if (!wide.matches) return
+      var w = map.offsetWidth, h = map.offsetHeight
+      svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h)
+      var pairs = []
+      routes.forEach(function (r) {
+        pairs.push([r.path[0], r.path[1], '[data-node="' + r.path[1] + '"]'])
+        pairs.push([r.path[1], r.group, '[data-group="' + r.group + '"]'])
+      })
+      // Lines into the same box arrive spread over its height
+      var incoming = {}
+      pairs.forEach(function (p) {
+        var key = p[0] + '>' + p[1]
+        if (edges[key]) return
+        edges[key] = { from: p[0], to: p[1], sel: p[2] }
+        ;(incoming[p[1]] = incoming[p[1]] || []).push(key)
+      })
+      Object.keys(edges).forEach(function (key) {
+        var e = edges[key]
+        var fromEl = map.querySelector('[data-node="' + e.from + '"]')
+        var a = box(fromEl)
+        var b = box(map.querySelector(e.sel))
+        var ins = incoming[e.to]
+        var y2 = ins.length > 1 ? b.top + (b.bottom - b.top) * (ins.indexOf(key) + 1) / (ins.length + 1) : b.mid
+        // Leave straight across when the target sits beside the box, otherwise from the box's middle
+        var y1 = clamp(y2, a.top + 14, a.bottom - 14)
+        if (y1 !== y2) y1 = a.mid
+        // Each box in a column turns at its own distance across the gap, so lines from different boxes never share a vertical
+        var col = map.querySelectorAll(fromEl.classList.contains('imap-source') ? '.imap-source' : '.imap-mid')
+        var idx = Array.prototype.indexOf.call(col, fromEl)
+        var xm = a.right + (b.left - a.right) * (col.length > 1 ? 0.3 + 0.4 * idx / (col.length - 1) : 0.5)
+        var path = document.createElementNS(NS, 'path')
+        path.setAttribute('d', elbow(a.right, y1, b.left - 6, y2, xm))
+        path.setAttribute('class', 'imap-line')
+        svg.appendChild(path)
+        var tip = document.createElementNS(NS, 'path')
+        tip.setAttribute('d', 'M' + (b.left - 7) + ' ' + (y2 - 4) + 'L' + (b.left - 1) + ' ' + y2 + 'L' + (b.left - 7) + ' ' + (y2 + 4))
+        tip.setAttribute('class', 'imap-tip')
+        svg.appendChild(tip)
+        e.path = path
+        e.tip = tip
+      })
+    }
+
+    function light(els, on) {
+      els.forEach(function (el) { if (el) el.classList.toggle('is-live', on) })
+    }
+
+    // Moves an orange dot along a line, then calls done
+    function travel(edge, done) {
+      light([edge.path, edge.tip], true)
+      if (reduceMotion.matches) { setTimeout(done, 500); return }
+      var len = edge.path.getTotalLength()
+      var dot = document.createElementNS(NS, 'circle')
+      dot.setAttribute('r', '5')
+      dot.setAttribute('class', 'imap-signal')
+      svg.appendChild(dot)
+      var start = null, dur = Math.max(600, len * 2.2)
+      function step(t) {
+        if (start === null) start = t
+        var k = Math.min(1, (t - start) / dur)
+        var p = edge.path.getPointAtLength(len * k)
+        dot.setAttribute('cx', p.x)
+        dot.setAttribute('cy', p.y)
+        if (k < 1) requestAnimationFrame(step)
+        else { dot.remove(); done() }
+      }
+      requestAnimationFrame(step)
+    }
+
+    function send() {
+      var r = routes[Math.floor(Math.random() * routes.length)]
+      var nodes = r.path.map(function (id) { return map.querySelector('[data-node="' + id + '"]') })
+      var group = map.querySelector('[data-group="' + r.group + '"]')
+      var lit = []
+      function on(els) { light(els, true); lit = lit.concat(els) }
+      function finish() { setTimeout(function () { light(lit, false) }, 1400) }
+      on([nodes[0]])
+      if (!wide.matches) {
+        // Phones: no lines, the boxes light up one after the other
+        setTimeout(function () { on([nodes[1]]) }, 500)
+        setTimeout(function () { on([group, nodes[2]]); finish() }, 1000)
+        return
+      }
+      var e1 = edges[r.path[0] + '>' + r.path[1]], e2 = edges[r.path[1] + '>' + r.group]
+      if (!e1 || !e2) return
+      lit = lit.concat([e1.path, e1.tip, e2.path, e2.tip])
+      travel(e1, function () {
+        on([nodes[1]])
+        travel(e2, function () { on([group, nodes[2]]); finish() })
+      })
+    }
+
+    function update() {
+      var should = onScreen && !document.hidden
+      if (should && !running) { running = true; setTimeout(send, 800); timer = setInterval(send, 5000) }
+      if (!should && running) { running = false; clearInterval(timer) }
+    }
+
+    layout()
+    if ('ResizeObserver' in window) new ResizeObserver(layout).observe(map)
+    else window.addEventListener('resize', layout)
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) { onScreen = entries[0].isIntersecting; update() }, { threshold: 0.25 }).observe(map)
+    } else { onScreen = true }
+    document.addEventListener('visibilitychange', update)
+    update()
+  })()
+</script>

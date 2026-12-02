@@ -4936,3 +4936,289 @@ a.page-hero-panel:hover {
   color: var(--primary);
   font-weight: 700;
 }
+
+/* ==========================================================================
+   How we connect Oracle (Home): Oracle, middleware and connected systems joined by dotted lines
+   ========================================================================== */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.imap {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(170px, 0.75fr) minmax(190px, 0.85fr) minmax(0, 1.9fr);
+  column-gap: clamp(56px, 6.5vw, 100px);
+  row-gap: 14px;
+  margin-top: 2.5rem;
+}
+
+/* The lines sit behind the boxes */
+.imap-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.imap-line,
+.imap-tip {
+  fill: none;
+  stroke: #98a3af;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.3s ease;
+}
+
+.imap-line {
+  stroke-dasharray: 0 8;
+}
+
+.imap-line.is-live {
+  stroke: var(--accent);
+  animation: imap-flow 0.5s linear infinite;
+}
+
+.imap-tip.is-live {
+  stroke: var(--accent);
+}
+
+@keyframes imap-flow {
+  to { stroke-dashoffset: -8; }
+}
+
+.imap-signal {
+  fill: var(--accent);
+  filter: drop-shadow(0 0 5px rgba(240, 155, 74, 0.9));
+}
+
+.imap-col-label {
+  grid-row: 1;
+  margin: 0 0 0.25rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.imap-col-label-1 { grid-column: 1; }
+.imap-col-label-2 { grid-column: 2; }
+.imap-col-label-3 { grid-column: 3; }
+
+.imap-node,
+.imap-group {
+  position: relative;
+  z-index: 1;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.imap-node.is-live,
+.imap-group.is-live,
+.imap-item.is-live {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(240, 155, 74, 0.2);
+}
+
+/* Oracle column: E-Business Suite beside the first three rows, Fusion Cloud beside the last */
+.imap-source {
+  grid-column: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 1.25rem 1rem;
+  text-align: center;
+}
+
+.imap-source-1 { grid-row: 2 / span 3; }
+.imap-source-2 { grid-row: 5; }
+
+
+.imap-oracle-word {
+  color: #c74634;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.imap-source-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* Middleware column */
+.imap-mid {
+  grid-column: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 0.9rem 1rem;
+  min-height: 96px;
+  text-align: center;
+}
+
+.imap-mid-logo {
+  height: 34px;
+  width: auto;
+}
+
+.imap-mid-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.imap-mid-icon {
+  width: 22px;
+  height: 22px;
+  color: var(--accent);
+}
+
+.imap-wordmark {
+  color: var(--brand, var(--ink));
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+
+.imap-note {
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: var(--text-muted);
+}
+
+/* Connected systems: one box per kind, the systems inside it */
+.imap-group {
+  grid-column: 3;
+  padding: 0.75rem 0.9rem 0.9rem;
+}
+
+.imap-group-label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.6rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.imap-group-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.imap-group-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.imap-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.8rem;
+  min-height: 44px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.imap-item .imap-wordmark {
+  font-size: 1.05rem;
+}
+
+.imap-logo {
+  width: 22px;
+  height: 22px;
+}
+
+.imap-logo-wide {
+  width: 92px;
+  height: 20px;
+}
+
+.imap-logo-dhl {
+  width: 64px;
+  height: 24px;
+  padding: 5px 6px;
+  box-sizing: border-box;
+  background: #ffcc00;
+  border-radius: 3px;
+}
+
+.imap-item-icon {
+  width: 20px;
+  height: 20px;
+  color: var(--primary);
+}
+
+.imap-item-name {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* Phones and tablets: no lines; Oracle, then middleware, then the connected systems */
+@media (max-width: 899px) {
+  .imap {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 0.75rem;
+    row-gap: 0.75rem;
+  }
+
+  .imap > * {
+    grid-row: auto !important;
+    grid-column: auto !important;
+  }
+
+  .imap-col-label,
+  .imap-group {
+    grid-column: 1 / -1 !important;
+  }
+
+  .imap-col-label { margin-top: 0.75rem; }
+  .imap-col-label-1 { order: 1; margin-top: 0; }
+  .imap-source { order: 2; padding: 1rem 0.75rem; }
+  .imap-col-label-2 { order: 3; }
+  .imap-mid { order: 4; min-height: 0; }
+  .imap-col-label-3 { order: 5; }
+  .imap-group { order: 6; }
+
+  .imap-oracle-word { font-size: 1.1rem; }
+  .imap-source-name { font-size: 0.95rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .imap-line.is-live {
+    animation: none;
+  }
+}

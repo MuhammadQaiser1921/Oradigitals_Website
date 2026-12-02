@@ -105,6 +105,81 @@ const heroScreens = (() => {
   return withImages.length >= 3 ? withImages : []
 })()
 
+// How we connect Oracle to other systems (Home): Oracle on the left, the middleware in the centre, the systems the
+// data reaches on the right. Every 5 seconds one route (a list of node ids) lights up with an orange signal.
+// Brand logos are files in public/images/integrations/ (Shopify, WooCommerce and DHL from Simple Icons, CC0; logoOnly
+// when the logo already spells the name); a node without `logo` shows its name as a coloured wordmark until the official logo file is supplied.
+const integrationMap = {
+  columns: [
+    { id: 'oracle', label: 'Oracle ERP' },
+    { id: 'middleware', label: 'Middleware' },
+    { id: 'targets', label: 'Connected systems' },
+  ],
+  sources: [
+    { id: 'ebs', name: 'E-Business Suite', brand: 'Oracle' },
+    { id: 'fusion', name: 'Fusion Cloud', brand: 'Oracle' },
+  ],
+  middleware: [
+    { id: 'haball', name: 'Haball', note: 'FBR digital invoicing', color: '#1f9a54' },
+    { id: 'flick', name: 'Flick', note: 'ZATCA and UAE e-invoicing', logo: '/public/images/flick-logo.svg' },
+    { id: 'oms', name: 'Custom OMS', note: 'Order management system we build', icon: 'layers' },
+    { id: 'ords', name: 'ORDS', note: 'Oracle REST Data Services', icon: 'api' },
+  ],
+  // Systems the data reaches, in boxes grouped by kind
+  targets: [
+    {
+      id: 'tax',
+      label: 'Tax authorities',
+      icon: 'tax',
+      items: [
+        { id: 'fbr', name: 'FBR', note: 'Pakistan', color: '#0b6b3a' },
+        { id: 'zatca', name: 'ZATCA', note: 'Saudi Arabia', color: '#1d6f74' },
+        { id: 'fta', name: 'FTA', note: 'UAE', color: '#9a7b2f' },
+      ],
+    },
+    {
+      id: 'couriers',
+      label: 'Couriers',
+      icon: 'truck',
+      items: [
+        { id: 'tcs', name: 'TCS', color: '#e2231a' },
+        { id: 'leopards', name: 'Leopards', color: '#c8102e' },
+        { id: 'dhl', name: 'DHL', logo: '/public/images/integrations/dhl.svg', logoClass: 'imap-logo-dhl', logoOnly: true },
+      ],
+    },
+    {
+      id: 'stores',
+      label: 'Online stores',
+      icon: 'shopping',
+      items: [
+        { id: 'shopify', name: 'Shopify', logo: '/public/images/integrations/shopify.svg' },
+        { id: 'woocommerce', name: 'WooCommerce', logo: '/public/images/integrations/woocommerce.svg', logoClass: 'imap-logo-wide', logoOnly: true },
+      ],
+    },
+    {
+      id: 'finance',
+      label: 'Banks and PLM',
+      icon: 'bank',
+      items: [
+        { id: 'bank', name: 'Bank APIs', icon: 'bank' },
+        { id: 'plm', name: 'Windchill PLM', note: 'PTC', color: '#5bb135' },
+      ],
+    },
+  ],
+  routes: [
+    ['ebs', 'haball', 'fbr'],
+    ['ebs', 'flick', 'zatca'],
+    ['ebs', 'flick', 'fta'],
+    ['ebs', 'oms', 'tcs'],
+    ['ebs', 'oms', 'leopards'],
+    ['ebs', 'oms', 'dhl'],
+    ['ebs', 'oms', 'shopify'],
+    ['ebs', 'oms', 'woocommerce'],
+    ['ebs', 'oms', 'bank'],
+    ['fusion', 'ords', 'plm'],
+  ],
+}
+
 // Client reviews, quoted word for word. `rating` is only set when the client actually gave a star rating
 // with the review. No country names (owner, 1 Dec 2026). The case-study quotes for Primmeshiper and
 // InvestMenter were removed on 1 Dec 2026 as untrue; add a client's quote here only once they have given it.
@@ -632,6 +707,15 @@ const pages = {
               link: { href: '/services/app-development', label: 'View App Development' },
             },
           ],
+        },
+      },
+      {
+        component: 'integration-map',
+        props: {
+          titleMain: 'How we connect Oracle',
+          titleSub: 'to tax authorities, couriers, stores and banks',
+          description: 'Oracle sends data through middleware we set up or build, and each connected system gets it without anyone typing it in again.',
+          ...integrationMap,
         },
       },
       {
@@ -2054,7 +2138,8 @@ Object.entries(pageHeroes({ site, pages, products, caseStudies: caseStudiesData 
 })
 
 const componentCatalog = {
-  hero: { description: 'Home banner: headline, actions, two drifting rows of screenshots of software we built, and figures.' },
+  hero: { description: 'Home banner: headline, actions, a drifting row of screenshots of software we built, and figures.' },
+  'integration-map': { description: 'Home: Oracle, middleware and connected systems joined by dotted lines; every 5 s one route lights up with an orange signal.' },
   'page-hero': { description: 'Inner page hero: two-part heading, actions, facts and a page-specific picture.' },
   customers: { description: 'Customer logo grid (the confirmed customers only).' },
   'case-study-showcase': { description: 'Home case studies: wide cards that move on their own, with counter and arrows.' },
