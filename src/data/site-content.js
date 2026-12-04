@@ -388,6 +388,7 @@ function productPage(product) {
         props: {
           badge: 'Key Capabilities',
           title: `What ${product.name} Does`,
+          titleSub: 'features built for daily operations',
           text: product.text,
           list: product.features,
           sideTitle: 'Deployment & Licensing',
@@ -1989,6 +1990,7 @@ const pages = {
         component: 'cards',
         props: {
           title: 'Our Product Suite',
+          titleSub: 'ready-made tools for data and file transfer',
           subtitle: 'Available for enterprise on-premise and private cloud deployment.',
           columns: 2,
           cards: productCards(),
@@ -2018,6 +2020,7 @@ const pages = {
         component: 'split',
         props: {
           title: 'Statutory Registrations & Corporate Identifiers',
+          titleSub: 'government of Pakistan records',
           text: 'Official records registered with the government of Pakistan:',
           list: [
             `Company Legal Name: ${site.legalName}`,
@@ -2080,6 +2083,7 @@ const pages = {
         component: 'map',
         props: {
           title: 'Registered Office',
+          titleSub: 'our corporate address',
           subtitle: 'Physical corporate location of ORADIGITALS (PRIVATE) LIMITED.',
         },
       },
@@ -2104,6 +2108,7 @@ const pages = {
         component: 'split',
         props: {
           title: 'Direct Channels & Operational Hours',
+          titleSub: 'phone, email and working hours',
           text: 'Connect with our team through the most convenient channel for you.',
           // The form is the next section; on phones this button saves scrolling past the contact details
           actions: [{ label: 'Send Us a Message', href: '#send-message', style: 'primary' }],
@@ -2125,6 +2130,7 @@ const pages = {
         props: {
           id: 'send-message',
           title: 'Send a Message or Project Request',
+          titleSub: 'tell us what you need',
           subtitle: 'Fill in your requirements and our solutions lead will contact you promptly.',
           type: 'contact',
           fields: [
@@ -2148,6 +2154,7 @@ const pages = {
         props: {
           badge: 'Global Delivery & Local Presence',
           title: 'Visit our office',
+          titleSub: 'meet the team in person',
           subtitle: 'Conveniently located with dedicated consulting and development wings.',
           cardTitle: 'OraDigitals (Private) Limited',
         },

@@ -171,7 +171,7 @@
 
     <!-- Raw Data for Modal Instantiation -->
     <script id="cs-raw-items" type="application/json">
-      <%- JSON.stringify(props.items || []) %>
+      <%- JSON.stringify(props.items || []).replace(/</g, '\\u003c') %>
     </script>
   <% } %>
 </section>
