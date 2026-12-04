@@ -40,8 +40,15 @@
               <a class="cs-showcase-link-secondary" href="/contact">Discuss a similar project <%- include('../partials/svg-icon', { iconName: 'arrow-right', iconClass: 'link-arrow' }) %></a>
             </div>
           </div>
-          <div class="cs-showcase-visual" aria-hidden="true">
-            <% if (item.logo) { %>
+          <div class="cs-showcase-visual<%= item.screenshot ? ' has-shot' : '' %>" aria-hidden="true">
+            <% if (item.screenshot) { %>
+              <%# A screen from the delivered system in a window frame, with the client logo as a badge on it %>
+              <div class="cs-showcase-shot">
+                <span class="hero-shot-bar"><i></i><i></i><i></i></span>
+                <img src="<%= item.screenshot.src %>" alt="" loading="lazy" />
+                <% if (item.logo) { %><span class="cs-showcase-shot-logo"><img src="<%= item.logo %>" alt="" loading="lazy" /></span><% } %>
+              </div>
+            <% } else if (item.logo) { %>
               <div class="cs-showcase-logo"><img src="<%= item.logo %>" alt="" loading="lazy" /></div>
             <% } %>
             <ul class="cs-showcase-tech">

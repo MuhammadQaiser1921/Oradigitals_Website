@@ -1535,6 +1535,54 @@ a.page-hero-panel:hover {
   justify-content: center;
 }
 
+/* A card with a screenshot: the screen fills the panel in a window frame, the client logo sits on it as a badge */
+.cs-showcase-visual.has-shot {
+  justify-content: space-between;
+  padding: 1.5rem;
+  gap: 1.25rem;
+}
+
+.cs-showcase-shot {
+  position: relative;
+  width: 100%;
+  padding: 0 0.5rem 0.5rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-dark);
+}
+
+.cs-showcase-shot > img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  height: auto;
+  object-fit: cover;
+  object-position: left top;
+  border-radius: var(--radius-sm);
+}
+
+.cs-showcase-shot-logo {
+  position: absolute;
+  right: -0.6rem;
+  bottom: -0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 104px;
+  height: 52px;
+  padding: 0.5rem 0.75rem;
+  background: #ffffff;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-dark);
+}
+
+.cs-showcase-shot-logo img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
 @media (max-width: 900px) {
   .cs-showcase-card {
     flex-basis: 92%;

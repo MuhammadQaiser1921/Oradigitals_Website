@@ -16,6 +16,8 @@ const caseStudiesData = [
     category: 'System Integration & ERP',
     client: 'Treet Corporation',
     clientLogo: '/public/images/treet-logo.png',
+    // Shown in the case study's card on the Home page, in a window frame
+    screenshot: { src: '/public/images/work/treet-oms-dashboard.jpg' },
     solution: 'Custom Order Management System (OMS) and Enterprise Integration Middleware',
     industry: 'Manufacturing and E-Commerce',
     technology: 'WooCommerce, Oracle E-Business Suite (EBS), Oracle Database, REST APIs, Courier APIs, Banking APIs, WhatsApp integration, and FBR integration',

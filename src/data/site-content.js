@@ -41,6 +41,7 @@ function caseStudyShowcase() {
     text: cs.subtitle,
     figures: (cs.metrics || cs.highlights || []).slice(0, 3).map(({ value, label }) => ({ value, label })),
     logo: cs.clientLogo,
+    screenshot: cs.screenshot || null,
     tech: (cs.techStack || []).slice(0, 4),
   }))
 }
