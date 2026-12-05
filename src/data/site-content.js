@@ -2130,7 +2130,7 @@ const pages = {
         props: {
           id: 'send-message',
           title: 'Send a Message or Project Request',
-          titleSub: 'tell us what you need',
+          titleSub: 'we reply within one working day',
           subtitle: 'Fill in your requirements and our solutions lead will contact you promptly.',
           type: 'contact',
           fields: [
