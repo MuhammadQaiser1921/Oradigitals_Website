@@ -20,7 +20,7 @@
           const hasCustomTitle = Boolean(props.cardTitle);
           const isCompanyTitle = hasCustomTitle && props.cardTitle.toLowerCase().includes('oradigitals');
         %>
-        <h3><%= props.cardTitle || 'Office & Delivery Hub' %></h3>
+        <h3><%= props.cardTitle || 'Office' %></h3>
         <% if (!isCompanyTitle) { %>
           <p class="map-address-company"><strong><%= site.legalName %></strong></p>
         <% } %>

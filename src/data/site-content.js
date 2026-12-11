@@ -1654,7 +1654,7 @@ const pages = {
         props: {
           id: 'office',
           titleMain: 'Our Office',
-          titleSub: 'engineering headquarters in Okara, Pakistan',
+          titleSub: 'office in Okara, Pakistan',
         },
       },
       {
