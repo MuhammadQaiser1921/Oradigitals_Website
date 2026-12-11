@@ -560,7 +560,7 @@ const site = {
       label: 'Career',
       href: '/career',
       submenu: [
-        { label: 'Internship Program', href: '/career/internship', desc: 'Intensive enterprise training & mentorship' },
+        { label: 'Internship Program', href: '/career#internship', desc: 'Intensive enterprise training & mentorship' },
         { label: 'Open Opportunities', href: '/career#openings', desc: 'Full-time engineering, consulting & analyst roles' },
       ],
     },
@@ -609,7 +609,7 @@ function sitemapCards() {
         { label: 'Compliance & Legal', href: '/compliance' },
         { label: 'Contact Us', href: '/contact' },
         { label: 'Career', href: '/career' },
-        { label: 'Internship Program', href: '/career/internship' },
+        { label: 'Internship Program', href: '/career#internship' },
         { label: 'Life at OraDigitals', href: '/about#life' },
         { label: 'XML Sitemap', href: '/sitemap.xml' },
       ],
@@ -1686,65 +1686,6 @@ const pages = {
     ],
   },
 
-  // INTERNSHIP PAGE
-  'career/internship': {
-    title: 'Software Engineering Internship Program - OraDigitals',
-    description:
-      'A hands-on internship in ERP, Node.js and Oracle Database work, mentored by our engineers on real client projects.',
-    sections: [
-      {
-        component: 'split',
-        props: {
-          badge: 'Hands-on Mentorship',
-          title: 'Work on Production Systems from Day One',
-          subtitle: 'No coffee runs. Real code, real databases, and real client deployments.',
-          text: 'Under the 1-on-1 mentorship of our principal engineers, interns learn best practices in system architecture, version control, automated testing, and fiscal API compliance.',
-          image: '/public/images/internship-team.jpg',
-          imageAlt: 'OraDigitals engineers working together in the office',
-          list: [
-            '1-on-1 weekly mentorship sessions with senior architects',
-            'Hands-on experience with Node.js, Express, Oracle SQL, and REST APIs',
-            'Full exposure to code review standards and production CI/CD pipelines',
-            'Direct pathway to permanent associate software engineer positions',
-          ],
-        },
-      },
-      {
-        component: 'cards',
-        props: {
-          title: 'What You Will Learn',
-          subtitle: 'Core competencies developed during the 3-month paid internship.',
-          columns: 3,
-          cards: [
-            { icon: 'code', title: 'Backend & API Engineering', text: 'Building REST APIs and webhook handlers in Node.js and Express.' },
-            { icon: 'database', title: 'Database Internals', text: 'Relational database schema design, indexing, performance tuning, and PL/SQL procedures in Oracle.' },
-            { icon: 'lock', title: 'Security & Encryption', text: 'Cryptographic hashing, digital signatures (ECDSA/RSA), and secure token authentication.' },
-          ],
-        },
-      },
-      {
-        component: 'contact-form',
-        props: {
-          id: 'apply',
-          title: 'Apply for the Internship Program',
-          subtitle: 'Submit your application and portfolio for our upcoming cohort.',
-          emailNote: { text: 'Prefer email? Send your CV and portfolio to', email: site.internshipEmail },
-          type: 'career',
-          fields: [
-            { name: 'name', label: 'Full Name', required: true },
-            { name: 'email', label: 'Email Address', type: 'email', required: true },
-            { name: 'phone', label: 'Phone / WhatsApp Number', type: 'tel', required: true },
-            { name: 'university', label: 'University / Institute', required: true },
-            { name: 'degree', label: 'Degree & Graduation Year', required: true },
-            { name: 'github', label: 'GitHub Profile or Portfolio Link', inputmode: 'url', autocomplete: 'url', placeholder: 'https://github.com/your-name' },
-            { name: 'message', label: 'Why do you want to intern at OraDigitals?', type: 'textarea', required: true },
-          ],
-          submitLabel: 'Submit Internship Application',
-        },
-      },
-    ],
-  },
-
   // CAREER PAGE
   career: {
     title: 'Career Opportunities - OraDigitals',
@@ -1797,22 +1738,55 @@ const pages = {
         },
       },
       {
+        component: 'split',
+        props: {
+          id: 'internship',
+          titleMain: 'Internship Program',
+          titleSub: 'work on production systems from day one',
+          text: 'Under the 1-on-1 mentorship of our principal engineers, interns learn best practices in system architecture, version control, automated testing, and fiscal API compliance.',
+          image: '/public/images/internship-team.jpg',
+          imageAlt: 'OraDigitals engineers working together in the office',
+          list: [
+            '1-on-1 weekly mentorship sessions with senior architects',
+            'Hands-on experience with Node.js, Express, Oracle SQL, and REST APIs',
+            'Full exposure to code review standards and production CI/CD pipelines',
+            'Direct pathway to permanent associate software engineer positions',
+          ],
+        },
+      },
+      {
+        component: 'cards',
+        props: {
+          titleMain: 'What Interns Learn',
+          subtitle: 'Core competencies developed during the 3-month paid internship.',
+          columns: 3,
+          cards: [
+            { icon: 'code', title: 'Backend & API Engineering', text: 'Building REST APIs and webhook handlers in Node.js and Express.' },
+            { icon: 'database', title: 'Database Internals', text: 'Relational database schema design, indexing, performance tuning, and PL/SQL procedures in Oracle.' },
+            { icon: 'lock', title: 'Security & Encryption', text: 'Cryptographic hashing, digital signatures (ECDSA/RSA), and secure token authentication.' },
+          ],
+        },
+      },
+      {
         component: 'contact-form',
         props: {
           id: 'apply',
-          title: 'Direct Application Submission',
-          subtitle: 'Do not see a role that matches? Send us an open application.',
+          title: 'Apply to OraDigitals',
+          subtitle: 'Apply for an open role or the internship program, or send an open application.',
           emailNote: { text: 'Prefer email? Send your CV to', email: site.careersEmail },
           type: 'career',
           fields: [
             { name: 'name', label: 'Full Name', required: true },
             { name: 'email', label: 'Email Address', type: 'email', required: true },
-            { name: 'phone', label: 'Phone Number', type: 'tel', required: true },
-            { name: 'position', label: 'Position of Interest', required: true },
+            { name: 'phone', label: 'Phone / WhatsApp Number', type: 'tel', required: true },
+            { name: 'position', label: 'Applying For', type: 'select', required: true, options: ['Senior Oracle ERP Consultant', 'Backend Node.js & API Engineer', 'Oracle APEX Developer', 'Internship Program', 'Open Application'] },
             { name: 'experience', label: 'Years of Experience', inputmode: 'numeric' },
-            { name: 'message', label: 'Cover Letter / Executive Summary', type: 'textarea', required: true },
+            { name: 'university', label: 'University / Institute (interns)' },
+            { name: 'degree', label: 'Degree & Graduation Year (interns)' },
+            { name: 'github', label: 'GitHub Profile or Portfolio Link', inputmode: 'url', autocomplete: 'url', placeholder: 'https://github.com/your-name' },
+            { name: 'message', label: 'Cover Letter / Why OraDigitals?', type: 'textarea', required: true },
           ],
-          submitLabel: 'Submit Career Application',
+          submitLabel: 'Submit Application',
         },
       },
     ],

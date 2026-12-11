@@ -437,28 +437,6 @@ function pageHeroes({ site, pages, products, caseStudies }) {
     },
 
 
-    'career/internship': {
-      titleMain: 'Software Engineering Internship',
-      titleSub: 'learn on real client systems',
-      lead: 'Work on production systems',
-      leadAccent: 'from day one.',
-      text: 'One-on-one mentorship from our senior engineers in backend APIs, Oracle databases, security and the tax integrations our clients run on.',
-      actions: [{ label: 'Apply for the internship', href: '#apply', style: 'primary' }, { label: 'Life at OraDigitals', href: '/about#life', style: 'outline' }],
-      facts: [
-        { value: '1-on-1', label: 'mentorship' },
-        { value: 'Real', label: 'client projects' },
-        { value: 'Okara', label: 'office' },
-      ],
-      visual: {
-        type: 'photo-panels',
-        image: '/public/images/team-at-work.jpg',
-        imageAlt: 'OraDigitals engineers at work',
-        items: [
-          { icon: 'api', title: 'Backend & API engineering', text: 'Node.js, REST and SOAP' },
-          { icon: 'database', title: 'Database internals', text: 'Oracle SQL and PL/SQL' },
-        ],
-      },
-    },
 
     career: {
       titleMain: 'Careers at OraDigitals',
@@ -466,7 +444,7 @@ function pageHeroes({ site, pages, products, caseStudies }) {
       lead: 'Join a team working on Oracle ERP,',
       leadAccent: 'tax integrations and custom software.',
       text: 'We hire consultants and engineers who enjoy real client work and hard problems. Roles are based in Okara, with hybrid options.',
-      actions: [{ label: 'View open positions', href: '#openings', style: 'primary' }, { label: 'Life at OraDigitals', href: '/about#life', style: 'outline' }],
+      actions: [{ label: 'View open positions', href: '#openings', style: 'primary' }, { label: 'Internship program', href: '#internship', style: 'outline' }],
       facts: [
         { value: 'Okara', label: 'hybrid roles' },
         { value: 'Internships', label: 'for students & graduates' },

@@ -38,7 +38,9 @@ function isEmailEnabled() {
 // 'contact', 'jobs' or 'internship', from the form type and the page it was sent from
 function formKind(entry) {
   if (entry.type !== 'career') return 'contact'
-  return entry.page === '/career/internship' ? 'internship' : 'jobs'
+  // Internship applications come from the one Career form (Applying For: Internship Program), or the old page
+  const isInternship = (entry.data && entry.data.position === 'Internship Program') || entry.page === '/career/internship'
+  return isInternship ? 'internship' : 'jobs'
 }
 
 function recipientFor(kind) {

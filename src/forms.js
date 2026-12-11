@@ -26,7 +26,7 @@ function flashMessage(status, formType, site) {
   return messages[status] || ''
 }
 
-// The form section of a page, e.g. '/career/internship' -> its contact-form props (or null)
+// The form section of a page, e.g. '/career' -> its contact-form props (or null)
 function findForm(sourcePath) {
   if (typeof sourcePath !== 'string' || !/^\/[a-z0-9/-]*$/.test(sourcePath)) return null
   const page = getPageByPath(sourcePath)

@@ -342,6 +342,7 @@ app.post('/api/apply', handleSubmission('career'))
 app.get('/clients', (req, res) => res.redirect(301, '/customers'))
 // The Team page was merged into About
 app.get('/team', (req, res) => res.redirect(301, '/about#team'))
+app.get('/career/internship', (req, res) => res.redirect(301, '/career#internship'))
 app.get('/life', (req, res) => res.redirect(301, '/about#life'))
 app.get('/case-studies', (req, res) => res.redirect(301, '/customers/case-studies'))
 

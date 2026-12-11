@@ -58,7 +58,7 @@ const testCases = [
   { path: '/products/pimidrome', method: 'GET', expected: 200 },
   { path: '/team', method: 'GET', expected: 301, check: (res) => assert.strictEqual(res.headers.location, '/about#team') },
   { path: '/career', method: 'GET', expected: 200 },
-  { path: '/career/internship', method: 'GET', expected: 200 },
+  { path: '/career/internship', method: 'GET', expected: 301, check: (res) => assert.strictEqual(res.headers.location, '/career#internship') },
   { path: '/life', method: 'GET', expected: 301, check: (res) => assert.strictEqual(res.headers.location, '/about#life') },
   {
     path: '/customers',
@@ -279,17 +279,18 @@ const testCases = [
     path: '/api/apply',
     method: 'POST',
     body: new URLSearchParams({
-      source: '/career/internship',
+      source: '/career',
       name: 'Form Applicant',
       email: 'applicant@example.org',
       phone: '+92 300 1234567',
       university: 'University of Okara',
       degree: 'BS Computer Science 2026',
+      position: 'Internship Program',
       message: 'I would like to join the internship program.',
     }).toString(),
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     expected: 303,
-    check: (res) => assert.strictEqual(res.headers.location, '/career/internship?status=success#apply'),
+    check: (res) => assert.strictEqual(res.headers.location, '/career?status=success#apply'),
   },
   {
     path: '/api/contact',
@@ -365,7 +366,7 @@ async function runTests() {
   const subsData = JSON.parse(fs.readFileSync(subsFile, 'utf8'));
   assert.strictEqual(subsData.length, 3, 'Expected exactly 3 saved submissions');
   assert.ok(!subsData.some((entry) => entry.data.name === 'Spam Bot'), 'Spam-trap submission was saved');
-  assert.strictEqual(subsData[2].page, '/career/internship', 'Submission should record the page it came from');
+  assert.strictEqual(subsData[2].page, '/career', 'Submission should record the page it came from');
   fs.unlinkSync(subsFile);
   console.log(`Submissions file verified: ${subsData.length} records persisted on disk.`);
 
