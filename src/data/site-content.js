@@ -299,12 +299,12 @@ const founder = {
 const teamMembers = [
   { name: 'Muhammad Zeeshan Shafi', role: 'ERP Functional Consultant' },
   { name: 'Tahir Sardar', role: 'Oracle EBS Developer' },
-  { name: 'Zohaib Ahmad', role: 'Oracle EBS Developer' },
-  { name: 'Awais Rasheed', role: 'IT Administrator' },
+  { name: 'Zohaib Ahmad', role: 'Oracle EBS Developer', image: '/public/images/team/zohaib-ahmad.jpg' },
+  { name: 'Awais Rasheed', role: 'IT Administrator', image: '/public/images/team/awais-rasheed.jpg' },
   { name: 'Muhammad Abdullah', role: 'Oracle EBS Developer' },
   { name: 'Hammad Hadi', role: 'Oracle EBS Developer' },
   { name: 'Muhammad Rizwan', role: 'OIC Developer' },
-  { name: 'Muhammad Talha', role: 'OIC Developer' },
+  { name: 'Uzair Farooq', role: 'OIC Developer', image: '/public/images/team/uzair-farooq.jpg' },
   { name: 'Muhammad Zain', role: 'Oracle EBS Developer' },
   { name: 'Muhammad Qaiser', role: 'Oracle EBS Developer', image: '/public/images/team/muhammad-qaiser.jpg' },
 ]
