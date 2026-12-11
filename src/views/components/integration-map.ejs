@@ -339,23 +339,25 @@
     document.addEventListener('visibilitychange', update)
     update()
 
-    // 3D view: the pointer turns the board a little; it settles back when the pointer leaves
+    // 3D view: the pointer turns the cluster it is over a little; it settles back when the pointer leaves
     if (map.classList.contains('imap-3d') && !reduceMotion.matches) {
-      var tiltFrame = 0
-      map.addEventListener('pointermove', function (e) {
-        if (!wide.matches || e.pointerType === 'touch') return
-        var r = map.getBoundingClientRect()
-        var px = (e.clientX - r.left) / r.width - 0.5
-        var py = (e.clientY - r.top) / r.height - 0.5
-        cancelAnimationFrame(tiltFrame)
-        tiltFrame = requestAnimationFrame(function () {
-          map.style.setProperty('--imap-ry', (px * 8).toFixed(2) + 'deg')
-          map.style.setProperty('--imap-rx', (26 - py * 6).toFixed(2) + 'deg')
+      Array.prototype.forEach.call(map.querySelectorAll('.imap-node, .imap-group'), function (el) {
+        var frame = 0
+        el.addEventListener('pointermove', function (e) {
+          if (!wide.matches || e.pointerType === 'touch') return
+          var r = el.getBoundingClientRect()
+          var px = (e.clientX - r.left) / r.width - 0.5
+          var py = (e.clientY - r.top) / r.height - 0.5
+          cancelAnimationFrame(frame)
+          frame = requestAnimationFrame(function () {
+            el.style.setProperty('--imap-ry', (px * 14).toFixed(2) + 'deg')
+            el.style.setProperty('--imap-rx', (14 - py * 12).toFixed(2) + 'deg')
+          })
         })
-      })
-      map.addEventListener('pointerleave', function () {
-        map.style.removeProperty('--imap-ry')
-        map.style.removeProperty('--imap-rx')
+        el.addEventListener('pointerleave', function () {
+          el.style.removeProperty('--imap-ry')
+          el.style.removeProperty('--imap-rx')
+        })
       })
     }
   })()

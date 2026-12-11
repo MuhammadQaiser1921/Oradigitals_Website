@@ -5393,50 +5393,24 @@ a.page-hero-panel:hover {
   }
 }
 
-/* 3D view of the integration map (wide screens): the board tilts back like a table top with a visible edge, the
-   clusters are raised slabs and their logo badges stand up on them. Moving the pointer over it turns the board a
-   little (script in integration-map.ejs). The lines are measured from layout offsets, so they stay on the board. */
+/* 3D view of the integration map (wide screens): the board stays flat; each cluster is a slab tilted back in 3D
+   with a solid edge, and its logo badges float above it. The pointer turns the cluster it is over a little (script
+   in integration-map.ejs). Lines are measured from layout offsets, so the tilt does not move their ends. */
 @media (min-width: 900px) {
-  .imap-section .container:has(> .imap-3d) {
-    perspective: 2200px;
-    perspective-origin: 50% 20%;
-    padding-bottom: 2rem;
-  }
-
-  .imap.imap-3d {
-    --imap-rx: 26deg;
-    --imap-ry: 0deg;
-    transform: rotateX(var(--imap-rx)) rotateY(var(--imap-ry)) scale(0.94);
-    transform-origin: 50% 60%;
-    transform-style: preserve-3d;
-    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-    box-shadow:
-      0 2px 0 #e4e9ee,
-      0 4px 0 #dde3e9,
-      0 6px 0 #d6dde4,
-      0 8px 0 #cfd7df,
-      0 10px 0 #c8d1da,
-      0 40px 60px -20px rgba(16, 36, 56, 0.35);
-  }
-
-  .imap-3d .imap-targets,
-  .imap-3d .imap-targets-col,
-  .imap-3d .imap-node,
-  .imap-3d .imap-group,
-  .imap-3d .imap-cluster {
-    transform-style: preserve-3d;
-  }
-
-  /* Clusters: slabs with a solid edge below them */
   .imap-3d .imap-node,
   .imap-3d .imap-group {
-    transform: translateZ(14px);
+    --imap-rx: 14deg;
+    --imap-ry: 0deg;
+    transform-style: preserve-3d;
+    transform: perspective(900px) rotateX(var(--imap-rx)) rotateY(var(--imap-ry));
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
     box-shadow:
       0 1px 0 #e8ecf0,
       0 3px 0 #dfe5ea,
       0 5px 0 #d6dde4,
       0 7px 0 #cdd5dd,
-      0 18px 26px -10px rgba(16, 36, 56, 0.28);
+      0 9px 0 #c6cfd8,
+      0 22px 28px -12px rgba(16, 36, 56, 0.3);
   }
 
   .imap-3d .imap-node.is-live,
@@ -5445,32 +5419,34 @@ a.page-hero-panel:hover {
       0 0 0 3px rgba(240, 155, 74, 0.25),
       0 3px 0 #f3c99c,
       0 6px 0 #eab47c,
-      0 20px 28px -10px rgba(240, 155, 74, 0.45);
+      0 9px 0 #e2a466,
+      0 22px 28px -10px rgba(240, 155, 74, 0.45);
   }
 
-  /* Logo badges stand up from the slab, facing the viewer */
+  .imap-3d .imap-cluster {
+    transform-style: preserve-3d;
+  }
+
+  /* Logo badges float above the slab */
   .imap-3d .imap-bubble-item {
-    transform-origin: 50% 100%;
-    transform: translateZ(6px) rotateX(-22deg);
+    transform: translateZ(22px);
     transition: transform 0.4s ease;
   }
 
   .imap-3d .imap-bubble-item.is-live {
-    transform: translateZ(14px) rotateX(-22deg) translateY(-4px);
+    transform: translateZ(40px);
   }
 
   .imap-3d .imap-bubble {
-    box-shadow: 0 6px 10px -4px rgba(16, 36, 56, 0.35);
-  }
-
-  .imap-3d .imap-col-label {
-    transform: translateZ(4px);
+    box-shadow: 0 10px 14px -6px rgba(16, 36, 56, 0.4);
   }
 }
 
 @media (min-width: 900px) and (prefers-reduced-motion: reduce) {
-  .imap.imap-3d,
+  .imap-3d .imap-node,
+  .imap-3d .imap-group,
   .imap-3d .imap-bubble-item {
     transition: none;
   }
 }
+

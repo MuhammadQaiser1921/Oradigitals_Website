@@ -762,7 +762,7 @@ const pages = {
           titleSub: 'to tax authorities, couriers, stores and banks',
           description: 'Oracle sends data through middleware we set up or build, and each connected system gets it without anyone typing it in again.',
           ...integrationMap,
-          // Tilted 3D board on wide screens (false = the flat diagram)
+          // 3D clusters on a flat board, wide screens only (false = the flat diagram)
           view3d: true,
         },
       },
