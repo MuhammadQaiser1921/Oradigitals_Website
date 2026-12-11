@@ -595,7 +595,6 @@ function sitemapCards() {
       title: 'Company & Careers',
       list: [
         { label: 'About OraDigitals', href: '/about' },
-        { label: 'Leadership & Team', href: '/about#team' },
         { label: 'Compliance & Legal', href: '/compliance' },
         { label: 'Contact Us', href: '/contact' },
         { label: 'Career', href: '/career' },
@@ -1609,12 +1608,11 @@ const pages = {
         component: 'split',
         props: {
           id: 'introduction',
-          titleMain: 'Who We Are',
-          titleSub: 'Oracle ERP, tax compliance and integration specialists',
+          titleMain: 'Introduction',
+          titleSub: 'who we are and what we do',
           text: 'OraDigitals is a software and consulting company in Okara, Pakistan. Since 2021 we have grown from Oracle database consulting into a full range of services: Oracle EBS and Fusion Cloud, FBR, ZATCA and UAE FTA e-invoicing, bank, courier and online store integrations, and custom applications for clients in Pakistan, Saudi Arabia and the UAE.',
           image: '/public/images/team-at-work.jpg',
           imageAlt: 'OraDigitals consultants and engineers working together',
-          reverse: true,
           list: [
             'Founded in 2021, incorporated as ORADIGITALS (PRIVATE) LIMITED in 2023',
             'Clients in Pakistan, Saudi Arabia and the UAE',
