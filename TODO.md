@@ -1,6 +1,6 @@
 # To-Do — OraDigitals website
 
-Full review of all 31 pages on 28 Oct 2026; all development items that didn't need your input were done on 29 Oct 2026 (see *Done* at the end). **Checked again 2 Dec 2026:** all 36 pages load, there are no broken links or missing anchors, nothing overflows on phones (390 px), and all 94 automated checks pass. What remains is listed below.
+Full review of all 31 pages on 28 Oct 2026; all development items that didn't need your input were done on 29 Oct 2026 (see *Done* at the end). **Checked again 2 Dec 2026:** all 36 pages load, there are no broken links or missing anchors, nothing overflows on phones (390 px), and all 94 automated checks pass. **Security and UI/UX check 4 Dec 2026:** no vulnerable packages, security headers set, private files not reachable, form limits and rate limiting work (see *Done*). What remains is listed below.
 
 **[You]** = needs your answer, a decision or material (photos, text). **[Dev]** = development work that can be done as soon as you say go.
 For content questions, write the answer under the item (*"Keep"*, *"Remove"*, *"Change to: …"*).
@@ -90,7 +90,7 @@ For content questions, write the answer under the item (*"Keep"*, *"Remove"*, *"
 
 Phones, tablets and desktops (320–1920 px) all work without sideways scrolling; forms, menus and footer were improved on 29 Oct (see *Done*).
 
-- [ ] **[Dev] Two-line section headings on inner pages** — the landing page's headings have a small label, a bold title and a grey second line; the other 25 pages mostly have only a title. Add these while each page's content is confirmed in section 2.
+- [ ] **[Dev] Two-line section headings on inner pages** — the landing page's headings have a small label, a bold title and a grey second line; the other 25 pages mostly have only a title. Add these while each page's content is confirmed in section 2. **Done 4 Dec** for Products, EastFTP, Pimidrome, Compliance and Contact; other inner pages still to do.
 - [ ] **[You] Wording left after the 1 Dec rewrite** (see *Done*) — the scan went from 95 flagged sentences to about 20, mostly false matches and legal text. Still waiting on facts: "decades of combined experience" (About), "100,000+ SKUs" (WooCommerce), "under 150 ms" (FBR), "20x" (APEX), the Life page perks ("premium developer hardware", "Tech Innovation Hub"), and the InvestMenter quote (section 1). The Treet case-study text you supplied was left as written.
 - [ ] **[Dev] Design patterns that look AI-generated** (checked 11 Nov). No emojis are used (only → link arrows and the ★ rating stars). Things that give the template look:
   1. **Red / green colour-coding** in the case-study cards (Customers, Case Studies, every service page's Related Case Study): a red-bordered "Challenge" box with a warning icon and a green "Solution" box with a tick icon, both on tinted backgrounds. Red and green are not brand colours; use the navy / orange palette and plain labels.
@@ -163,6 +163,8 @@ Phones, tablets and desktops (320–1920 px) all work without sideways scrolling
 
 ## 6. Code and repository housekeeping
 
+- [ ] **[Dev] Inline scripts in the security policy** (4 Dec check) — the Content Security Policy allows inline scripts (`'unsafe-inline'`) because the page scripts are written into the templates. Moving them into `.js` files would let it be removed and make injected code much harder to run.
+- [ ] **[You] Before going live** — http→https redirect, and `TRUST_PROXY` set to match the host (otherwise the form limit counts the proxy instead of each visitor).
 - [ ] **[You] The GitHub repository is public** (checked 1 Dec) — anyone can read the code, this TODO list (internal notes about clients, claims and the address) and the full history. Nothing secret was found in it (no passwords, keys or form submissions, in any commit), but making it **private** is recommended: GitHub → the repository → Settings → General → Danger Zone → Change visibility.
 - [ ] **[You] Personal email in commits** — 23 commits list a personal Gmail address as the author, visible to anyone who can see the repository. For future commits, use GitHub's private address: run `git config user.email "133050868+MuhammadQaiser1921@users.noreply.github.com"` in the project folder (and turn on GitHub → Settings → Emails → "Keep my email addresses private"). Removing it from the existing commits means rewriting history; making the repository private is the simpler fix.
 - [ ] **[You] `scratch/` folder** — scripts that scraped client websites plus the downloaded HTML. It is now left out of git; delete the folder when you no longer need it.
@@ -171,6 +173,9 @@ Phones, tablets and desktops (320–1920 px) all work without sideways scrolling
 
 ## Done
 
+- [x] **3D integration map** (11 Dec, your request) — on desktop the board stays flat; each cluster is a slab tilted back slightly with a thin solid edge (6 px) and plain rounded corners, the logo badges float above it, and the pointer turns the cluster it is over. Signals still light the slabs orange. Phones keep the flat stacked view; `view3d: false` in `src/data/site-content.js` turns it off.
+- [x] **Security and UI/UX check** (4 Dec) — case-study data written into the page is now escaped; static files already cache for 7 days in production with a versioned stylesheet; Contact form heading says "we reply within one working day" (your wording, keep it true).
+- [x] **Treet card on Home** (4 Dec) — the case-study showcase shows the OMS dashboard in a window frame with the Treet logo as a badge.
 - [x] **Treet case study screenshots** (2 Dec) — the OMS dashboard (under *Centralized Order Management Dashboard*) and the dispatch note form (under *Automated Courier and Dispatch Integration*), each with a caption. See *Treet data in the screenshots* above.
 - [x] **Hero screenshot frames** (2 Dec) — the three window dots are red, yellow and green, like macOS / Linux window buttons.
 - [x] **Integration map** (2 Dec) — Oracle, middleware and connected systems are all clusters of round logo badges on a dot-grid panel; the connected systems pack into two columns with curved dotted lines routed through the gaps; every 5 s two or three signals run at once; Punjab Revenue Authority added beside FBR (through Haball, confirmed); ZATCA shows its emblem; "two-way with Oracle" removed from the OMS label.

@@ -5404,32 +5404,26 @@ a.page-hero-panel:hover {
     transform-style: preserve-3d;
     transform: perspective(900px) rotateX(var(--imap-rx)) rotateY(var(--imap-ry));
     transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
-    /* Rounded rectangles (not the blob outlines of the flat view) with a thick solid edge below */
+    /* Rounded rectangles (not the blob outlines of the flat view) with a thin solid edge below */
     border-radius: 24px;
     box-shadow:
-      0 2px 0 #d6dde4,
-      0 4px 0 #d1d9e0,
-      0 6px 0 #cdd5dd,
-      0 8px 0 #c9d2da,
-      0 10px 0 #c5ced7,
-      0 12px 0 #c1cad4,
-      0 24px 28px -12px rgba(16, 36, 56, 0.32);
+      0 2px 0 #c9d2da,
+      0 4px 0 #c5ced7,
+      0 6px 0 #c1cad4,
+      0 16px 22px -10px rgba(16, 36, 56, 0.28);
   }
 
   .imap-3d .imap-node.is-live,
   .imap-3d .imap-group.is-live {
     box-shadow:
       0 0 0 3px rgba(240, 155, 74, 0.25),
-      0 2px 0 #edb582,
-      0 4px 0 #eab47c,
-      0 6px 0 #e6aa70,
-      0 8px 0 #e2a466,
-      0 10px 0 #de9d5d,
-      0 12px 0 #da9655,
-      0 24px 28px -10px rgba(240, 155, 74, 0.45);
+      0 2px 0 #e2a466,
+      0 4px 0 #de9d5d,
+      0 6px 0 #da9655,
+      0 16px 22px -8px rgba(240, 155, 74, 0.4);
   }
 
-  /* More room between clusters for the thick edges */
+  /* More room between clusters for the slab edges */
   .imap.imap-3d { row-gap: 26px; }
   .imap-3d .imap-targets-col { gap: 2rem; }
 
