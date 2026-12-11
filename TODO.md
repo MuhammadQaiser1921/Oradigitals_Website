@@ -173,7 +173,7 @@ Phones, tablets and desktops (320–1920 px) all work without sideways scrolling
 
 ## Done
 
-- [x] **About and Team pages merged** (11 Dec, your request) — /about now has How We Work, the founder profile, the team carousel, the milestones, the map and the call to action. /team redirects permanently to /about#team; the menu, footer and sitemap point there.
+- [x] **About and Team pages merged** (11 Dec, your request) — /about now has: Who We Are (company introduction), How We Work, Leadership, Team, Our Office (map) and Work With Us. The milestones timeline was removed and About in the menu has no dropdown. /team redirects permanently to /about#team; the menu, footer and sitemap point there.
 - [x] **3D integration map** (11 Dec, your request) — on desktop the board stays flat; each cluster is a slab tilted back slightly with a thin solid edge (6 px) and plain rounded corners, the logo badges float above it, and the pointer turns the cluster it is over. Signals still light the slabs orange. Phones keep the flat stacked view; `view3d: false` in `src/data/site-content.js` turns it off.
 - [x] **Security and UI/UX check** (4 Dec) — case-study data written into the page is now escaped; static files already cache for 7 days in production with a versioned stylesheet; Contact form heading says "we reply within one working day" (your wording, keep it true).
 - [x] **Treet card on Home** (4 Dec) — the case-study showcase shows the OMS dashboard in a window frame with the Treet logo as a badge.

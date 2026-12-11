@@ -502,10 +502,6 @@ const site = {
     {
       label: 'About',
       href: '/about',
-      submenu: [
-        { label: 'About OraDigitals', href: '/about', desc: 'Who we are, what we do & our history' },
-        { label: 'Leadership & Team', href: '/about#team', desc: 'Our founder, consultants and engineers' },
-      ],
     },
     {
       label: 'Customers',
@@ -1612,6 +1608,23 @@ const pages = {
       {
         component: 'split',
         props: {
+          id: 'introduction',
+          titleMain: 'Who We Are',
+          titleSub: 'Oracle ERP, tax compliance and integration specialists',
+          text: 'OraDigitals is a software and consulting company in Okara, Pakistan. Since 2021 we have grown from Oracle database consulting into a full range of services: Oracle EBS and Fusion Cloud, FBR, ZATCA and UAE FTA e-invoicing, bank, courier and online store integrations, and custom applications for clients in Pakistan, Saudi Arabia and the UAE.',
+          image: '/public/images/team-at-work.jpg',
+          imageAlt: 'OraDigitals consultants and engineers working together',
+          reverse: true,
+          list: [
+            'Founded in 2021, incorporated as ORADIGITALS (PRIVATE) LIMITED in 2023',
+            'Clients in Pakistan, Saudi Arabia and the UAE',
+            'One team that builds, connects and supports your systems',
+          ],
+        },
+      },
+      {
+        component: 'split',
+        props: {
           badge: 'Company Culture & Mission',
           title: 'How We Work',
           subtitle: 'A registered Pakistani company with its engineering team in Okara.',
@@ -1644,22 +1657,11 @@ const pages = {
         },
       },
       {
-        component: 'timeline',
-        props: {
-          title: 'Our Journey & Milestones',
-          items: [
-            { year: '2021', title: 'Company Inception', text: 'Started with specialized Oracle Database consulting and custom desktop utilities.' },
-            { year: '2023', title: 'SECP Incorporation', text: 'Incorporated as ORADIGITALS (PRIVATE) LIMITED, formalizing regional compliance practices.' },
-            { year: '2024', title: 'FBR & ZATCA Engines', text: 'Launched digital invoicing connectors for the Pakistani and Saudi tax authorities.' },
-            { year: '2026', title: 'UAE Expansion & Full Service Catalog', text: 'Began UAE Federal Tax Authority work and grew the range to nine services.' },
-          ],
-        },
-      },
-      {
         component: 'map',
         props: {
-          title: 'Headquarters Location',
-          subtitle: 'Our engineering headquarters in Okara, Pakistan.',
+          id: 'office',
+          titleMain: 'Our Office',
+          titleSub: 'engineering headquarters in Okara, Pakistan',
         },
       },
       {
