@@ -561,7 +561,6 @@ const site = {
       href: '/career',
       submenu: [
         { label: 'Internship Program', href: '/career/internship', desc: 'Intensive enterprise training & mentorship' },
-        { label: 'Life at OraDigitals', href: '/life', desc: 'Culture, innovation days, perks & work environment' },
         { label: 'Open Opportunities', href: '/career#openings', desc: 'Full-time engineering, consulting & analyst roles' },
       ],
     },
@@ -611,7 +610,7 @@ function sitemapCards() {
         { label: 'Contact Us', href: '/contact' },
         { label: 'Career', href: '/career' },
         { label: 'Internship Program', href: '/career/internship' },
-        { label: 'Life at OraDigitals', href: '/life' },
+        { label: 'Life at OraDigitals', href: '/about#life' },
         { label: 'XML Sitemap', href: '/sitemap.xml' },
       ],
     },
@@ -1650,52 +1649,12 @@ const pages = {
         },
       },
       {
-        component: 'map',
-        props: {
-          id: 'office',
-          titleMain: 'Our Office',
-          titleSub: 'office in Okara, Pakistan',
-        },
-      },
-      {
-        component: 'cta',
-        props: {
-          title: 'Work With Us',
-          text: 'Tell us about your project, and we will explain how we would approach it.',
-          actions: [{ label: 'Get in Touch', href: '/contact', style: 'primary' }],
-        },
-      },
-    ],
-  },
-
-  // LIFE AT ORADIGITALS (office and team photos)
-  life: {
-    title: 'Life at OraDigitals - Culture, Workplace & Growth',
-    description:
-      'Life at OraDigitals: our office in Okara, how the team learns together, and our team dinners and trips.',
-    sections: [
-      {
-        component: 'split',
-        props: {
-          badge: 'Modern Workspace',
-          title: 'Our Office in Okara',
-          subtitle: 'A quiet office where the whole team works together.',
-          text: 'Our offices feature high-speed fiber connectivity, dual-monitor workstations, comfortable collaborative break-out areas, and an open-door policy with leadership.',
-          image: '/public/images/office-workspace.jpg',
-          imageAlt: 'The OraDigitals office in Okara',
-          list: [
-            'Ergonomic sit-stand desks and premium developer hardware',
-            'Generous annual training and certification allowances (Oracle, Cloud, DevOps)',
-            'Healthy office snacks, gourmet coffee, and catered team lunches',
-            'Balanced work-life philosophy with flexible scheduling options',
-          ],
-        },
-      },
-      {
         component: 'gallery',
         props: {
-          title: 'Office & Culture Highlights',
-          subtitle: 'Moments from our day-to-day operations and team milestones.',
+          id: 'life',
+          eyebrow: 'Life at OraDigitals',
+          titleMain: 'Life at OraDigitals',
+          titleSub: 'how we work, learn and celebrate together',
           image: '/public/images/life-independence-day.jpg',
           imageAlt: 'The OraDigitals team celebrating Independence Day at the office',
           // Four cards, two per row
@@ -1709,14 +1668,19 @@ const pages = {
         },
       },
       {
+        component: 'map',
+        props: {
+          id: 'office',
+          titleMain: 'Our Office',
+          titleSub: 'office in Okara, Pakistan',
+        },
+      },
+      {
         component: 'cta',
         props: {
-          title: 'Want to Work With Us?',
-          text: 'See our open roles or apply for the internship programme.',
-          actions: [
-            { label: 'View Open Jobs', href: '/career', style: 'primary' },
-            { label: 'Apply for Internship', href: '/career/internship', style: 'outline' },
-          ],
+          title: 'Work With Us',
+          text: 'Tell us about your project, and we will explain how we would approach it.',
+          actions: [{ label: 'Get in Touch', href: '/contact', style: 'primary' }],
         },
       },
     ],
@@ -2207,9 +2171,7 @@ const pageLabels = {
 
 // Parent page for sub-pages whose URL does not already show it, mirroring where they sit in the main menu.
 // Nested URLs such as /services/:slug fall under the URL one level up.
-const parentPaths = {
-  life: '/career',
-}
+const parentPaths = {}
 
 // Case studies live under Customers: /customers/case-studies/:slug
 const CASE_STUDY_PREFIX = 'customers/case-studies/'

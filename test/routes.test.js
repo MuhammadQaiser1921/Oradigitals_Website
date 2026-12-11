@@ -59,7 +59,7 @@ const testCases = [
   { path: '/team', method: 'GET', expected: 301, check: (res) => assert.strictEqual(res.headers.location, '/about#team') },
   { path: '/career', method: 'GET', expected: 200 },
   { path: '/career/internship', method: 'GET', expected: 200 },
-  { path: '/life', method: 'GET', expected: 200 },
+  { path: '/life', method: 'GET', expected: 301, check: (res) => assert.strictEqual(res.headers.location, '/about#life') },
   {
     path: '/customers',
     method: 'GET',

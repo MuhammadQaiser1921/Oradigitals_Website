@@ -1,4 +1,4 @@
-<section class="section">
+<section class="section"<% if (props.id) { %> id="<%= props.id %>"<% } %>>
   <div class="container">
     <%- include('../partials/section-header', { props }) %>
     <% if (props.image) { %>
