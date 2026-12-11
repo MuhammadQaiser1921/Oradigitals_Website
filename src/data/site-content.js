@@ -301,7 +301,7 @@ const teamMembers = [
   { name: 'Tahir Sardar', role: 'Oracle EBS Developer' },
   { name: 'Zohaib Ahmad', role: 'Oracle EBS Developer', image: '/public/images/team/zohaib-ahmad.jpg' },
   { name: 'Awais Rasheed', role: 'IT Administrator', image: '/public/images/team/awais-rasheed.jpg' },
-  { name: 'Muhammad Abdullah', role: 'Oracle EBS Developer' },
+  { name: 'Muhammad Abdullah', role: 'Oracle EBS Developer', image: '/public/images/team/muhammad-abdullah.jpg' },
   { name: 'Hammad Hadi', role: 'Oracle EBS Developer' },
   { name: 'Muhammad Rizwan', role: 'OIC Developer' },
   { name: 'Uzair Farooq', role: 'OIC Developer', image: '/public/images/team/uzair-farooq.jpg' },
