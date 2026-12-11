@@ -398,8 +398,8 @@ async function runTests() {
         assert.ok(!body.includes('family=Cairo'), 'Found unwanted Cairo font');
         assert.ok(!body.includes('hreflang='), 'Found unwanted multilingual hreflang links');
         assert.ok(body.includes('Support Desk'), 'Missing Support Desk button in header');
-        assert.ok(body.includes('Contact Us'), 'Missing Contact Us button in header');
-        assert.ok(body.includes('Oracle ERP and the systems around it'), 'Missing English hero heading');
+        assert.ok(body.includes('Book a Consultation'), 'Missing Book a Consultation button in header');
+        assert.ok(body.includes('Oracle ERP, apps and integrations for growing businesses'), 'Missing English hero heading');
         assert.ok(body.includes('SECP Reg:'), 'Missing SECP Reg label in English');
         assert.ok(body.includes('PSEB Reg:'), 'Missing PSEB Reg label in English');
         assert.ok(body.includes('FBR NTN:'), 'Missing FBR NTN label in English');

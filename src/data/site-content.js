@@ -629,11 +629,11 @@ const pages = {
         props: {
           dark: true,
           centered: true,
-          heading: 'Oracle ERP and the systems around it, built by one team',
-          subheading: 'Oracle Fusion Cloud & EBS, FBR, ZATCA and UAE FTA e-invoicing, bank and courier APIs, and custom business applications.',
+          heading: 'Oracle ERP, apps and integrations for growing businesses',
+          subheading: 'Built, connected and supported by one team: Oracle Fusion Cloud & EBS, FBR, ZATCA and UAE FTA e-invoicing, bank and courier APIs, and custom business applications.',
           text: 'We connect your ERP to tax authorities, banks, couriers and online stores, so orders, invoices and payments move between systems without being typed in twice.',
           actions: [
-            { label: 'Schedule Consultation', href: '/contact', style: 'primary' },
+            { label: 'Book a Free Consultation', href: '/contact', style: 'primary' },
             { label: 'Explore Services', href: '/services', style: 'outline' },
           ],
           screens: heroScreens,
@@ -809,9 +809,9 @@ const pages = {
         component: 'cta',
         props: {
           title: 'Tell Us What You Need to Connect',
-          text: 'Book a call with our team. We will look at the systems you use today and suggest a plan for your ERP, tax and integration work.',
+          text: 'Book a free 30-minute call with our team. We will look at the systems you use today and suggest a plan for your ERP, tax and integration work. We reply within one working day.',
           actions: [
-            { label: 'Book a Call', href: '/contact', style: 'primary' },
+            { label: 'Book a Free Consultation', href: '/contact', style: 'primary' },
           ],
         },
       },
@@ -1585,7 +1585,7 @@ const pages = {
         props: {
           title: 'Need More Than One Service?',
           text: 'Tell us about the whole project, and we will send one proposal covering every system involved.',
-          actions: [{ label: 'Contact Us Now', href: '/contact', style: 'primary' }],
+          actions: [{ label: 'Book a Free Consultation', href: '/contact', style: 'primary' }],
         },
       },
     ],
@@ -1880,7 +1880,7 @@ const pages = {
           footerCta: {
             title: 'Have a similar project?',
             text: 'Tell us about your systems, and we will suggest how to connect them.',
-            buttonLabel: 'Book a Consultation',
+            buttonLabel: 'Book a Free Consultation',
             href: '/contact',
           },
         },
@@ -1898,7 +1898,7 @@ const pages = {
         props: {
           title: 'Start a Project With Us',
           text: 'Tell us what you need, and we will plan it with you.',
-          actions: [{ label: 'Schedule Consultation', href: '/contact', style: 'primary' }],
+          actions: [{ label: 'Book a Free Consultation', href: '/contact', style: 'primary' }],
         },
       },
     ],
@@ -1921,7 +1921,7 @@ const pages = {
           footerCta: {
             title: 'Have an integration or compliance problem?',
             text: 'Tell us about your systems, and we will suggest a plan.',
-            buttonLabel: 'Book a Consultation',
+            buttonLabel: 'Book a Free Consultation',
             href: '/contact',
           },
         },
@@ -1938,8 +1938,8 @@ const pages = {
         component: 'cta',
         props: {
           title: 'Tell Us What You Need to Connect',
-          text: 'Book a call with our team. We will look at the systems you use today and suggest a plan for your ERP, tax and integration work.',
-          actions: [{ label: 'Book a Consultation', href: '/contact', style: 'primary' }],
+          text: 'Book a free 30-minute call with our team. We will look at the systems you use today and suggest a plan for your ERP, tax and integration work. We reply within one working day.',
+          actions: [{ label: 'Book a Free Consultation', href: '/contact', style: 'primary' }],
         },
       },
     ],

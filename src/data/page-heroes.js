@@ -2,7 +2,7 @@
 // a two-part heading, a lead, two actions, three facts and a picture on the right (see components/page-hero.ejs).
 // Facts only repeat what the page or a case study already states.
 
-const SERVICES_CTA = { label: 'Schedule Consultation', href: '/contact', style: 'primary' }
+const SERVICES_CTA = { label: 'Book a Free Consultation', href: '/contact', style: 'primary' }
 const ALL_SERVICES = { label: 'All services', href: '/services', style: 'outline' }
 const caseStudyLink = (slug, client) => ({ label: `Read the ${client} case study`, href: `/customers/case-studies/${slug}`, style: 'outline' })
 const TREET = caseStudyLink('treet-corporation', 'Treet')
