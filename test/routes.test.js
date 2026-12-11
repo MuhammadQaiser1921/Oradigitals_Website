@@ -130,6 +130,8 @@ const testCases = [
 
   // Dedicated Single Case Study Pages (children of Customers)
   { path: '/customers/case-studies/treet-corporation', method: 'GET', expected: 200 },
+  { path: '/customers/case-studies/prepsaas', method: 'GET', expected: 200 },
+  { path: '/public/images/work/prepsaas-dashboard.jpg', method: 'GET', expected: 200 },
   { path: '/customers/case-studies/primmeshiper', method: 'GET', expected: 200 },
   { path: '/customers/case-studies/gulf-logistics-zatca', method: 'GET', expected: 301, check: (res) => assert.strictEqual(res.headers.location, '/customers/case-studies') },
   { path: '/customers/case-studies/investmenter-dubai', method: 'GET', expected: 200 },

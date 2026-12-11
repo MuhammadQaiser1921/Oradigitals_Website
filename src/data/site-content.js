@@ -72,6 +72,16 @@ const softwareScreens = [
     icon: 'monitor',
   },
   {
+    title: 'Prep Center ERP',
+    client: 'PrepSaas',
+    href: '/customers/case-studies/prepsaas',
+    image: '/public/images/work/prepsaas-dashboard.jpg',
+    imageAlt: 'PrepSaas prep center dashboard: monthly and yearly earnings, what needs attention and work in progress',
+    imagePosition: 'left top',
+    placeholder: 'prep center dashboard',
+    icon: 'monitor',
+  },
+  {
     title: 'Daraz Marketplace Orders',
     client: 'Treet Corporation',
     href: '/customers/case-studies/treet-daraz-integration',
@@ -521,6 +531,7 @@ const site = {
           items: [
             { label: 'Treet Corporation', href: '/customers/case-studies/treet-corporation', desc: 'E-commerce OMS & Oracle EBS integration' },
             { label: 'Primmeshiper', href: '/customers/case-studies/primmeshiper', desc: 'Shopify, ERP & courier integration' },
+            { label: 'PrepSaas', href: '/customers/case-studies/prepsaas', desc: 'Multi-tenant ERP for Amazon prep centers' },
             { label: 'AgileCentral', href: '/customers', desc: 'Modern cloud applications & web platforms' },
             { label: 'InvestMenter Dubai', href: '/customers/case-studies/investmenter-dubai', desc: 'German-UAE fintech & automated tax' },
           ],
@@ -531,6 +542,7 @@ const site = {
             { label: 'All Case Studies Hub', href: '/customers/case-studies', desc: 'Every project write-up' },
             { label: 'Custom OMS & E-Commerce', href: '/customers/case-studies/treet-corporation', desc: 'Treet Corp WooCommerce & Oracle EBS OMS' },
             { label: 'Shopify Plus & Logistics Sync', href: '/customers/case-studies/primmeshiper', desc: 'Primmeshiper store, stock & courier sync' },
+            { label: 'Prep Center ERP (SaaS)', href: '/customers/case-studies/prepsaas', desc: 'PrepSaas multi-tenant warehouse & billing' },
             { label: 'Tax & Bank Automation', href: '/customers/case-studies/investmenter-dubai', desc: 'InvestMenter UAE tax returns & bank feeds' },
           ],
         },

@@ -219,6 +219,176 @@ const caseStudiesData = [
   // DRAFT: the scope below follows how a Daraz Open Platform integration with this OMS works; confirm each
   // part with the delivery team before launch (see TODO.md, "Treet Daraz case study").
   {
+    slug: 'prepsaas',
+    categoryKey: 'commerce',
+    category: 'Commerce & Logistics',
+    client: 'PrepSaas',
+    clientLogo: '/public/images/prepsaas-logo.svg',
+    // Shown in the case study's card on the Home page, in a window frame (demo prep center "Test Drive Prep")
+    screenshot: { src: '/public/images/work/prepsaas-dashboard.jpg' },
+    solution: 'Multi-tenant, white-label warehouse and billing ERP (SaaS)',
+    industry: 'Amazon FBA prep centers and 3PL warehouses',
+    technology: 'Python, Django 5.2, PostgreSQL 17, PL/pgSQL, row-level security, HTMX, Gunicorn, Nginx, Docker and pytest',
+    service: 'Custom ERP, SaaS product development and database engineering',
+    title: 'Prep ERP: One System for an Amazon Prep Center, Its Customers and the Platform Behind It',
+    seoTitle: 'PrepSaas Multi-Tenant Prep Center ERP Case Study',
+    metaDescription: 'How OraDigitals built PrepSaas: a white-label, multi-tenant ERP for Amazon FBA prep centers, with staff, customer and platform portals on one database.',
+    services: ['custom-erp', 'app-development', 'ecommerce-solutions'],
+    subtitle: 'A white-label warehouse and billing system for prep centers that receive, label, bundle and ship stock for Amazon FBA and FBM sellers: staff, customer and platform portals on one database.',
+    summary: 'OraDigitals built PrepSaas, a multi-tenant SaaS that lets each prep center run its warehouse on its own branded address, bill every unit of work and give each seller a self-service portal.',
+    // Figures from the project's own test run and code base (supplied with the case study, 11 Dec 2026)
+    highlights: [
+      { value: '3', label: 'portals, one codebase' },
+      { value: '5,140', label: 'automated tests passing' },
+      { value: '27', label: 'PL/pgSQL rule packages' },
+    ],
+    challenge: 'Prep centers run on spreadsheets, chat threads and memory. Off-the-shelf warehouse software is built for one company\'s own stock, while a prep center holds many customers\' stock under one roof, must show each customer only their own, and has to put a price on every label, box and order.',
+    challengePoints: [
+      'Sellers ask "where is my stock?" by message, and staff answer from a spreadsheet that is already out of date',
+      'Labels, bundles and extra boxes are done on the floor and forgotten by invoice day',
+      'Each prep center wants its own name and colours in front of its customers, not a vendor\'s',
+      'Support usually means asking the client to share a password',
+    ],
+    solutionSummary: 'One modular Django application with three portals (prep center staff, customers and the platform admin) on PostgreSQL 17, where row-level security and PL/pgSQL business functions enforce every rule that moves stock or money.',
+    solutionPoints: [
+      'Each prep center on its own subdomain and branding, set up through a four-step wizard',
+      'Receiving, storage, prep work, FBA shipments, FBM orders and dropship in one flow',
+      'Every scan, label and box posts a priced charge; invoices, part payments and credit notes',
+      'Tenant and customer isolation enforced in the database, with an append-only audit trail',
+    ],
+    techStack: ['Python', 'Django 5.2', 'PostgreSQL 17', 'PL/pgSQL', 'Row-level security', 'HTMX', 'Gunicorn & Nginx', 'Docker', 'pytest', 'ReportLab PDFs'],
+    publishedDate: '2026',
+    contentHtml: `
+<div class="cs-article-section">
+  <h2>Overview</h2>
+  <p>A prep center sits between Amazon sellers and Amazon's warehouses. Stock arrives from suppliers; staff count it, label it with FNSKUs, bundle it, box it and send it on, or pick single orders for buyers. Every one of those steps is billable, and every seller wants to know where their stock is.</p>
+  <p>PrepSaas is a white-label warehouse and billing system for these prep centers. Every prep center runs on its own branded address, its customers place and track everything themselves, and every unit of work turns into a priced charge.</p>
+  <figure class="cs-figure">
+    <img src="/public/images/work/prepsaas-dashboard.jpg" alt="PrepSaas staff dashboard for a demo prep center: earnings, collections, amounts owed and yearly totals, what needs attention now, work in progress and today's inbound and outbound counts" width="1600" height="662" loading="lazy" />
+    <figcaption>The prep center dashboard (demo data): money for the month and year, what needs attention, work in progress and today's inbound and outbound work.</figcaption>
+  </figure>
+</div>
+
+<div class="cs-article-section">
+  <h2>The Challenge</h2>
+  <p>Prep centers run on spreadsheets, chat threads and memory. Off-the-shelf warehouse software is built for one company's own stock. A prep center needs the opposite: many customers' stock under one roof, each customer seeing only their own, and a price on every label, box and order.</p>
+  <ul>
+    <li><strong>Where is my stock?</strong> Sellers ask by message, and staff answer from a spreadsheet that is already out of date.</li>
+    <li><strong>Work that never gets billed.</strong> Labels, bundles and extra boxes are done on the floor and forgotten by invoice day.</li>
+    <li><strong>One brand, many tools.</strong> Each prep center wants its own name and colours in front of its customers, not a vendor's.</li>
+    <li><strong>Passwords shared for support.</strong> When something breaks, the usual fix is asking the client for a login.</li>
+  </ul>
+</div>
+
+<div class="cs-article-section">
+  <h2>Three Portals, One Database</h2>
+  <p>Each portal shows its user only what is theirs. That boundary is enforced in the database itself, not just in the screens.</p>
+
+  <h3>Prep center staff</h3>
+  <p>Run the warehouse on their own subdomain, in their own branding.</p>
+  <ul>
+    <li>Receive deliveries with a scanner at the dock</li>
+    <li>Work orders for labels, bundles and kits</li>
+    <li>A daily orders workbench for packing and shipping</li>
+    <li>Customers, packages and price lists, and invoices</li>
+    <li>Settings: services on or off, and a two-step sign-in policy</li>
+  </ul>
+
+  <h3>Customers (the sellers)</h3>
+  <p>Serve themselves instead of sending messages.</p>
+  <ul>
+    <li>Products, and stock by location and expiry date</li>
+    <li>Inbound notices, and what was actually received</li>
+    <li>FBA shipments and FBM orders with tracking</li>
+    <li>Ask for prep services and agree a price</li>
+    <li>A warehouse shop: buy into stock or dropship</li>
+    <li>Charges, a monthly budget, invoices and documents</li>
+  </ul>
+
+  <h3>Platform admin</h3>
+  <p>Runs the SaaS that the prep centers subscribe to.</p>
+  <ul>
+    <li>Set up prep centers, plans and limits</li>
+    <li>Invoice prep centers for their subscription</li>
+    <li>Monitoring, scheduled jobs and the audit trail</li>
+    <li>Support tickets and time-boxed diagnostics</li>
+    <li>Support sign-in as a user, without their password</li>
+  </ul>
+</div>
+
+<div class="cs-article-section">
+  <h2>The Complete Flow</h2>
+  <p>Following one carton through the system, from a new prep center to a paid invoice.</p>
+
+  <h3>1. Onboard: a branded prep center goes live</h3>
+  <p>The platform admin adds the prep center, picks a plan and its limits, and it gets its own subdomain. A four-step setup wizard covers branding, a warehouse with its shelves, price packages and the first customer. Each customer gets FBA, FBM or both, a price package, and portal logins sent by email. The plan decides which modules the prep center can switch on.</p>
+
+  <h3>2. Products: described once, with everything the floor needs</h3>
+  <p>Name, SKU, ASIN, FNSKU and barcode, pack type and pictures, or a CSV import that asks before overwriting. Expiry dates are tracked per product, through receiving, stock and picking.</p>
+  <figure class="cs-figure">
+    <img src="/public/images/work/prepsaas-products.jpg" alt="PrepSaas products list for a demo prep center: SKU with product picture, UID, customer, status, pack type, size and weight, and expiry tracking" width="1600" height="695" loading="lazy" />
+    <figcaption>Products by customer (demo data), searchable by SKU, title, ASIN, FNSKU or barcode, with pack type, size and expiry tracking.</figcaption>
+  </figure>
+
+  <h3>3. Receive: announced by the seller, counted at the dock</h3>
+  <p>The customer sends an inbound notice saying what is coming, how many and when. Receiving is one box that takes a barcode, FNSKU, ASIN or SKU, then a quantity and a shelf. Short, over and damaged units are recorded and shown to the customer, late deliveries are flagged, and receiving is charged at the package's prices.</p>
+
+  <h3>4. Store: every unit has a shelf, a date and an owner</h3>
+  <p>Stock is held by warehouse and location, with expiry dates and first-in, first-out picking. Every adjustment needs a reason and lands in the audit trail, and the customer sees live stock, by location and expiry, on their own dashboard.</p>
+
+  <h3>5. Prep: asked for, priced, agreed, then done</h3>
+  <p>The customer asks for services such as FNSKU labels, bundling and kitting. The prep center answers with a price, and the two can go back and forth until it is accepted. Only an accepted request becomes a work order on the floor. Bundles and kits are assembled into new products that show every part's picture.</p>
+
+  <h3>6. Order: FBA shipments, FBM orders and dropship in one place</h3>
+  <p>FBA shipments are built on the staff workbench with cartons, box contents and Amazon's labels. FBM orders carry the buyer's address and a shipping label. Dropship orders from the warehouse shop are marked on every list and priced from their own section of the package.</p>
+
+  <h3>7. Pack and ship: the daily workbench</h3>
+  <p>Stock is reserved, picked from its shelf and packed into a box chosen by size. Staff see each day's orders by dispatch date, with what is blocked and why. Tracking numbers appear on the customer's order lists as soon as they are entered, and returns go back into stock or are written off with a reason.</p>
+
+  <h3>8. Bill: every unit of work, priced</h3>
+  <p>Each activity posts a charge priced from the customer's package, or from a price agreed on a request. Invoices support part payments, late fees, credit notes and PDF receipts, orders can be held until an overdue invoice is paid, and the customer sees charges as they happen.</p>
+  <figure class="cs-figure">
+    <img src="/public/images/work/prepsaas-reports.jpg" alt="PrepSaas reports page: money reports for earnings, revenue by service, unpaid invoices by age and customer balances, and warehouse reports for stock on hand and productivity" width="1600" height="686" loading="lazy" />
+    <figcaption>Reports by role: earnings, revenue by service, unpaid invoices by age and customer balances for finance; stock on hand and productivity for the warehouse floor.</figcaption>
+  </figure>
+
+  <h3>9. Support: without anyone sharing a password</h3>
+  <p>Prep centers raise tickets to the platform from their own portal. Support staff take time-boxed, read-only diagnostics access with a stated reason, and administrators can sign in as a user through a one-time link, with a banner on every page and everything marked as support in the audit trail.</p>
+</div>
+
+<div class="cs-article-section">
+  <h2>How It Is Built</h2>
+  <p>Rules live in the database, not only in the screens.</p>
+  <ul>
+    <li><strong>Browser:</strong> server-rendered pages with HTMX; no single-page app and no Node build step.</li>
+    <li><strong>Nginx and Gunicorn:</strong> one prep center per subdomain.</li>
+    <li><strong>Django middleware:</strong> finds the tenant from the host, then handles sign-in, the two-step check and support sign-in.</li>
+    <li><strong>Django views:</strong> read through the ORM and write through business functions only.</li>
+    <li><strong>PL/pgSQL packages:</strong> every rule that moves stock or money validates, writes and audits in one transaction, and returns a result or a refusal with a reason.</li>
+    <li><strong>PostgreSQL 17:</strong> row-level security forced on every table, by prep center and then by customer, so even a faulty query cannot show another seller's data.</li>
+  </ul>
+  <p>The audit trail is append-only: who did what, when and from where, under one correlation id per request. The design is deliberately simple, a modular monolith with no Redis, Celery, Kafka or Kubernetes until a measurement asks for them, and email sent through a transactional outbox.</p>
+</div>
+
+<div class="cs-article-section">
+  <h2>Quality and Security</h2>
+  <p>Tests run against a real PostgreSQL database with its security policies switched on, inside throwaway prep centers created for each test, so isolation is proved on every run.</p>
+  <ul>
+    <li>5,140 tests passing in the latest full run, across 79 test modules</li>
+    <li>83 versioned schema migrations, replayable on a fresh database</li>
+    <li>Query counts capped on the busiest pages, so dashboards stay fast</li>
+    <li>TOTP two-step sign-in with recovery codes, set per prep center</li>
+    <li>Locked accounts, forced password changes and a security audit screen</li>
+  </ul>
+</div>
+
+<div class="cs-article-section">
+  <h2>Result</h2>
+  <p>A multi-tenant SaaS that lets a prep center run its warehouse, bill every unit of work and give each seller a self-service portal under the prep center's own brand, built on free and open-source software and deployable on a single Ubuntu server.</p>
+</div>
+`,
+  },
+  {
     slug: 'treet-daraz-integration',
     categoryKey: 'commerce',
     category: 'Marketplace Integration',
