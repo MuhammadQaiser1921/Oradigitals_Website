@@ -504,7 +504,7 @@ const site = {
       href: '/about',
       submenu: [
         { label: 'About OraDigitals', href: '/about', desc: 'Who we are, what we do & our history' },
-        { label: 'Leadership & Team', href: '/team', desc: 'Executive leadership, engineers & domain specialists' },
+        { label: 'Leadership & Team', href: '/about#team', desc: 'Our founder, consultants and engineers' },
       ],
     },
     {
@@ -599,7 +599,7 @@ function sitemapCards() {
       title: 'Company & Careers',
       list: [
         { label: 'About OraDigitals', href: '/about' },
-        { label: 'Leadership & Team', href: '/team' },
+        { label: 'Leadership & Team', href: '/about#team' },
         { label: 'Compliance & Legal', href: '/compliance' },
         { label: 'Contact Us', href: '/contact' },
         { label: 'Career', href: '/career' },
@@ -1603,10 +1603,11 @@ const pages = {
   },
 
   // ABOUT PAGE
+  // About and the team in one page (the Team page was merged in on 11 Dec 2026; /team redirects to /about#team)
   about: {
-    title: 'About Us - OraDigitals',
+    title: 'About Us & Our Team - OraDigitals',
     description:
-      'OraDigitals is an enterprise software and consulting firm specializing in Oracle ERP, regional tax compliance, and automated system integration.',
+      'OraDigitals is an Oracle ERP, tax compliance and system integration firm in Okara. Meet our founder and the consultants and developers behind every project.',
     sections: [
       {
         component: 'split',
@@ -1623,6 +1624,23 @@ const pages = {
             'Integrations built to keep ERP, tax and bank records in step',
             'An internship programme that trains new engineers on real projects',
           ],
+        },
+      },
+      {
+        component: 'leader-profile',
+        props: {
+          eyebrow: 'Leadership',
+          ...founder,
+        },
+      },
+      {
+        component: 'team-carousel',
+        props: {
+          eyebrow: 'Our Team',
+          titleMain: 'The People Behind Every Delivery',
+          titleSub: 'consultants and engineers who build and support your systems',
+          description: 'ERP functional consultants and Oracle EBS and OIC developers who deliver, integrate, and support every project.',
+          members: teamMembers,
         },
       },
       {
@@ -1650,57 +1668,6 @@ const pages = {
           title: 'Work With Us',
           text: 'Tell us about your project, and we will explain how we would approach it.',
           actions: [{ label: 'Get in Touch', href: '/contact', style: 'primary' }],
-        },
-      },
-    ],
-  },
-
-  // TEAM PAGE (with generated image)
-  team: {
-    title: 'Our Team & Leadership - OraDigitals',
-    description:
-      'Meet the ERP consultants and Oracle, OIC and software developers behind OraDigitals.',
-    sections: [
-      {
-        component: 'leader-profile',
-        props: {
-          eyebrow: 'Leadership',
-          ...founder,
-        },
-      },
-      {
-        component: 'team-carousel',
-        props: {
-          eyebrow: 'Our Team',
-          titleMain: 'The People Behind Every Delivery',
-          titleSub: 'consultants and engineers who build and support your systems',
-          description: 'ERP functional consultants and Oracle EBS and OIC developers who deliver, integrate, and support every project.',
-          members: teamMembers,
-        },
-      },
-      {
-        component: 'split',
-        props: {
-          badge: 'How We Work With You',
-          title: 'One Team From Scoping to Support',
-          subtitle: 'Working directly with your finance and IT teams.',
-          text: 'Our consultants work directly with your finance managers and IT team, from the first requirements to support after go-live.',
-          image: '/public/images/team-at-work.jpg',
-          imageAlt: 'OraDigitals consultants and engineers working together',
-          list: [
-            'Oracle EBS, Fusion Cloud and database specialists',
-            'FBR, ZATCA and UAE FTA integration developers',
-            'Full-Stack Engineers (Node.js, Express, React, Java, Python)',
-            'Support and DevOps after go-live',
-          ],
-        },
-      },
-      {
-        component: 'cta',
-        props: {
-          title: 'Talk to Our Team',
-          text: 'Book a first call with our team to talk through your project.',
-          actions: [{ label: 'Schedule Consultation', href: '/contact', style: 'primary' }],
         },
       },
     ],
@@ -2246,7 +2213,6 @@ const pageLabels = {
 // Parent page for sub-pages whose URL does not already show it, mirroring where they sit in the main menu.
 // Nested URLs such as /services/:slug fall under the URL one level up.
 const parentPaths = {
-  team: '/about',
   life: '/career',
 }
 

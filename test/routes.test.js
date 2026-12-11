@@ -56,7 +56,7 @@ const testCases = [
   { path: '/products', method: 'GET', expected: 200 },
   { path: '/products/eastftp', method: 'GET', expected: 200 },
   { path: '/products/pimidrome', method: 'GET', expected: 200 },
-  { path: '/team', method: 'GET', expected: 200 },
+  { path: '/team', method: 'GET', expected: 301, check: (res) => assert.strictEqual(res.headers.location, '/about#team') },
   { path: '/career', method: 'GET', expected: 200 },
   { path: '/career/internship', method: 'GET', expected: 200 },
   { path: '/life', method: 'GET', expected: 200 },

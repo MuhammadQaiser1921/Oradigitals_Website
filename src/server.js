@@ -190,7 +190,6 @@ app.get('/llms.txt', (req, res) => {
     '## Company',
     '',
     link('About OraDigitals', '/about'),
-    link('Leadership & Team', '/team'),
     link('Customers', '/customers', 'client logos, case studies and client reviews'),
     link('Compliance & Legal', '/compliance', 'SECP registration, directors and registered business activities'),
     link('Careers', '/career'),
@@ -341,6 +340,8 @@ app.post('/api/apply', handleSubmission('career'))
 
 // Alias URLs redirect permanently so every page has a single canonical URL
 app.get('/clients', (req, res) => res.redirect(301, '/customers'))
+// The Team page was merged into About
+app.get('/team', (req, res) => res.redirect(301, '/about#team'))
 app.get('/case-studies', (req, res) => res.redirect(301, '/customers/case-studies'))
 
 // Removed case studies (Gulf Logistics was not a client) and their old aliases go to the case studies hub

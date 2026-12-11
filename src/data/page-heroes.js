@@ -420,7 +420,7 @@ function pageHeroes({ site, pages, products, caseStudies }) {
       lead: 'One team in Okara building and supporting',
       leadAccent: 'the systems businesses run on.',
       text: 'Since 2021 we have grown from Oracle database consulting into a full service catalogue for clients in Pakistan, Saudi Arabia and the UAE.',
-      actions: [{ label: 'Work with us', href: '/contact', style: 'primary' }, { label: 'Meet the team', href: '/team', style: 'outline' }],
+      actions: [{ label: 'Work with us', href: '/contact', style: 'primary' }, { label: 'Meet the team', href: '#team', style: 'outline' }],
       facts: [
         { value: '2021', label: 'founded' },
         { value: '10+', label: 'team members' },
@@ -436,35 +436,13 @@ function pageHeroes({ site, pages, products, caseStudies }) {
       },
     },
 
-    team: {
-      titleMain: 'Meet the Team',
-      titleSub: 'behind every OraDigitals delivery',
-      lead: 'Consultants and engineers who',
-      leadAccent: 'build, integrate and support your systems.',
-      text: 'Oracle EBS and OIC developers, ERP functional consultants and software engineers, led by our founder Muhammad Faisal.',
-      actions: [{ label: 'Meet everyone', href: '#team', style: 'primary' }, { label: 'Open positions', href: '/career', style: 'outline' }],
-      facts: [
-        { value: '10+', label: 'team members' },
-        { value: 'Oracle · OIC', label: 'core skills' },
-        { value: 'Okara', label: 'head office' },
-      ],
-      visual: {
-        type: 'photos',
-        items: [
-          { src: '/public/images/team/muhammad-faisal.jpg', alt: 'Muhammad Faisal, CEO & Founder', caption: 'Muhammad Faisal' },
-          { src: '/public/images/team-at-work.jpg', alt: 'The OraDigitals team at work' },
-          { src: '/public/images/team/muhammad-qaiser.jpg', alt: 'Muhammad Qaiser, Director', caption: 'Muhammad Qaiser' },
-        ],
-      },
-    },
-
     life: {
       titleMain: 'Life at OraDigitals',
       titleSub: 'learning, teamwork and good company',
       lead: 'Real projects, weekly tech talks',
       leadAccent: 'and a team that celebrates together.',
       text: 'From Friday tech talks to Independence Day and team trips, this is what working in our Okara office looks like.',
-      actions: [{ label: 'Explore careers', href: '/career', style: 'primary' }, { label: 'Meet the team', href: '/team', style: 'outline' }],
+      actions: [{ label: 'Explore careers', href: '/career', style: 'primary' }, { label: 'Meet the team', href: '/about#team', style: 'outline' }],
       facts: [
         { value: 'Fridays', label: 'tech talks' },
         { value: 'Trips', label: 'and celebrations' },
