@@ -1577,7 +1577,7 @@ const pages = {
         props: {
           badge: 'Visit Us',
           title: 'Consult Our Engineering Team',
-          subtitle: 'Stop by our headquarters or arrange a virtual consultation.',
+          subtitle: 'Stop by our office or arrange a virtual consultation.',
         },
       },
       {
