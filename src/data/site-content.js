@@ -1621,23 +1621,6 @@ const pages = {
         },
       },
       {
-        component: 'split',
-        props: {
-          badge: 'Company Culture & Mission',
-          title: 'How We Work',
-          subtitle: 'A registered Pakistani company with its engineering team in Okara.',
-          text: 'We are registered with SECP (Corporate ID: 0298255), FBR (G905514), and PRA. Our team brings decades of combined experience in database internals, fiscal security, and cloud infrastructure.',
-          image: '/public/images/about-team-office.jpg',
-          imageAlt: 'The OraDigitals team at work in the Okara office',
-          list: [
-            'Registered with SECP, FBR, PRA and PSEB',
-            'Specialists in Oracle Database, Oracle APEX and Oracle Integration Cloud (OIC)',
-            'Integrations built to keep ERP, tax and bank records in step',
-            'An internship programme that trains new engineers on real projects',
-          ],
-        },
-      },
-      {
         component: 'leader-profile',
         props: {
           eyebrow: 'Leadership',
