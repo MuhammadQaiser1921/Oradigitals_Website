@@ -10,14 +10,16 @@
   --accent-fill: var(--accent);
   --accent-fill-hover: var(--accent-hover);
   --on-accent: #0b1825;
+  /* Orange for text, links and icons on light backgrounds (the bright orange is too faint on white) */
+  --accent-text: #b45f14;
   --accent-light: rgba(240, 155, 74, 0.12);
   --accent-glow: rgba(240, 155, 74, 0.25);
   --brand-orange: #f09b4a;
-  --bg: #f3f6f5;
-  --bg-section: #eaf0ee;
+  --bg: #f4f6f9;
+  --bg-section: #eaeef3;
   --surface: #ffffff;
-  --surface-soft: #f3f6f5;
-  --text: #000000;
+  --surface-soft: #f4f6f9;
+  --text: #0f1c28;
   --text-body: #334155;
   --text-muted: #64748b;
   --border: #e2e8e7;
@@ -45,9 +47,9 @@
   --danger: #b91c1c;
   --danger-soft: #fef2f2;
   --danger-line: #fecaca;
-  --success: #166534;
-  --success-soft: #f0fdf4;
-  --success-line: #bbf7d0;
+  --success: #0f766e;
+  --success-soft: #f0fdfa;
+  --success-line: #99f6e4;
 }
 
 * {
@@ -693,15 +695,15 @@ body {
 
 .btn-outline {
   background-color: transparent;
-  color: var(--text);
-  border: 1px solid #000000;
+  color: var(--primary);
+  border: 1px solid var(--primary);
   box-shadow: none;
 }
 
 .btn-outline:hover {
-  background-color: var(--text);
-  color: #ffffff;
-  border-color: var(--text);
+  background-color: var(--primary-light);
+  color: var(--primary-hover);
+  border-color: var(--primary-hover);
 }
 
 /* Hero Dark: deep navy gradient brightening to brand navy, fading to black at the bottom right */
@@ -2694,10 +2696,10 @@ a.page-hero-panel:hover {
 }
 
 .site-footer {
-  background: #000000;
+  background: #0f1c28;
   color: var(--border-strong);
   padding: 4rem 0 0;
-  border-top: 1px solid #171717;
+  border-top: 1px solid #1f3346;
 }
 
 /* Giant faded brand name closing the footer; the letters run off the bottom edge */
@@ -2754,7 +2756,7 @@ a.page-hero-panel:hover {
 }
 
 .footer-bottom {
-  border-top: 1px solid #171717;
+  border-top: 1px solid #1f3346;
   padding-top: 1.5rem;
   display: flex;
   justify-content: space-between;
@@ -5496,8 +5498,8 @@ a.page-hero-panel:hover {
 .api-form input:user-valid:not([type="checkbox"]):not([aria-invalid="true"]),
 .api-form textarea:user-valid:not([aria-invalid="true"]),
 .api-form select:user-valid:not([aria-invalid="true"]) {
-  border-color: #16a34a;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316a34a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+  border-color: var(--success);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f766e' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-size: 16px 16px;
   background-position: right 0.9rem center;
@@ -5532,4 +5534,48 @@ a.page-hero-panel:hover {
 @media (prefers-reduced-motion: reduce) {
   .btn:active, .header-cta:active, .header-outline-btn:active, .card:hover, .section .card:hover { transform: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* Closing call-to-action panel: a dark navy band, so long pages alternate light and dark and the ask stands out */
+.section.cta {
+  background: radial-gradient(120% 140% at 15% 0%, #2c4d6c 0%, var(--primary) 38%, #0f1c28 100%);
+  color: #dbe4ee;
+}
+
+.section.cta h1,
+.section.cta h2 {
+  color: #ffffff;
+}
+
+.section.cta p {
+  color: #c4d1de;
+}
+
+.section.cta .btn-primary {
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
+  color: var(--on-accent);
+  font-weight: 700;
+}
+
+.section.cta .btn-primary:hover {
+  background: var(--accent-fill-hover);
+  border-color: var(--accent-fill-hover);
+}
+
+.section.cta .btn-outline {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.section.cta .btn-outline:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+/* Orange icons on white use the darker text orange so they stay readable */
+.faq-icon,
+.imap-mid-icon {
+  color: var(--accent-text);
 }
