@@ -37,7 +37,7 @@ For content questions, write the answer under the item (*"Keep"*, *"Remove"*, *"
 ### Team page
 - [x] **CEO & Founder photo** — Muhammad Faisal's photo (cropped to the portrait frame) is at `public/images/team/muhammad-faisal.jpg`; used on the Team page and his director card on the Compliance page. Review the two-paragraph intro.
 - [x] **Director photo for Muhammad Qaiser** — `public/images/team/muhammad-qaiser.jpg`, on his Compliance director card and his Team page card.
-- [ ] **[You] Team photos** — 9 of the 10 people in the Team page carousel still show initials (Muhammad Qaiser has his photo). Muhammad Zeeshan Shafi's LinkedIn photo can't be downloaded without signing in: save it and send the file. Send one head-and-shoulders photo per person (named after the person), plus optional one-line bios.
+- [ ] **[You] Team photos** — 5 people still show initials: Muhammad Zeeshan Shafi, Tahir Sardar, Hammad, Rizwan and Zain. Send one head-and-shoulders photo per person (named after the person). Also confirm Uzair Farooq's role (shown as "OIC Developer").
 
 ### Customers
 - [ ] **[You] AgileCentral** — in the Customers menu under *Featured Clients* but has no case study; it links to `/customers` as a placeholder. Remove it, or supply a case study? (Its logo file is kept until you decide.)
@@ -45,8 +45,8 @@ For content questions, write the answer under the item (*"Keep"*, *"Remove"*, *"
 
 ### Careers
 - [ ] **[You] Open roles** — Senior Oracle ERP Consultant, Backend Node.js & API Engineer, Oracle APEX Developer — are these open now?
-- [ ] **[You] Internship** — paid? exactly 3 months? weekly 1-on-1 mentorship and a hiring pathway for every intern?
-- [ ] **[You] Life page perks** — sit-stand desks, certification allowances, catered lunches, Tech Innovation Hub, annual retreats, Friday Tech Talks — which exist? The three culture cards on the Life page now show real photos, so their text should describe what the photos show (e.g. "Tech Innovation Hub … high-resolution dashboards and digital whiteboards", "Annual Retreats").
+- [ ] **[You] Internship** — the page no longer promises pay, a length, weekly 1-on-1s or a hiring pathway (toned down 14 Dec: "Regular mentoring from our engineers", "Strong interns can be offered a full-time role"). Tell us if any of the stronger promises are true and should come back.
+- [x] **[You] Life page perks** — the Life section (now on About) no longer lists unconfirmed perks; the cards describe what the photos show (14 Dec).
 
 ### Services
 - [ ] **[You] Service structure and names** (5 Nov) — Services are now 9 main services, three of them with sub-services: **Tax & E-Invoicing Integration** (FBR, ZATCA, Dubai FTA), **System Integration** (Bank API, Courier & Logistics), **E-Commerce Solutions** (Shopify Plus, WordPress & WooCommerce, E-Commerce Integration), plus the new **App Development**. Old addresses redirect. The menu names are used in the footer, HTML sitemap, contact form and case-study links, so changing a menu name updates those too. Some pages still use older variants in their body text (e.g. "Courier & Logistics APIs").
@@ -172,6 +172,8 @@ Phones, tablets and desktops (320–1920 px) all work without sideways scrolling
 ---
 
 ## Done
+
+- **14 Dec** — Home FAQ (7 buyer questions, FAQPage data for search; FAQ layout heading-left on wide screens). Floating WhatsApp button (+92 335 5546497). Honest wording on internship, Life cards and ZATCA. Phone fixes (12px+ labels, 44px tap areas). Lighthouse: accessibility 100 on all checked pages, performance 98–100 (self-hosted fonts, image sizes, footer contrast, popup focus). DESIGN.md design system plus review fixes (button and card shapes, slate borders, heading size). Colour update (navy-black text, navy outline buttons, dark navy closing band and footer, teal success, darker orange on white). Integration map lines draw in; button press, card lift, valid-field ticks, scroll reveals; WebP images (2.7 MB → 1.3 MB). Career page merged with Internship; Life moved into About; Customers before About in the menu; single Book a Free Consultation call to action; sharper Home headline.
 
 - [x] **PrepSaas case study** (11 Dec, from your write-up and screenshots) — /customers/case-studies/prepsaas: overview, challenge, the three portals, the nine-step flow, how it is built, and quality and security, with the dashboard, products and reports screenshots (demo prep center "Test Drive Prep", no real customer data). The dashboard is also on the PrepSaas card in the Home case studies and in the Home hero row, and the case study is in the Customers menu. Figures (3 portals, 5,140 tests, 27 PL/pgSQL packages, 83 migrations) are from your write-up.
 - [x] **PrepSaas added as a customer** (11 Dec, your request) — their logo (mark and wordmark in their colours, from prepsaas.com) fills the tenth cell of the customer grid (Home and Customers), so the placeholder is gone; the Customers hero shows it and says 10 customers.
