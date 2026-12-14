@@ -127,7 +127,7 @@ Phones, tablets and desktops (320–1920 px) all work without sideways scrolling
 
 ### Content (the biggest ranking factor)
 - [ ] **[You → Dev] Thin pages** — 22 of 31 pages had under 300 words (the 12 service pages 157–290, product pages about 130). The page heroes added on 5 Nov give each page a short intro again, but the pages are still short. Expand each service page: a short intro, who it's for, how a project runs, what is delivered, and FAQs. Needs your real process and details. (Related case studies are now shown on the 10 service pages that have one.)
-- [ ] **[Dev] Near-duplicate pages** — `/customers` and `/customers/case-studies` still share most of their text (same case-study cards and testimonials), although `/customers` now opens with the customer logos; each product page overlaps 81 % with `/products`. Give `/customers` more of its own content (industries, what was delivered for each customer) as the case studies come in (section 5).
+- [x] **[Dev] Near-duplicate pages** — done 14 Dec: /customers shows logos, industries, three featured case studies and reviews; /customers/case-studies has the full filterable list and no duplicated reviews.
 - [ ] **[You] Location in titles.** Each inner page's H1 is now its hero heading (e.g. "About OraDigitals – Oracle ERP, compliance and integration specialists", "Careers at OraDigitals"), so headings now say what the page is about; few of them say *where* (Okara, Pakistan). The home page title and description never mention Pakistan or Okara, so local searches like "Oracle EBS consultant Pakistan" don't match. The home page is marked final — your call.
 - [ ] **[You] Short case studies** — Primmeshiper and InvestMenter have about 365 words each against Treet's 1,450. Full write-ups would rank much better.
 
@@ -137,7 +137,7 @@ Phones, tablets and desktops (320–1920 px) all work without sideways scrolling
 
 ### Measurement and extras
 - [ ] **[You] Analytics / Search Console** — set up Google Analytics and Google Search Console (needs your Google account), then submit `sitemap.xml`.
-- [ ] **[Dev] Job-posting markup** for real open roles (shows in Google Jobs) — after the open roles are confirmed (section 2, *Careers*).
+- [x] **[Dev] Job-posting markup** — built 14 Dec: add postedOn: 'YYYY-MM-DD' (and optionally validThrough) to a role in the Career page data to list it on Google Jobs. Waiting on [You] Open roles.
 
 ## 5. New content to create
 
@@ -163,7 +163,7 @@ Phones, tablets and desktops (320–1920 px) all work without sideways scrolling
 
 ## 6. Code and repository housekeeping
 
-- [ ] **[Dev] Inline scripts in the security policy** (4 Dec check) — the Content Security Policy allows inline scripts (`'unsafe-inline'`) because the page scripts are written into the templates. Moving them into `.js` files would let it be removed and make injected code much harder to run.
+- [x] **[Dev] Inline scripts in the security policy** — done 14 Dec: scripts moved to public/js; the policy no longer allows inline scripts.
 - [ ] **[You] Before going live** — http→https redirect, and `TRUST_PROXY` set to match the host (otherwise the form limit counts the proxy instead of each visitor).
 - [ ] **[You] The GitHub repository is public** (checked 1 Dec) — anyone can read the code, this TODO list (internal notes about clients, claims and the address) and the full history. Nothing secret was found in it (no passwords, keys or form submissions, in any commit), but making it **private** is recommended: GitHub → the repository → Settings → General → Danger Zone → Change visibility.
 - [ ] **[You] Personal email in commits** — 23 commits list a personal Gmail address as the author, visible to anyone who can see the repository. For future commits, use GitHub's private address: run `git config user.email "133050868+MuhammadQaiser1921@users.noreply.github.com"` in the project folder (and turn on GitHub → Settings → Emails → "Keep my email addresses private"). Removing it from the existing commits means rewriting history; making the repository private is the simpler fix.

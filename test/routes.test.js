@@ -57,7 +57,7 @@ const testCases = [
   { path: '/products/eastftp', method: 'GET', expected: 200 },
   { path: '/products/pimidrome', method: 'GET', expected: 200 },
   { path: '/team', method: 'GET', expected: 301, check: (res) => assert.strictEqual(res.headers.location, '/about#team') },
-  { path: '/career', method: 'GET', expected: 200 },
+  { path: '/career', method: 'GET', expected: 200, check: (res, body) => assert.ok(!body.includes('JobPosting'), 'No Google Jobs data until a role has a postedOn date') },
   { path: '/career/internship', method: 'GET', expected: 301, check: (res) => assert.strictEqual(res.headers.location, '/career#internship') },
   { path: '/life', method: 'GET', expected: 301, check: (res) => assert.strictEqual(res.headers.location, '/about#life') },
   {

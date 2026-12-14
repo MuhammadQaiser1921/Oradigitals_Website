@@ -20,3 +20,23 @@
     </div>
   </div>
 </section>
+<%#
+  Google Jobs: a role gets JobPosting data only once it has a `postedOn` date (YYYY-MM-DD) in the page data,
+  so roles that are not confirmed as open never appear in Google's job listings. `validThrough` is optional.
+%>
+<% const postings = (props.items || []).filter((job) => job.postedOn) %>
+<% if (postings.length) { %>
+<script type="application/ld+json"><%- JSON.stringify(postings.map((job) => ({
+  '@context': 'https://schema.org',
+  '@type': 'JobPosting',
+  title: job.title,
+  description: `<p>${job.description}</p>` + (job.requirements && job.requirements.length ? `<ul>${job.requirements.map((r) => `<li>${r}</li>`).join('')}</ul>` : ''),
+  datePosted: job.postedOn,
+  ...(job.validThrough ? { validThrough: job.validThrough } : {}),
+  employmentType: /part/i.test(job.type || '') ? 'PART_TIME' : /intern/i.test(job.type || '') ? 'INTERN' : 'FULL_TIME',
+  hiringOrganization: { '@type': 'Organization', name: site.legalName, sameAs: 'https://oradigitals.com', logo: 'https://oradigitals.com/public/icons/icon-512.png' },
+  jobLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', streetAddress: site.address, addressLocality: 'Okara', addressRegion: 'Punjab', postalCode: '56300', addressCountry: 'PK' } },
+  ...(/remote/i.test(job.location || '') ? { jobLocationType: 'TELECOMMUTE', applicantLocationRequirements: { '@type': 'Country', name: 'Pakistan' } } : {}),
+  directApply: true,
+}))).replace(/</g, '\\u003c') %></script>
+<% } %>
