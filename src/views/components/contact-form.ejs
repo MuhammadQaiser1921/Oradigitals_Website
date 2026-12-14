@@ -17,15 +17,28 @@
 
       <div class="form-status <%= status ? 'form-status-' + status : '' %>" role="status" aria-live="polite" data-form-status <%= status ? '' : 'hidden' %>><%= status ? flash.message : '' %></div>
 
-      <% (props.fields || []).forEach((field) => { %>
+      <%
+        const steps = props.steps || []
+        const groups = steps.length ? steps.map((label, i) => ({ label, fields: props.fields.filter((f) => (f.step || 1) === i + 1) })) : [{ fields: props.fields || [] }]
+      %>
+      <% if (steps.length) { %>
+        <ol class="form-steps" data-form-steps hidden>
+          <% steps.forEach((label, i) => { %><li<%- i === 0 ? ' aria-current="step"' : '' %>><span><%= i + 1 %></span> <%= label %></li><% }) %>
+        </ol>
+      <% } %>
+      <% groups.forEach((group, gi) => { %>
+      <% if (steps.length) { %><fieldset class="form-step" data-form-step="<%= gi + 1 %>"><legend class="sr-only">Step <%= gi + 1 %> of <%= steps.length %>: <%= group.label %></legend><% } %>
+      <% group.fields.forEach((field) => { %>
         <%
           const fieldId = `${formId}-${field.name}`
           const common = `id="${fieldId}" name="${field.name}" aria-describedby="${fieldId}-error"${field.required ? ' required' : ''}`
           const autocomplete = field.autocomplete || autofill[field.name]
         %>
-        <label for="<%= fieldId %>">
+        <label for="<%= fieldId %>"<%- field.type === 'checkbox' ? ' class="form-check"' : '' %>>
           <span><%= field.label %><%= field.required ? ' *' : '' %></span>
-          <% if (field.type === 'textarea') { %>
+          <% if (field.type === 'checkbox') { %>
+            <input type="checkbox" <%- common %> value="Yes" />
+          <% } else if (field.type === 'textarea') { %>
             <textarea <%- common %> rows="5" maxlength="5000"></textarea>
           <% } else if (field.type === 'select') { %>
             <select <%- common %>>
@@ -39,6 +52,14 @@
           <% } %>
           <small class="field-error" id="<%= fieldId %>-error" hidden></small>
         </label>
+      <% }) %>
+      <% if (steps.length) { %>
+        <div class="form-step-nav">
+          <% if (gi > 0) { %><button type="button" class="btn btn-outline" data-step-back hidden>Back</button><% } %>
+          <% if (gi < steps.length - 1) { %><button type="button" class="btn btn-primary" data-step-next hidden>Next: <%= steps[gi + 1] %></button><% } %>
+        </div>
+      </fieldset>
+      <% } %>
       <% }) %>
       <button class="btn btn-primary" type="submit" data-label="<%= props.submitLabel || 'Submit' %>"><%= props.submitLabel || 'Submit' %></button>
     </form>

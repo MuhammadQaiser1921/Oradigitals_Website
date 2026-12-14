@@ -1,0 +1,15 @@
+<%# Numbered steps in a row (stacked on phones), joined by a line: how a project runs %>
+<section class="section process-section" id="<%= props.id || '' %>">
+  <div class="container">
+    <%- include('../partials/section-header', { props }) %>
+    <ol class="process-steps">
+      <% (props.steps || []).forEach((step, i) => { %>
+        <li class="process-step">
+          <span class="process-num" aria-hidden="true"><%= String(i + 1).padStart(2, '0') %></span>
+          <h3><span class="sr-only">Step <%= i + 1 %>: </span><%= step.title %></h3>
+          <p><%= step.text %></p>
+        </li>
+      <% }) %>
+    </ol>
+  </div>
+</section>

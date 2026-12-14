@@ -632,6 +632,15 @@ const pages = {
             { label: 'Explore Services', href: '/services', style: 'outline' },
           ],
           screens: heroScreens,
+          // "Trusted by" row under the buttons: clients from the Customers page
+          logosLabel: 'Trusted by',
+          logos: [
+            { name: 'Treet Corporation', src: '/public/images/treet-logo.png' },
+            { name: 'PrepSaas', src: '/public/images/prepsaas-logo.svg' },
+            { name: 'InvestMenter', src: '/public/images/investmenter-logo.svg' },
+            { name: 'NeoFurniture', src: '/public/images/neofurniture-logo.png' },
+            { name: 'Agile Central', src: '/public/images/agilecentral-logo.svg' },
+          ],
           // Figures the site already supports (Team page, Services page, client countries, About timeline); the
           // service count is confirmed, the others still need confirming before launch
           stats: [
@@ -787,6 +796,54 @@ const pages = {
           titleSub: 'real projects for manufacturing, commerce and finance',
           allLink: { href: '/customers/case-studies', label: 'All case studies' },
           items: caseStudyShowcase(),
+        },
+      },
+      {
+        component: 'process',
+        props: {
+          id: 'how-we-work',
+          eyebrow: 'How We Work',
+          titleMain: 'From first call to go-live',
+          titleSub: 'four clear steps',
+          steps: [
+            { title: 'Discover', text: 'A free call to understand your systems, users and goals, followed by a written scope and estimate.' },
+            { title: 'Design', text: 'We map your processes, data and integrations, and agree the plan and milestones with your team.' },
+            { title: 'Build', text: 'Configuration and development in short cycles, with demos and testing on your own data.' },
+            { title: 'Go-live & Support', text: 'Data migration, user training and launch, then ongoing support and improvements.' },
+          ],
+        },
+      },
+      {
+        component: 'cards',
+        props: {
+          id: 'engagement-models',
+          eyebrow: 'Work With Us',
+          titleMain: 'Ways to work with us',
+          titleSub: 'choose what fits your project',
+          columns: 3,
+          cards: [
+            {
+              icon: 'layers',
+              title: 'Fixed-Scope Project',
+              text: 'A defined deliverable, such as an ERP rollout, an e-invoicing integration or a custom app, with an agreed scope, timeline and price.',
+              list: ['Written scope and milestones', 'Fixed price or phased payments', 'Handover and documentation'],
+              link: { href: '/contact#send-message', label: 'Discuss this model' },
+            },
+            {
+              icon: 'code',
+              title: 'Dedicated Team',
+              text: 'Oracle, APEX or Node.js engineers who work as part of your team, on your priorities, for as long as you need them.',
+              list: ['Monthly engagement', 'Your tools and processes', 'Scale up or down'],
+              link: { href: '/contact#send-message', label: 'Discuss this model' },
+            },
+            {
+              icon: 'refresh',
+              title: 'Support & Maintenance',
+              text: 'Ongoing support for systems already live: fixes, patches, small changes and help for your users.',
+              list: ['Monthly support hours', 'Agreed response times', 'Upgrades and improvements'],
+              link: { href: '/contact#send-message', label: 'Discuss this model' },
+            },
+          ],
         },
       },
       {
@@ -2074,18 +2131,30 @@ const pages = {
           titleSub: 'we reply within one working day',
           subtitle: 'Fill in your requirements and our solutions lead will contact you promptly.',
           type: 'contact',
+          // Shown one step at a time when JavaScript runs; without it all steps show as one form
+          steps: ['Service', 'Details', 'Contact'],
           fields: [
-            { name: 'name', label: 'Your Full Name', required: true },
-            { name: 'email', label: 'Corporate Email Address', type: 'email', required: true },
-            { name: 'phone', label: 'Phone / WhatsApp Number', type: 'tel', required: true },
             {
               name: 'service',
               label: 'Service of Interest',
               type: 'select',
+              required: true,
+              step: 1,
               options: [...serviceOptions(), 'General Consulting Inquiry'],
             },
-            { name: 'subject', label: 'Subject / Project Brief', required: true },
-            { name: 'message', label: 'Describe your current systems, requirements & timeline', type: 'textarea', required: true },
+            {
+              name: 'budget',
+              label: 'Estimated Budget',
+              type: 'select',
+              step: 1,
+              options: ['Under $5,000', '$5,000 - $15,000', '$15,000 - $50,000', 'Over $50,000', 'Not sure yet'],
+            },
+            { name: 'subject', label: 'Subject / Project Brief', required: true, step: 2 },
+            { name: 'message', label: 'Describe your current systems, requirements & timeline', type: 'textarea', required: true, step: 2 },
+            { name: 'nda', label: 'I would like an NDA signed before sharing details', type: 'checkbox', step: 2 },
+            { name: 'name', label: 'Your Full Name', required: true, step: 3 },
+            { name: 'email', label: 'Corporate Email Address', type: 'email', required: true, step: 3 },
+            { name: 'phone', label: 'Phone / WhatsApp Number', type: 'tel', required: true, step: 3 },
           ],
           submitLabel: 'Send Inquiry to OraDigitals',
         },

@@ -34,6 +34,17 @@
           <% }) %>
         </div>
       <% } %>
+
+      <% if (props.logos && props.logos.length) { %>
+        <div class="hero-logos">
+          <p class="hero-logos-label"><%= props.logosLabel || 'Trusted by' %></p>
+          <ul class="hero-logos-list">
+            <% props.logos.forEach((logo) => { %>
+              <li><img src="<%= logo.src %>" alt="<%= logo.name %>" <%- imgSize(logo.src) %> loading="lazy" decoding="async" /></li>
+            <% }) %>
+          </ul>
+        </div>
+      <% } %>
     </div>
   </div>
 

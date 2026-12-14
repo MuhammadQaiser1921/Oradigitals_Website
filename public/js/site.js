@@ -127,6 +127,45 @@
       }
     }
 
+    // Step-by-step forms: one fieldset at a time; "Next" checks only the fields in the current step
+    var stepSets = form.querySelectorAll('[data-form-step]');
+    var stepBar = form.querySelector('[data-form-steps]');
+    var showStep = function() {};
+    if (stepSets.length > 1) {
+      var stepIndex = 0;
+      showStep = function(i, focus) {
+        stepIndex = i;
+        Array.prototype.forEach.call(stepSets, function(set, n) { set.hidden = n !== i; });
+        Array.prototype.forEach.call(stepBar.children, function(li, n) {
+          if (n === i) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+          li.classList.toggle('is-done', n < i);
+        });
+        button.hidden = i !== stepSets.length - 1;
+        if (focus) {
+          var first = stepSets[i].querySelector('input, select, textarea');
+          if (first) first.focus();
+        }
+      };
+      stepBar.hidden = false;
+      form.querySelectorAll('[data-step-next], [data-step-back]').forEach(function(b) { b.hidden = false; });
+      form.querySelectorAll('[data-step-next]').forEach(function(b) {
+        b.addEventListener('click', function() {
+          var bad = null;
+          stepSets[stepIndex].querySelectorAll('input, select, textarea').forEach(function(field) {
+            var ok = field.checkValidity();
+            setFieldError(field, ok ? '' : field.validationMessage);
+            if (!ok && !bad) bad = field;
+          });
+          if (bad) { bad.focus(); return; }
+          showStep(stepIndex + 1, true);
+        });
+      });
+      form.querySelectorAll('[data-step-back]').forEach(function(b) {
+        b.addEventListener('click', function() { showStep(stepIndex - 1, true); });
+      });
+      showStep(0, false);
+    }
+
     form.addEventListener('input', function(e) {
       if (e.target.getAttribute('aria-invalid') === 'true' && e.target.checkValidity()) setFieldError(e.target, '');
     });
@@ -142,6 +181,10 @@
         setFieldError(field, valid ? '' : field.validationMessage);
         if (!valid) invalid.push(field);
       });
+      if (invalid.length && stepSets.length > 1) {
+        var set = invalid[0].closest('[data-form-step]');
+        showStep(Array.prototype.indexOf.call(stepSets, set), false);
+      }
       if (invalid.length) {
         showStatus('error', 'Please correct the highlighted fields.');
         invalid[0].focus();
@@ -165,7 +208,7 @@
             if (form.elements[name]) setFieldError(form.elements[name], errors[name]);
           });
           showStatus(result.ok ? 'success' : 'error', result.data.message);
-          if (result.ok) form.reset();
+          if (result.ok) { form.reset(); showStep(0, false); }
         })
         .catch(function() {
           showStatus('error', 'Your message could not be sent. Please check your connection and try again.');
@@ -223,7 +266,7 @@
   //    after another. Only for content still below the fold at load (nothing on screen ever blinks), and
   //    never for visitors who prefer reduced motion or browsers without IntersectionObserver.
   if (!reduceMotion && 'IntersectionObserver' in window) {
-    var revealables = document.querySelectorAll('main .region-header, main .cards-grid > *, main .split-content, main .split-media, main .gallery-photo');
+    var revealables = document.querySelectorAll('main .region-header, main .cards-grid > *, main .split-content, main .split-media, main .gallery-photo, main .process-steps > *');
     var io = new IntersectionObserver(function(entries) {
       entries.forEach(function(entry) {
         if (!entry.isIntersecting) return;

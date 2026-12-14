@@ -69,6 +69,8 @@ function validateSubmission(form, body) {
       errors[field.name] = 'Enter a valid email address, e.g. name@company.com.'
     } else if (field.type === 'tel' && !PHONE_PATTERN.test(value)) {
       errors[field.name] = 'Enter a valid phone number, e.g. +92 300 1234567.'
+    } else if (field.type === 'checkbox' && value !== 'Yes') {
+      errors[field.name] = `Invalid value for ${field.label}.`
     } else if (field.type === 'select' && form && !(field.options || []).includes(value)) {
       errors[field.name] = `Choose an option for ${field.label}.`
     }
