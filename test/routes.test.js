@@ -67,7 +67,8 @@ const testCases = [
     check: (res, body) => {
       assert.ok(/<h1 class="page-hero-title">\s*<span class="page-hero-title-main">Customers</.test(body), 'Customers page hero should carry the H1');
       assert.ok(/<h2 class="customer-heading">\s*<span class="customer-heading-main">Our Customers</.test(body), 'Customer grid heading should follow the hero as an H2');
-      assert.ok(!body.includes('customer-cta-link'), 'Customers page should not link to itself');
+      assert.ok(!/href="\/customers" class="customer-cta-link/.test(body), 'Customers page should not link to itself');
+      assert.ok(body.includes('Industries we work in') && body.includes('Featured case studies'), 'Customers page should show industries and featured case studies');
     },
   },
   { path: '/customers/case-studies', method: 'GET', expected: 200 },

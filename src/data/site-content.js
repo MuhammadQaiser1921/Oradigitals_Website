@@ -1837,24 +1837,37 @@ const pages = {
           eyebrow: 'Customers',
           titleMain: 'Our Customers',
           titleSub: 'the companies whose systems we build and integrate',
-          description: 'Manufacturing, e-commerce fulfilment, office furniture, jewellery retail, real estate, software, translation and investment firms. Several of these projects are written up as case studies below.',
+          description: 'Manufacturing, e-commerce fulfilment, office furniture, jewellery retail, real estate, software, translation and investment firms in Pakistan, Saudi Arabia, the UAE and beyond.',
           ctaLabel: false,
+        },
+      },
+      {
+        component: 'cards',
+        props: {
+          id: 'industries',
+          titleMain: 'Industries we work in',
+          titleSub: 'different businesses, the same kind of problem',
+          description: 'Each of these companies had systems that did not talk to each other. We built or connected them so orders, invoices and payments flow without being typed in twice.',
+          columns: 3,
+          cards: [
+            { icon: 'building', title: 'Manufacturing', text: 'Treet Corporation (Oracle EBS, order management and FBR e-invoicing) and NeoFurniture.' },
+            { icon: 'truck', title: 'E-commerce and fulfilment', text: 'Courier booking for Primmeshiper and a prep-center ERP with customer and platform portals for PrepSaas.' },
+            { icon: 'shopping', title: 'Retail', text: 'House of Bangles, a jewellery retailer.' },
+            { icon: 'corporate', title: 'Real estate and investment', text: 'InvestMenter (UAE VAT and corporate tax automation) and Asgard Real Estate.' },
+            { icon: 'code', title: 'Software and services', text: 'Flick, D-Translation and Agile Central.' },
+            { icon: 'globe', title: 'Pakistan, Saudi Arabia and the UAE', text: 'Tax rules differ in each country. We connect ERPs to FBR and PRA, ZATCA and the UAE FTA.' },
+          ],
         },
       },
       {
         component: 'case-studies',
         props: {
-          badge: 'Featured Success Stories',
-          title: 'Case Studies',
-          subtitle: 'What we built for these clients, how it works, and what changed.',
-          categories: caseStudyCategories,
-          items: caseStudyCards(),
-          footerCta: {
-            title: 'Have a similar project?',
-            text: 'Tell us about your systems, and we will suggest how to connect them.',
-            buttonLabel: 'Book a Free Consultation',
-            href: '/contact',
-          },
+          compact: true,
+          id: 'featured-case-studies',
+          titleMain: 'Featured case studies',
+          titleSub: 'how we solved it for three of them',
+          // One case study each for three different clients
+          items: ['Treet Corporation', 'PrepSaas', 'InvestMenter Dubai'].map((client) => caseStudyCards().find((card) => card.client === client)).filter(Boolean),
         },
       },
       {
@@ -1896,14 +1909,6 @@ const pages = {
             buttonLabel: 'Book a Free Consultation',
             href: '/contact',
           },
-        },
-      },
-      {
-        component: 'testimonials',
-        props: {
-          title: 'Client Reviews',
-          subtitle: 'What the companies and people we have worked with say about us.',
-          items: clientTestimonials(),
         },
       },
       {
