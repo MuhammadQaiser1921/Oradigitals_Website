@@ -510,10 +510,6 @@ const site = {
       submenu: products.map((product) => ({ label: product.name, href: `/products/${product.slug}`, desc: product.tagline })),
     },
     {
-      label: 'About',
-      href: '/about',
-    },
-    {
       label: 'Customers',
       href: '/customers',
       isMega: true,
@@ -555,6 +551,10 @@ const site = {
           ],
         },
       ],
+    },
+    {
+      label: 'About',
+      href: '/about',
     },
     {
       label: 'Career',
