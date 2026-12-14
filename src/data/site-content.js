@@ -559,10 +559,6 @@ const site = {
     {
       label: 'Career',
       href: '/career',
-      submenu: [
-        { label: 'Internship Program', href: '/career#internship', desc: 'Intensive enterprise training & mentorship' },
-        { label: 'Open Opportunities', href: '/career#openings', desc: 'Full-time engineering, consulting & analyst roles' },
-      ],
     },
   ],
 }
