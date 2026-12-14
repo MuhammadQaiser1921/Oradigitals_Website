@@ -5599,3 +5599,92 @@ a.page-hero-panel:hover {
     margin-top: 0;
   }
 }
+
+/* Floating WhatsApp button: a round green button bottom right; on wide screens the label slides out on hover */
+.wa-float {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 900;
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  height: 56px;
+  min-width: 56px;
+  padding: 0 15px;
+  border-radius: 999px;
+  background: #1f9d55;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.92rem;
+  box-shadow: 0 10px 24px -8px rgba(15, 28, 40, 0.45);
+  transition: gap 0.25s ease, background-color 0.2s ease, transform 0.15s ease;
+}
+
+.wa-float:hover {
+  background: #17844a;
+  gap: 0.55rem;
+}
+
+.wa-float:active {
+  transform: scale(0.96);
+}
+
+.wa-float:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.wa-float-label {
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: max-width 0.3s ease;
+}
+
+.wa-float:hover .wa-float-label,
+.wa-float:focus-visible .wa-float-label {
+  max-width: 160px;
+}
+
+@media (max-width: 640px) {
+  .wa-float {
+    right: 14px;
+    bottom: 14px;
+    height: 52px;
+    min-width: 52px;
+    padding: 0 13px;
+  }
+}
+
+@media print {
+  .wa-float { display: none; }
+}
+
+/* Phones: small labels stay readable (12px+) and links get a finger-sized tap area (about 44px) without changing the layout */
+@media (max-width: 640px) {
+  .imap-bubble-name,
+  .page-hero-panel-eyebrow,
+  .chip,
+  .cs-other-cat {
+    font-size: 0.78rem;
+  }
+
+  .map-meta a,
+  .form-email-note a,
+  .card-btn.card-explore,
+  .cs-showcase-all,
+  .cs-other-link-all {
+    display: inline-block;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    margin-top: -10px;
+    margin-bottom: -10px;
+  }
+
+  .brand {
+    padding-top: 11px;
+    padding-bottom: 11px;
+  }
+}

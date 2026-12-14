@@ -1106,7 +1106,7 @@ const pages = {
         component: 'cards',
         props: {
           title: 'ZATCA Phase 2 Integration',
-          subtitle: 'Tested against thousands of real B2B and B2C transactions across Saudi Arabia.',
+          subtitle: 'Built and tested for both B2B (standard) and B2C (simplified) invoices.',
           columns: 3,
           cards: [
             { icon: 'lock', title: 'Cryptographic Stamp (CSID)', text: 'Automated Cryptographic Stamp Identifier generation, compliance checks, and secure private key vaulting.' },
@@ -1694,8 +1694,8 @@ const pages = {
           // Four cards, two per row
           columns: 2,
           items: [
-            { category: 'Workplace', title: 'Tech Innovation Hub', text: 'Spacious collaborative rooms equipped with high-resolution dashboards and digital whiteboards.', image: '/public/images/about-team-office.jpg', imageAlt: 'The OraDigitals team at work in the Okara office' },
-            { category: 'Knowledge Sharing', title: 'Friday Tech Talks', text: 'Weekly knowledge sharing sessions where developers showcase new tools and architectures.', image: '/public/images/life-knowledge-sharing.jpg', imageAlt: 'OraDigitals engineers discussing work around the office table' },
+            { category: 'Workplace', title: 'Our Office', text: 'One open office where consultants and developers work side by side.', image: '/public/images/about-team-office.jpg', imageAlt: 'The OraDigitals team at work in the Okara office' },
+            { category: 'Knowledge Sharing', title: 'Learning Together', text: 'Developers share new tools and techniques with the rest of the team.', image: '/public/images/life-knowledge-sharing.jpg', imageAlt: 'OraDigitals engineers discussing work around the office table' },
             { category: 'Team Bonding', title: 'Team Dinners', text: 'Regular team dinners to celebrate project milestones together.', image: '/public/images/life-team-dinner.jpg', imageAlt: 'The OraDigitals team at a team dinner' },
             { category: 'Team Bonding', title: 'Team Trips', text: 'Trips away from the office, with time to unwind together as a team.', image: '/public/images/life-team-trip.jpg', imageAlt: 'The OraDigitals team on a team trip' },
           ],
@@ -1777,14 +1777,14 @@ const pages = {
           id: 'internship',
           titleMain: 'Internship Program',
           titleSub: 'work on production systems from day one',
-          text: 'Under the 1-on-1 mentorship of our principal engineers, interns learn best practices in system architecture, version control, automated testing, and fiscal API compliance.',
+          text: 'Interns are mentored by our engineers and work on real client projects, learning version control, testing, API integration and Oracle database work along the way.',
           image: '/public/images/internship-team.jpg',
           imageAlt: 'OraDigitals engineers working together in the office',
           list: [
-            '1-on-1 weekly mentorship sessions with senior architects',
+            'Regular mentoring from our engineers',
             'Hands-on experience with Node.js, Express, Oracle SQL, and REST APIs',
-            'Full exposure to code review standards and production CI/CD pipelines',
-            'Direct pathway to permanent associate software engineer positions',
+            'Code reviews on real client work',
+            'Strong interns can be offered a full-time role',
           ],
         },
       },
@@ -1792,7 +1792,7 @@ const pages = {
         component: 'cards',
         props: {
           titleMain: 'What Interns Learn',
-          subtitle: 'Core competencies developed during the 3-month paid internship.',
+          subtitle: 'Core skills interns build during the program.',
           columns: 3,
           cards: [
             { icon: 'code', title: 'Backend & API Engineering', text: 'Building REST APIs and webhook handlers in Node.js and Express.' },

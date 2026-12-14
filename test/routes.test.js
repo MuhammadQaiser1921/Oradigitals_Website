@@ -405,6 +405,7 @@ async function runTests() {
         assert.ok(body.includes('Book a Consultation'), 'Missing Book a Consultation button in header');
         assert.ok(body.includes('Oracle ERP, apps and integrations for growing businesses'), 'Missing English hero heading');
         assert.ok(body.includes('Questions buyers ask us') && body.includes('"@type":"FAQPage"'), 'Missing Home FAQ section or its FAQPage data');
+        assert.ok(body.includes('class="wa-float"') && body.includes('wa.me/923355546497?text='), 'Missing floating WhatsApp button');
         assert.ok(body.includes('SECP Reg:'), 'Missing SECP Reg label in English');
         assert.ok(body.includes('PSEB Reg:'), 'Missing PSEB Reg label in English');
         assert.ok(body.includes('FBR NTN:'), 'Missing FBR NTN label in English');
