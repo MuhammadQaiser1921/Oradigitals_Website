@@ -128,8 +128,8 @@ async function main() {
   const shares = [
     {
       name: 'oradigitals',
-      title: site.tagline,
-      text: 'Oracle Fusion & EBS · FBR, ZATCA & UAE FTA e-invoicing · Bank, courier & e-commerce integrations',
+      title: 'Oracle ERP, apps and integrations for growing businesses',
+      text: 'Built, connected and supported by one team · Oracle Fusion & EBS · FBR, ZATCA & UAE FTA e-invoicing',
     },
     ...getAllCaseStudies().map((cs) => ({ name: `case-study-${cs.slug}`, eyebrow: 'Case Study', title: cs.client, text: cs.title })),
     ...getProducts().map((product) => ({ name: `product-${product.slug}`, eyebrow: 'Product', title: product.name, text: product.tagline })),
