@@ -175,6 +175,7 @@ const testCases = [
   { path: '/favicon.ico', method: 'GET', expected: 200 },
   { path: '/public/favicon.svg', method: 'GET', expected: 200 },
   { path: '/public/express.css', method: 'GET', expected: 200 },
+  { path: '/public/fonts/inter-latin.woff2', method: 'GET', expected: 200 },
   { path: '/public/images/about-team-office.jpg', method: 'GET', expected: 200 },
   { path: '/public/images/team-at-work.jpg', method: 'GET', expected: 200 },
   { path: '/public/images/office-workspace.jpg', method: 'GET', expected: 200 },

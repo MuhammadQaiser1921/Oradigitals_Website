@@ -1,7 +1,7 @@
 <section class="section leader-section" id="<%= props.id || 'leadership' %>">
   <div class="container leader-grid">
     <div class="leader-photo-wrap">
-      <img src="<%= props.image %>" alt="<%= props.name %>, <%= props.role %>" class="leader-photo" />
+      <img src="<%= props.image %>"<%- imgSize(props.image) %> alt="<%= props.name %>, <%= props.role %>" class="leader-photo" />
     </div>
     <div class="leader-content">
       <% const headingTag = props.headingTag === 'h1' ? 'h1' : 'h2' %>

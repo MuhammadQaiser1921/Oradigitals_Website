@@ -51,21 +51,21 @@
         <% if (visual.type === 'photos') { %>
           <% (visual.items || []).forEach((photo) => { %>
             <figure class="page-hero-photo">
-              <img src="<%= photo.src %>" alt="<%= photo.alt %>" loading="eager" />
+              <img src="<%= photo.src %>"<%- imgSize(photo.src) %> alt="<%= photo.alt %>" loading="eager" />
               <% if (photo.caption) { %><figcaption><%= photo.caption %></figcaption><% } %>
             </figure>
           <% }) %>
         <% } else if (visual.type === 'logos') { %>
           <ul class="page-hero-logos">
             <% (visual.items || []).forEach((logo) => { %>
-              <li><img src="<%= logo.src %>" alt="<%= logo.alt %>" loading="eager" /></li>
+              <li><img src="<%= logo.src %>"<%- imgSize(logo.src) %> alt="<%= logo.alt %>" loading="eager" /></li>
             <% }) %>
           </ul>
           <% if (visual.caption) { %><p class="page-hero-logos-caption"><%= visual.caption %></p><% } %>
         <% } else { %>
           <% if (visual.type === 'photo-panels' && visual.image) { %>
             <figure class="page-hero-photo page-hero-photo-wide">
-              <img src="<%= visual.image %>" alt="<%= visual.imageAlt %>" loading="eager" />
+              <img src="<%= visual.image %>"<%- imgSize(visual.image) %> alt="<%= visual.imageAlt %>" loading="eager" />
             </figure>
           <% } %>
           <ul class="page-hero-panels">
@@ -74,7 +74,7 @@
                 <% const panelTag = panel.href ? 'a' : 'div' %>
                 <<%= panelTag %> class="page-hero-panel"<% if (panel.href) { %> href="<%= panel.href %>"<%- external(panel.href) %><% } %>>
                   <% if (panel.logo) { %>
-                    <span class="page-hero-panel-logo"><img src="<%= panel.logo %>" alt="" /></span>
+                    <span class="page-hero-panel-logo"><img src="<%= panel.logo %>"<%- imgSize(panel.logo) %> alt="" /></span>
                   <% } else { %>
                     <span class="page-hero-panel-icon"><%- include('../partials/svg-icon', { iconName: panel.icon || 'layers', iconClass: 'svg-icon' }) %></span>
                   <% } %>

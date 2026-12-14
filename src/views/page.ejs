@@ -74,12 +74,8 @@
     <script type="application/ld+json"><%- jsonLd(page.schema) %></script>
   <% } %>
 
-  <!-- Google Fonts: Inter in the weights the stylesheet uses -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <!-- Footer wordmark font, limited to the letters of ORADIGITALS -->
-  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@900&text=ORADIGTLS&display=swap" rel="stylesheet" />
+  <!-- Inter is served from this site (see public/fonts); preloading the Latin file lets text show in Inter at once -->
+  <link rel="preload" href="/public/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
 
   <!-- Favicons, phone home-screen icon & Stylesheet -->
   <link rel="icon" type="image/svg+xml" href="/public/favicon.svg" />

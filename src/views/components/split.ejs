@@ -40,7 +40,7 @@
     <div class="split-media">
       <% if (props.image) { %>
         <div class="split-image-wrap">
-          <img src="<%= props.image %>" alt="<%= props.imageAlt || props.title %>" loading="lazy" class="split-image" />
+          <img src="<%= props.image %>"<%- imgSize(props.image) %> alt="<%= props.imageAlt || props.title %>" loading="lazy" class="split-image" />
         </div>
       <% } else if (props.sideTitle || props.sideText) { %>
         <div class="card split-card">

@@ -11,7 +11,7 @@
       <div class="cs-single-badge-row">
         <div class="cs-single-client-badge">
           <% if (cs.clientLogo) { %>
-            <img src="<%= cs.clientLogo %>" alt="<%= cs.client %>" class="cs-single-client-logo" />
+            <img src="<%= cs.clientLogo %>"<%- imgSize(cs.clientLogo) %> alt="<%= cs.client %>" class="cs-single-client-logo" />
           <% } %>
           <span class="cs-single-client-name"><%= cs.client %></span>
         </div>

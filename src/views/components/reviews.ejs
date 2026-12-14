@@ -20,7 +20,7 @@
           </svg>
           <blockquote>&ldquo;<%= featured.quote %>&rdquo;</blockquote>
           <figcaption class="review-author">
-            <% if (featured.logo) { %><span class="review-logo"><img src="<%= featured.logo %>" alt="" loading="lazy" /></span><% } %>
+            <% if (featured.logo) { %><span class="review-logo"><img src="<%= featured.logo %>"<%- imgSize(featured.logo) %> alt="" loading="lazy" /></span><% } %>
             <span>
               <strong><%= featured.author %></strong>
               <% if (featured.role) { %><span><%= featured.role %></span><% } %>
@@ -52,7 +52,7 @@
                   <strong><%= item.author %></strong>
                   <% if (item.role) { %><span><%= item.role %></span><% } %>
                 </span>
-                <% if (item.logo) { %><span class="review-logo"><img src="<%= item.logo %>" alt="" loading="lazy" /></span><% } %>
+                <% if (item.logo) { %><span class="review-logo"><img src="<%= item.logo %>"<%- imgSize(item.logo) %> alt="" loading="lazy" /></span><% } %>
               </figcaption>
             </figure>
           <% }) %>

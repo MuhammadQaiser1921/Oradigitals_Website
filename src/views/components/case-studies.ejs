@@ -32,7 +32,7 @@
           <div class="cs-card-header">
             <div class="cs-client-badge">
               <% if (item.clientLogo) { %>
-                <img src="<%= item.clientLogo %>" alt="<%= item.client %>" class="cs-client-logo" loading="lazy" />
+                <img src="<%= item.clientLogo %>"<%- imgSize(item.clientLogo) %> alt="<%= item.client %>" class="cs-client-logo" loading="lazy" />
               <% } %>
               <span class="cs-client-name"><%= item.client %></span>
             </div>
@@ -155,7 +155,7 @@
 
   <% if (isCompact) { %>
     <!-- Interactive Modal for Complete Case Study Breakdown -->
-    <div id="cs-modal-overlay" class="cs-modal-overlay" aria-hidden="true">
+    <div id="cs-modal-overlay" class="cs-modal-overlay" aria-hidden="true" inert>
       <div class="cs-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="cs-modal-title">
         <button type="button" class="cs-modal-close" id="cs-modal-close" aria-label="Close Case Study">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -295,6 +295,7 @@
       modalContent.innerHTML = html;
       modalOverlay.classList.add('active');
       modalOverlay.setAttribute('aria-hidden', 'false');
+      modalOverlay.removeAttribute('inert');
       document.body.style.overflow = 'hidden';
     }
 
@@ -302,6 +303,7 @@
       if (!modalOverlay) return;
       modalOverlay.classList.remove('active');
       modalOverlay.setAttribute('aria-hidden', 'true');
+      modalOverlay.setAttribute('inert', '');
       document.body.style.overflow = '';
     }
 

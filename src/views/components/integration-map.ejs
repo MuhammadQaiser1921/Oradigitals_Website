@@ -40,7 +40,7 @@
         <div class="imap-cluster">
           <% sources.forEach((n) => { %>
             <div class="imap-item imap-bubble-item" data-node="<%= n.id %>">
-              <span class="imap-bubble"><img class="imap-logo imap-logo-oracle" src="<%= props.oracleLogo %>" alt="" /></span>
+              <span class="imap-bubble"><img class="imap-logo imap-logo-oracle" src="<%= props.oracleLogo %>"<%- imgSize(props.oracleLogo) %> alt="" /></span>
               <span class="imap-bubble-name"><%= n.name %></span>
             </div>
           <% }) %>
@@ -57,7 +57,7 @@
             <div class="imap-item imap-bubble-item">
               <span class="imap-bubble">
                 <% if (n.logo) { %>
-                  <img class="imap-logo <%= n.logoClass || '' %>" src="<%= n.logo %>" alt="" />
+                  <img class="imap-logo <%= n.logoClass || '' %>" src="<%= n.logo %>"<%- imgSize(n.logo) %> alt="" />
                 <% } else { %>
                   <%- include('../partials/svg-icon', { iconName: n.icon || 'layers', iconClass: 'imap-mid-icon' }) %>
                 <% } %>
@@ -85,7 +85,7 @@
               <div class="imap-item imap-bubble-item" data-node="<%= n.id %>">
                 <span class="imap-bubble">
                   <% if (n.logo) { %>
-                    <img class="imap-logo <%= n.logoClass || '' %>" src="<%= n.logo %>" alt="" />
+                    <img class="imap-logo <%= n.logoClass || '' %>" src="<%= n.logo %>"<%- imgSize(n.logo) %> alt="" />
                   <% } else { %>
                     <%- include('../partials/svg-icon', { iconName: n.icon || 'building', iconClass: 'imap-item-icon' }) %>
                   <% } %>

@@ -5,7 +5,7 @@
 %>
 <article class="card team-card">
   <% if (member.image) { %>
-    <img src="<%= member.image %>" alt="<%= member.name %>, <%= member.role %>" class="team-avatar" loading="lazy" />
+    <img src="<%= member.image %>"<%- imgSize(member.image) %> alt="<%= member.name %>, <%= member.role %>" class="team-avatar" loading="lazy" />
   <% } else { %>
     <span class="team-avatar team-initials" aria-hidden="true"><%= initials %></span>
   <% } %>

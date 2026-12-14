@@ -14,6 +14,7 @@ const {
   getAllCaseStudies,
 } = require('./data/site-content')
 const { resolveSlug } = require('./data/case-studies-data')
+const { imgSizeAttrs } = require('./image-size')
 const { flashMessage, findForm, validateSubmission, isSpam, createRateLimiter } = require('./forms')
 const { sendSubmissionEmail, isEmailEnabled } = require('./mailer')
 
@@ -73,8 +74,8 @@ app.use(
       directives: {
         defaultSrc: ["'self'"],
         scriptSrc: ["'self'", "'unsafe-inline'", 'https://widget.trustpilot.com'],
-        styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
-        fontSrc: ["'self'", 'https://fonts.gstatic.com'],
+        styleSrc: ["'self'", "'unsafe-inline'"],
+        fontSrc: ["'self'"],
         imgSrc: ["'self'", 'data:'],
         frameSrc: ['https://www.google.com', 'https://widget.trustpilot.com'],
         connectSrc: ["'self'", 'https://widget.trustpilot.com'],
@@ -96,6 +97,7 @@ app.use(compression())
 app.use((req, res, next) => {
   res.locals.currentPath = req.path
   res.locals.cssVersion = cssVersion()
+  res.locals.imgSize = imgSizeAttrs
   next()
 })
 
