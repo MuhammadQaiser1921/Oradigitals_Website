@@ -104,6 +104,24 @@ app.use(express.json({ limit: '20kb' }))
 
 // Static files are cached for a week in production; the stylesheet URL carries a version so changes show at once
 const staticMaxAge = isProduction ? '7d' : 0
+// Photos and logos: browsers that accept WebP get the smaller .webp made by scripts/make-webp.js; pages keep
+// the .jpg/.png URLs, so social previews and older browsers are unaffected
+const webpFiles = new Set()
+;(function scan(dir) {
+  if (!fs.existsSync(dir)) return
+  fs.readdirSync(dir, { withFileTypes: true }).forEach((d) => {
+    const p = path.join(dir, d.name)
+    if (d.isDirectory()) scan(p)
+    else if (d.name.endsWith('.webp')) webpFiles.add(p)
+  })
+})(path.join(publicDir, 'images'))
+app.get(/^\/public\/images\/.+\.(?:jpe?g|png)$/i, (req, res, next) => {
+  const webp = path.join(publicDir, req.path.slice('/public/'.length).replace(/\.(?:jpe?g|png)$/i, '.webp'))
+  res.vary('Accept')
+  if (!(req.headers.accept || '').includes('image/webp') || !webpFiles.has(webp)) return next()
+  res.type('image/webp')
+  res.sendFile(webp, { maxAge: staticMaxAge })
+})
 app.use('/public', express.static(publicDir, { maxAge: staticMaxAge }))
 
 // One address per page: /about/ redirects to /about (multiple slashes collapse, so the target is always on this site)

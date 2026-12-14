@@ -128,6 +128,9 @@
     var timer = null
     var running = false
     var onScreen = false
+    // Lines draw themselves in, one after another, the first time the map scrolls into view
+    var drawn = reduceMotion.matches
+    var drawing = false
 
     // Position inside the map from layout offsets, not the screen, so it stays right while the 3D view tilts the board
     function box(el) {
@@ -176,8 +179,11 @@
         edges[key] = { from: p[0], to: p[1], sel: p[2] }
         ;(incoming[p[1]] = incoming[p[1]] || []).push(key)
       })
-      Object.keys(edges).forEach(function (key) {
+      var defs = document.createElementNS(NS, 'defs')
+      svg.appendChild(defs)
+      Object.keys(edges).forEach(function (key, i) {
         var e = edges[key]
+        e.order = i
         var fromEl = map.querySelector('[data-node="' + e.from + '"]')
         var a = box(fromEl)
         var b = box(map.querySelector(e.sel))
@@ -232,9 +238,26 @@
         path.setAttribute('d', d)
         path.setAttribute('class', 'imap-line')
         svg.appendChild(path)
+        // Not drawn yet: the line shows through a mask whose solid stroke grows along it
+        if (!drawn) {
+          var mask = document.createElementNS(NS, 'mask')
+          mask.setAttribute('id', 'imap-mask-' + i)
+          mask.setAttribute('maskUnits', 'userSpaceOnUse')
+          var reveal = document.createElementNS(NS, 'path')
+          reveal.setAttribute('d', d)
+          reveal.setAttribute('class', 'imap-reveal')
+          var len = path.getTotalLength()
+          reveal.style.strokeDasharray = len + ' ' + (len + 20)
+          reveal.style.strokeDashoffset = len
+          mask.appendChild(reveal)
+          defs.appendChild(mask)
+          path.setAttribute('mask', 'url(#imap-mask-' + i + ')')
+          e.reveal = reveal
+        }
         var tip = document.createElementNS(NS, 'path')
         tip.setAttribute('d', arrow(end.x, end.y, end.dx, end.dy))
         tip.setAttribute('class', 'imap-tip')
+        if (!drawn) tip.style.opacity = '0'
         svg.appendChild(tip)
         e.path = path
         e.tip = tip
@@ -243,6 +266,7 @@
           var back = document.createElementNS(NS, 'path')
           back.setAttribute('d', 'M' + (a.right + 7) + ' ' + (y1 - 4) + 'L' + (a.right + 1) + ' ' + y1 + 'L' + (a.right + 7) + ' ' + (y1 + 4))
           back.setAttribute('class', 'imap-tip')
+          if (!drawn) back.style.opacity = '0'
           svg.appendChild(back)
           e.back = back
         }
@@ -324,7 +348,44 @@
       for (var i = 0; i < count; i++) setTimeout(send, i * 450)
     }
 
+    // Oracle to the middleware first, then on to the clusters; signals start once every line is in
+    function drawIn() {
+      drawing = true
+      var keys = Object.keys(edges)
+      var first = keys.filter(function (k) { return edges[k].from === 'oracle' })
+      var rest = keys.filter(function (k) { return edges[k].from !== 'oracle' })
+      var STEP = 110, DUR = 650
+      var last = 0
+      first.concat(rest).forEach(function (k, n) {
+        var e = edges[k]
+        var delay = n * STEP + (e.from === 'oracle' ? 0 : 250)
+        last = Math.max(last, delay + DUR)
+        if (e.reveal) {
+          e.reveal.style.transition = 'stroke-dashoffset ' + DUR + 'ms cubic-bezier(0.22, 1, 0.36, 1) ' + delay + 'ms'
+          e.reveal.getBoundingClientRect()
+          e.reveal.style.strokeDashoffset = '0'
+        }
+        ;[e.tip, e.back].forEach(function (t) {
+          if (!t) return
+          t.style.transition = 'opacity 200ms ease ' + (delay + DUR - 150) + 'ms'
+          t.style.opacity = '1'
+        })
+      })
+      setTimeout(function () {
+        drawn = true
+        drawing = false
+        // Drop the masks so later redraws (resizes) are plain lines
+        Object.keys(edges).forEach(function (k) { var e = edges[k]; if (e.path) e.path.removeAttribute('mask'); [e.tip, e.back].forEach(function (t) { if (t) t.style.cssText = '' }) })
+        update()
+      }, last + 100)
+    }
+
     function update() {
+      if (!drawn) {
+        if (onScreen && !drawing && wide.matches) drawIn()
+        if (wide.matches) return
+        drawn = true
+      }
       var should = onScreen && !document.hidden
       if (should && !running) { running = true; setTimeout(burst, 800); timer = setInterval(burst, 5000) }
       if (!should && running) { running = false; clearInterval(timer) }

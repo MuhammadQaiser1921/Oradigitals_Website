@@ -178,6 +178,9 @@ const testCases = [
   { path: '/public/images/about-team-office.jpg', method: 'GET', expected: 200 },
   { path: '/public/images/team-at-work.jpg', method: 'GET', expected: 200 },
   { path: '/public/images/office-workspace.jpg', method: 'GET', expected: 200 },
+  // Browsers that accept WebP get the smaller copy; others get the JPG
+  { path: '/public/images/office-workspace.jpg', method: 'GET', expected: 200, headers: { Accept: 'image/webp,*/*' }, check: (res) => { assert.strictEqual(res.headers['content-type'], 'image/webp'); assert.match(res.headers.vary || '', /Accept/) } },
+  { path: '/public/images/office-workspace.jpg', method: 'GET', expected: 200, headers: { Accept: 'image/jpeg' }, check: (res) => assert.strictEqual(res.headers['content-type'], 'image/jpeg') },
   { path: '/public/images/internship-team.jpg', method: 'GET', expected: 200 },
   { path: '/public/images/life-independence-day.jpg', method: 'GET', expected: 200 },
   { path: '/public/images/treet-logo.png', method: 'GET', expected: 200 },

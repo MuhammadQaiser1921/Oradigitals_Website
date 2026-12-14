@@ -5455,3 +5455,81 @@ a.page-hero-panel:hover {
   }
 }
 
+
+/* Integration map: mask stroke that reveals each dotted line as it draws in */
+.imap-reveal {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+
+/* Micro-interactions: buttons press in when clicked, cards lift on hover, form fields confirm a valid entry */
+.btn,
+.header-cta,
+.header-outline-btn {
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, opacity 0.2s ease, transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+}
+
+.btn:active,
+.header-cta:active,
+.header-outline-btn:active {
+  transform: translateY(0) scale(0.97);
+  transition-duration: 0.06s;
+}
+
+.btn-primary:hover,
+.hero.hero-dark .btn-primary:hover {
+  box-shadow: 0 6px 18px -6px rgba(240, 150, 60, 0.55);
+}
+
+.card {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.card:hover,
+.section .card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.api-form input:user-valid:not([type="checkbox"]):not([aria-invalid="true"]),
+.api-form textarea:user-valid:not([aria-invalid="true"]),
+.api-form select:user-valid:not([aria-invalid="true"]) {
+  border-color: #16a34a;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316a34a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: 16px 16px;
+  background-position: right 0.9rem center;
+  padding-right: 2.5rem;
+}
+
+.api-form select:user-valid:not([aria-invalid="true"]) {
+  background-position: right 2.2rem center;
+}
+
+.api-form textarea:user-valid:not([aria-invalid="true"]) {
+  background-position: right 0.9rem top 0.9rem;
+}
+
+/* Scroll reveals (added by page.ejs only for content below the fold) */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease var(--reveal-delay, 0ms), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+}
+
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Once revealed, cards hover at their normal speed */
+.card.reveal.is-in {
+  transition: opacity 0.6s ease var(--reveal-delay, 0ms), transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:active, .header-cta:active, .header-outline-btn:active, .card:hover, .section .card:hover { transform: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}

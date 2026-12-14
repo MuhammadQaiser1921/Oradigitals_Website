@@ -8,7 +8,8 @@
     "start": "node server.js",
     "test": "node test/routes.test.js",
     "lint": "node -e \"console.log('Lint step can be configured for Express templates if needed')\"",
-    "images": "node --experimental-websocket scripts/generate-images.js"
+    "images": "node --experimental-websocket scripts/generate-images.js",
+    "webp": "node --experimental-websocket scripts/make-webp.js"
   },
   "dependencies": {
     "compression": "^1.8.2",
