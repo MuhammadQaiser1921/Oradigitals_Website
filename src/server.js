@@ -56,6 +56,20 @@ if (process.env.TRUST_PROXY) {
 app.set('view engine', 'ejs')
 app.set('views', path.join(__dirname, 'views'))
 
+// Scripts in public/js carry a version taken from their newest file, so browsers fetch changes at once
+let cachedJsVersion = null
+function jsVersion() {
+  if (cachedJsVersion && isProduction) return cachedJsVersion
+  try {
+    const dir = path.join(__dirname, '..', 'public', 'js')
+    const newest = Math.max(...fs.readdirSync(dir).map((f) => fs.statSync(path.join(dir, f)).mtimeMs))
+    cachedJsVersion = Math.floor(newest).toString(36)
+  } catch (e) {
+    cachedJsVersion = '1'
+  }
+  return cachedJsVersion
+}
+
 let cachedCssVersion = null
 function cssVersion() {
   if (cachedCssVersion && isProduction) return cachedCssVersion
@@ -67,13 +81,13 @@ function cssVersion() {
   return cachedCssVersion
 }
 
-// Security headers. Pages use small inline scripts, Google Fonts, the Google Maps embed and the Trustpilot widget.
+// Security headers. Scripts come only from /public/js and the Trustpilot widget (no inline scripts); the Google Maps embed and Trustpilot run in frames.
 app.use(
   helmet({
     contentSecurityPolicy: {
       directives: {
         defaultSrc: ["'self'"],
-        scriptSrc: ["'self'", "'unsafe-inline'", 'https://widget.trustpilot.com'],
+        scriptSrc: ["'self'", 'https://widget.trustpilot.com'],
         styleSrc: ["'self'", "'unsafe-inline'"],
         fontSrc: ["'self'"],
         imgSrc: ["'self'", 'data:'],
@@ -97,6 +111,7 @@ app.use(compression())
 app.use((req, res, next) => {
   res.locals.currentPath = req.path
   res.locals.cssVersion = cssVersion()
+  res.locals.jsVersion = jsVersion()
   res.locals.imgSize = imgSizeAttrs
   next()
 })
