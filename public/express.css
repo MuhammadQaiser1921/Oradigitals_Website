@@ -50,7 +50,7 @@
   --text: #0f1c28;
   --text-body: #334155;
   --text-muted: #64748b;
-  --border: #e2e8e7;
+  --border: #e2e8f0;
   --border-strong: #cbd5e1;
   --border-blue: rgba(40, 71, 99, 0.2);
   --border-accent: rgba(240, 155, 74, 0.35);
@@ -5715,4 +5715,26 @@ a.page-hero-panel:hover {
     padding-top: 11px;
     padding-bottom: 11px;
   }
+}
+
+/* Design review (see DESIGN.md): one button shape, one card shape, one section-heading size */
+.btn {
+  border-radius: var(--radius);
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+}
+
+.card,
+.review-card,
+.cs-other-card,
+.card.card-featured,
+.cards-compact .card {
+  border-radius: var(--radius-2xl);
+}
+
+.customers-section .customer-heading {
+  font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
 }
