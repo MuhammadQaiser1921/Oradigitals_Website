@@ -17,3 +17,5 @@
     </div>
   </div>
 </section>
+<%# Search engines can show these questions in results (FAQPage structured data); "<" is escaped so no answer can close the script tag %>
+<script type="application/ld+json"><%- JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: (props.items || []).map((item) => ({ '@type': 'Question', name: item.question, acceptedAnswer: { '@type': 'Answer', text: item.answer } })) }).replace(/</g, '\\u003c') %></script>

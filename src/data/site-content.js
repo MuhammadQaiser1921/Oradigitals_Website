@@ -801,6 +801,44 @@ const pages = {
         },
       },
       {
+        component: 'faq',
+        props: {
+          id: 'faq',
+          titleMain: 'Questions buyers ask us',
+          titleSub: 'before the first call',
+          items: [
+            {
+              question: 'How long does a project take?',
+              answer: 'It depends on scope. A single integration, such as FBR e-invoicing or one courier, usually takes a few weeks. A full ERP rollout takes a few months, and we can go live in phases so day-to-day work carries on. After the first call we send a plan with dates.',
+            },
+            {
+              question: 'Which Oracle versions do you work with?',
+              answer: 'Oracle E-Business Suite (EBS) and Oracle Fusion Cloud, plus Oracle APEX and Oracle Database. We also connect Oracle to other systems through middleware such as Dell Boomi, or through our own integration layer.',
+            },
+            {
+              question: 'Can you connect our ERP to FBR, ZATCA or the UAE FTA?',
+              answer: 'Yes. We connect Oracle and other ERPs to FBR and PRA in Pakistan, ZATCA in Saudi Arabia and the FTA in the UAE, so invoices are reported from the ERP without being typed in twice.',
+            },
+            {
+              question: 'We do not use Oracle. Can you still help?',
+              answer: 'Yes. We build custom ERP and business applications, online stores on Shopify and WooCommerce, and integrations with banks, couriers and marketplaces such as Daraz and Amazon, whatever system you run today.',
+            },
+            {
+              question: 'How do you price a project?',
+              answer: 'After a free 30-minute call and a short look at your systems, we send a written proposal with the scope, timeline and cost, so you know the price before any work starts.',
+            },
+            {
+              question: 'What happens after go-live?',
+              answer: 'The same team that built your system supports it. You raise issues through our Support Desk, and we can agree ongoing support for fixes, changes and new features.',
+            },
+            {
+              question: 'Where are you based, and do you work with clients abroad?',
+              answer: 'Our office is in Okara, Pakistan. We work with clients in Pakistan, Saudi Arabia and the UAE, mostly remotely, with calls and screen-sharing at times that suit your working hours.',
+            },
+          ],
+        },
+      },
+      {
         component: 'cta',
         props: {
           title: 'Tell Us What You Need to Connect',
