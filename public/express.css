@@ -5579,3 +5579,23 @@ a.page-hero-panel:hover {
 .imap-mid-icon {
   color: var(--accent-text);
 }
+
+/* FAQ: on wide screens the heading sits on the left and the questions fill the right, so no empty column is left */
+@media (min-width: 900px) {
+  .faq-section .container {
+    display: grid;
+    grid-template-columns: minmax(260px, 1fr) 2fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .faq-section .region-header {
+    position: sticky;
+    top: 100px;
+  }
+
+  .faq-section .faq-accordion {
+    max-width: none;
+    margin-top: 0;
+  }
+}
