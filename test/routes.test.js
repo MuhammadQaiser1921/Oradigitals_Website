@@ -260,7 +260,7 @@ const testCases = [
     expected: 201,
   },
   {
-    // The contact page's form requires phone, subject and message, and the email must be valid
+    // The contact page's form requires phone, service and message, and the email must be valid
     path: '/api/contact',
     method: 'POST',
     body: JSON.stringify({ source: '/contact', name: 'No Details', email: 'not-an-email' }),
@@ -268,7 +268,7 @@ const testCases = [
     expected: 400,
     check: (res, body) => {
       const errors = JSON.parse(body).errors;
-      assert.ok(errors.email && errors.phone && errors.subject && errors.message, 'Expected errors for email, phone, subject and message');
+      assert.ok(errors.email && errors.phone && errors.service && errors.message, 'Expected errors for email, phone, service and message');
     },
   },
   {

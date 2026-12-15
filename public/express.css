@@ -6170,3 +6170,31 @@ a.page-hero-panel:hover {
 @media (max-width: 560px) {
   .tech-groups { grid-template-columns: 1fr; }
 }
+
+/* Compact contact form: two columns on wide screens so the whole form fits on one screen */
+.api-form-compact {
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem 1.1rem;
+}
+.api-form-compact > .form-status,
+.api-form-compact > .form-wide,
+.api-form-compact > button[type="submit"] {
+  grid-column: 1 / -1;
+}
+.api-form-compact > .form-check {
+  align-self: end;
+  padding-bottom: 0.8rem;
+}
+.api-form-compact > button[type="submit"] {
+  justify-self: start;
+  min-width: 200px;
+}
+.api-form-compact input,
+.api-form-compact select {
+  padding-top: 0.7rem;
+  padding-bottom: 0.7rem;
+}
+@media (max-width: 640px) {
+  .api-form-compact { grid-template-columns: 1fr; }
+  .api-form-compact > .form-check { padding-bottom: 0; }
+}

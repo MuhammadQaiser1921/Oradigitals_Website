@@ -2224,14 +2224,43 @@ const pages = {
       'Get in touch with OraDigitals for enterprise Oracle ERP, custom ERP, FBR/ZATCA/FTA compliance, and API integrations.',
     sections: [
       {
+        component: 'contact-form',
+        props: {
+          id: 'send-message',
+          title: 'Tell us about your project',
+          titleSub: 'we reply within one working day',
+          type: 'contact',
+          // Two columns on wide screens so the whole form fits on one screen; one column on phones
+          compact: true,
+          fields: [
+            { name: 'name', label: 'Full Name', required: true },
+            { name: 'email', label: 'Work Email', type: 'email', required: true },
+            { name: 'phone', label: 'Phone / WhatsApp', type: 'tel', required: true },
+            {
+              name: 'service',
+              label: 'Service',
+              type: 'select',
+              required: true,
+              options: [...serviceOptions(), 'General Consulting Inquiry'],
+            },
+            { name: 'message', label: 'Your systems, requirements and timeline', type: 'textarea', required: true, wide: true, rows: 4 },
+            {
+              name: 'budget',
+              label: 'Estimated Budget',
+              type: 'select',
+              options: ['Under $5,000', '$5,000 - $15,000', '$15,000 - $50,000', 'Over $50,000', 'Not sure yet'],
+            },
+            { name: 'nda', label: 'I would like an NDA signed first', type: 'checkbox' },
+          ],
+          submitLabel: 'Send Inquiry',
+        },
+      },
+      {
         component: 'split',
         props: {
           title: 'Direct Channels & Operational Hours',
           titleSub: 'phone, email and working hours',
           text: 'Connect with our team through the most convenient channel for you.',
-          // The form is the next section; on phones this button saves scrolling past the contact details
-          actions: [{ label: 'Send Us a Message', href: '#send-message', style: 'primary' }],
-          actionsAfterText: true,
           list: [
             `Office Location: ${site.address}, ${site.cityAddress}`,
             `Direct Phone: ${site.phone} / ${site.phone2}`,
@@ -2242,42 +2271,6 @@ const pages = {
           ],
           sideTitle: 'Fast Project Estimates',
           sideText: 'Share your system architecture, user counts, and target go-live date in the contact form to receive an expedited technical proposal and budgetary estimate.',
-        },
-      },
-      {
-        component: 'contact-form',
-        props: {
-          id: 'send-message',
-          title: 'Send a Message or Project Request',
-          titleSub: 'we reply within one working day',
-          subtitle: 'Fill in your requirements and our solutions lead will contact you promptly.',
-          type: 'contact',
-          // Shown one step at a time when JavaScript runs; without it all steps show as one form
-          steps: ['Service', 'Details', 'Contact'],
-          fields: [
-            {
-              name: 'service',
-              label: 'Service of Interest',
-              type: 'select',
-              required: true,
-              step: 1,
-              options: [...serviceOptions(), 'General Consulting Inquiry'],
-            },
-            {
-              name: 'budget',
-              label: 'Estimated Budget',
-              type: 'select',
-              step: 1,
-              options: ['Under $5,000', '$5,000 - $15,000', '$15,000 - $50,000', 'Over $50,000', 'Not sure yet'],
-            },
-            { name: 'subject', label: 'Subject / Project Brief', required: true, step: 2 },
-            { name: 'message', label: 'Describe your current systems, requirements & timeline', type: 'textarea', required: true, step: 2 },
-            { name: 'nda', label: 'I would like an NDA signed before sharing details', type: 'checkbox', step: 2 },
-            { name: 'name', label: 'Your Full Name', required: true, step: 3 },
-            { name: 'email', label: 'Corporate Email Address', type: 'email', required: true, step: 3 },
-            { name: 'phone', label: 'Phone / WhatsApp Number', type: 'tel', required: true, step: 3 },
-          ],
-          submitLabel: 'Send Inquiry to OraDigitals',
         },
       },
       {

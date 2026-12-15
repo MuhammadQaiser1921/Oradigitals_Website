@@ -8,7 +8,7 @@
   <div class="container form-wrap">
     <%- include('../partials/section-header', { props }) %>
 
-    <form class="api-form" method="post" action="<%= props.type === 'career' ? '/api/apply' : '/api/contact' %>" data-api-form>
+    <form class="api-form<%= props.compact ? ' api-form-compact' : '' %>" method="post" action="<%= props.type === 'career' ? '/api/apply' : '/api/contact' %>" data-api-form>
       <input type="hidden" name="source" value="<%= currentPath %>" />
       <%# Spam trap: hidden from people, but bots that fill in every field give themselves away %>
       <div class="form-trap" aria-hidden="true">
@@ -34,12 +34,12 @@
           const common = `id="${fieldId}" name="${field.name}" aria-describedby="${fieldId}-error"${field.required ? ' required' : ''}`
           const autocomplete = field.autocomplete || autofill[field.name]
         %>
-        <label for="<%= fieldId %>"<%- field.type === 'checkbox' ? ' class="form-check"' : '' %>>
+        <label for="<%= fieldId %>" class="<%= field.type === 'checkbox' ? 'form-check' : '' %><%= field.wide ? ' form-wide' : '' %>">
           <span><%= field.label %><%= field.required ? ' *' : '' %></span>
           <% if (field.type === 'checkbox') { %>
             <input type="checkbox" <%- common %> value="Yes" />
           <% } else if (field.type === 'textarea') { %>
-            <textarea <%- common %> rows="5" maxlength="5000"></textarea>
+            <textarea <%- common %> rows="<%= field.rows || 5 %>" maxlength="5000"></textarea>
           <% } else if (field.type === 'select') { %>
             <select <%- common %>>
               <option value="">Select an option</option>
