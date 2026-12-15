@@ -6,6 +6,7 @@ const {
 } = require('./case-studies-data')
 const { shareImage } = require('./share-images')
 const { pageHeroes } = require('./page-heroes')
+const { heroVisuals, heroLogos } = require('./hero-visuals')
 const { posts: blogPosts } = require('./blog-posts')
 const SITE_URL = 'https://oradigitals.com'
 
@@ -2522,6 +2523,8 @@ Object.keys(pages)
 
 // Every inner page opens with its own hero (the landing page already has one)
 Object.entries(pageHeroes({ site, pages, products, caseStudies: caseStudiesData })).forEach(([slug, props]) => {
+  // Service pages get the light hero with a picture of the work (hero-visuals.js) and the client logos under it
+  if (heroVisuals[slug]) props = { ...props, ...heroVisuals[slug], logos: heroLogos }
   pages[slug].sections.unshift({ component: props.component || 'page-hero', props })
 })
 

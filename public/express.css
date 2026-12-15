@@ -6860,3 +6860,81 @@ a.page-hero-panel:hover {
 @media (max-width: 860px) {
   .blog-feature-link { grid-template-columns: 1fr; }
 }
+
+/* ===== Light service hero (service and tax pages) =====
+   White band with dark text; the picture on the right is the work itself (a system window running through the
+   job, or a tax invoice being cleared), client logos sit under the buttons. The wave still leads into the grey. */
+.hero.page-hero-light { background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%); border-bottom: 0; }
+.page-hero-light .page-hero-title { color: var(--text, #0f172a); }
+.page-hero-light .page-hero-title-sub { color: var(--accent-text, #b45f14); }
+.page-hero-light .page-hero-lead { color: var(--text, #0f172a); }
+.page-hero-light .page-hero-lead span { color: var(--accent-text, #b45f14); }
+.page-hero-light .page-hero-text { color: #475569; }
+.page-hero-light .btn-outline { color: var(--primary); border-color: #cbd5e1; background: #fff; }
+.page-hero-light .btn-outline:hover { border-color: var(--primary); }
+.page-hero-light .page-hero-facts { border-top-color: #e2e8f0; }
+.page-hero-light .page-hero-facts li { border-left-color: #e2e8f0; }
+.page-hero-light .page-hero-facts strong { color: var(--text, #0f172a); }
+.page-hero-light .page-hero-facts span { color: #64748b; }
+.page-hero-trust { margin-top: 2.2rem; }
+.page-hero-trust p { margin: 0 0 .7rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #64748b; }
+.page-hero-trust ul { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.8rem; margin: 0; padding: 0; list-style: none; }
+.page-hero-trust img { display: block; height: 26px; width: auto; max-width: 120px; object-fit: contain; filter: grayscale(1); opacity: .7; transition: filter .2s ease, opacity .2s ease; }
+.page-hero-trust img:hover { filter: none; opacity: 1; }
+.page-hero-light + .section, .page-hero-light ~ .section:first-of-type { position: relative; }
+
+/* System window */
+.hero-flow, .hero-invoice { margin: 0; }
+.hero-flow { border: 1px solid #e2e8f0; border-radius: 16px; background: #fff; box-shadow: 0 30px 70px -35px rgba(15, 28, 40, .4); overflow: hidden; }
+.hero-window-bar { display: flex; align-items: center; gap: .4rem; padding: .75rem 1rem; border-bottom: 1px solid #e2e8f0; background: #f8fafc; }
+.hero-window-bar i { width: 10px; height: 10px; border-radius: 50%; background: #e2e8f0; }
+.hero-window-bar span { margin-left: .6rem; font-size: .8rem; font-weight: 600; color: #475569; }
+.hero-flow-steps { position: relative; margin: 0; padding: 1.1rem 1.2rem; list-style: none; display: grid; gap: .65rem; }
+.hero-flow-step { position: relative; display: flex; align-items: center; gap: .9rem; padding: .8rem .9rem; border: 1px solid #eef2f6; border-radius: 12px; background: #fff; transition: border-color .35s ease, background-color .35s ease; }
+.hero-flow-step:not(:last-child)::after { content: ""; position: absolute; left: calc(.9rem + 19px); top: 100%; height: .65rem; border-left: 2px dashed #e2e8f0; }
+.hero-flow-icon { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 10px; background: #f1f5f9; color: #64748b; transition: background-color .35s ease, color .35s ease; }
+.hero-flow-icon .svg-icon { width: 19px; height: 19px; }
+.hero-flow-text { flex: 1; min-width: 0; }
+.hero-flow-text strong { display: block; font-size: .95rem; color: var(--text, #0f172a); }
+.hero-flow-text small { display: block; font-size: .8rem; color: #64748b; }
+.hero-flow-status { position: relative; flex: none; min-width: 74px; text-align: center; font-size: .72rem; font-weight: 700; }
+.hero-flow-status span { display: none; padding: .25rem .55rem; border-radius: 999px; }
+.hero-flow-status .is-wait { display: inline-block; background: #f1f5f9; color: #64748b; }
+.hero-flow-status .is-run { background: #fff7ed; color: #b45f14; }
+.hero-flow-status .is-done { background: #ecfdf5; color: #047857; }
+.is-active .hero-flow-status .is-wait, .is-complete .hero-flow-status .is-wait { display: none; }
+.is-active .hero-flow-status .is-run { display: inline-block; }
+.is-complete .hero-flow-status .is-done { display: inline-block; }
+.hero-flow-step.is-active { border-color: #fed7aa; background: #fffbf5; }
+.hero-flow-step.is-active .hero-flow-icon { background: #fff7ed; color: #b45f14; }
+.hero-flow-step.is-complete .hero-flow-icon { background: #ecfdf5; color: #047857; }
+.hero-flow figcaption, .hero-invoice figcaption { padding: 0 1.2rem 1rem; font-size: .8rem; color: #64748b; }
+.hero-invoice figcaption { padding: .8rem 0 0; }
+
+/* Tax invoice card */
+.hero-invoice-paper { position: relative; padding: 1.4rem 1.5rem; border: 1px solid #e2e8f0; border-radius: 16px 16px 0 0; background: #fff; box-shadow: 0 30px 70px -35px rgba(15, 28, 40, .4); }
+.hero-invoice-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+.hero-invoice-head small { display: block; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #b45f14; }
+.hero-invoice-head strong { display: block; font-size: 1.15rem; color: var(--text, #0f172a); }
+.hero-invoice-qr { width: 64px; height: 64px; flex: none; fill: #0f1c28; }
+.hero-invoice-seller { margin: .4rem 0 1rem; font-size: .85rem; color: #64748b; }
+.hero-invoice-lines { margin: 0; }
+.hero-invoice-lines div { display: flex; justify-content: space-between; gap: 1rem; padding: .5rem 0; border-bottom: 1px dashed #e2e8f0; font-size: .9rem; }
+.hero-invoice-lines dt { color: #475569; }
+.hero-invoice-lines dd { margin: 0; font-variant-numeric: tabular-nums; color: var(--text, #0f172a); }
+.hero-invoice-total { border-bottom: 0 !important; font-weight: 800; }
+.hero-invoice-total dt, .hero-invoice-total dd { color: var(--text, #0f172a) !important; }
+.hero-invoice-status { margin: 0; padding: .9rem 1.1rem; list-style: none; display: grid; gap: .55rem; border-radius: 0 0 16px 16px; background: #0f1c28; }
+.hero-invoice-status li { display: flex; align-items: center; gap: .75rem; font-size: .86rem; color: #cbd5e1; }
+.hero-invoice-code { flex: none; min-width: 42px; padding: .2rem .45rem; border-radius: 6px; background: rgba(255, 255, 255, .08); font-size: .72rem; font-weight: 800; text-align: center; color: #fff; }
+.hero-invoice-msg { flex: 1; min-width: 0; }
+.hero-invoice-msg .is-done { display: none; color: #fff; font-weight: 600; }
+.hero-invoice-status li.is-active .hero-invoice-msg .is-wait { color: #fdba74; }
+.hero-invoice-status li.is-complete .is-wait { display: none; }
+.hero-invoice-status li.is-complete .is-done { display: inline; }
+.hero-invoice-tick { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; color: #475569; transition: color .3s ease, background-color .3s ease; }
+.hero-invoice-tick .svg-icon { width: 15px; height: 15px; }
+.hero-invoice-status li.is-complete .hero-invoice-tick { background: #10b981; color: #fff; }
+@media (max-width: 980px) {
+  .page-hero-light .page-hero-grid { grid-template-columns: 1fr; }
+}

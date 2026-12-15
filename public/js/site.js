@@ -460,4 +460,37 @@
       update();
     }
   });
+
+  // 12. Service heroes: the system window (or invoice card) marks its steps done one after another, holds, then
+  //     starts again. Runs only while on screen; visitors who prefer reduced motion see every step done.
+  document.querySelectorAll('[data-hero-run]').forEach(function (box) {
+    var steps = box.querySelectorAll('[data-run-step]');
+    if (!steps.length) return;
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      steps.forEach(function (step) { step.classList.add('is-complete'); });
+      return;
+    }
+    var timer = null;
+    var index = 0;
+    function reset() {
+      steps.forEach(function (step) { step.classList.remove('is-complete', 'is-active'); });
+      index = 0;
+    }
+    function tick() {
+      if (index > 0) { steps[index - 1].classList.remove('is-active'); steps[index - 1].classList.add('is-complete'); }
+      if (index < steps.length) {
+        steps[index].classList.add('is-active');
+        index++;
+        timer = setTimeout(tick, 1100);
+      } else {
+        timer = setTimeout(function () { reset(); tick(); }, 3200);
+      }
+    }
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting && !timer) { reset(); timer = setTimeout(tick, 500); }
+        if (!entry.isIntersecting && timer) { clearTimeout(timer); timer = null; }
+      });
+    }, { threshold: 0.3 }).observe(box);
+  });
 })();

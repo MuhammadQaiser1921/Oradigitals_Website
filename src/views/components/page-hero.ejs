@@ -4,7 +4,8 @@
 <% const visual = props.visual || {} %>
 <%# Links to other sites (map, SECP portal) open in a new tab %>
 <% const external = (href) => /^https?:/.test(href || '') ? ' target="_blank" rel="noopener noreferrer"' : '' %>
-<section class="hero hero-dark page-hero">
+<% const light = props.theme === 'light' %>
+<section class="hero <%= light ? 'page-hero page-hero-light' : 'hero-dark page-hero' %>">
   <div class="page-hero-grid">
     <div class="page-hero-content">
       <h1 class="page-hero-title">
@@ -37,6 +38,15 @@
         </div>
       <% } %>
 
+      <% if (props.logos && props.logos.length) { %>
+        <div class="page-hero-trust">
+          <p>Trusted by</p>
+          <ul>
+            <% props.logos.forEach((logo) => { %><li><img src="<%= logo.src %>" alt="<%= logo.name %>"<%- imgSize(logo.src) %> loading="eager" /></li><% }) %>
+          </ul>
+        </div>
+      <% } %>
+
       <% if (props.facts && props.facts.length) { %>
         <ul class="page-hero-facts">
           <% props.facts.forEach((fact) => { %>
@@ -48,7 +58,49 @@
 
     <% if (visual.type) { %>
       <div class="page-hero-visual page-hero-visual-<%= visual.type %>">
-        <% if (visual.type === 'photos') { %>
+        <% if (visual.type === 'flow') { %>
+          <%# A system window running through the job's steps (site.js marks each step done in turn) %>
+          <figure class="hero-flow" data-hero-run>
+            <div class="hero-window-bar" aria-hidden="true"><i></i><i></i><i></i><span><%= visual.title %></span></div>
+            <ol class="hero-flow-steps">
+              <% (visual.steps || []).forEach((step) => { %>
+                <li class="hero-flow-step" data-run-step>
+                  <span class="hero-flow-icon"><%- include('../partials/svg-icon', { iconName: step.icon, iconClass: 'svg-icon' }) %></span>
+                  <span class="hero-flow-text"><strong><%= step.label %></strong><small><%= step.detail %></small></span>
+                  <span class="hero-flow-status" aria-hidden="true"><span class="is-wait">Waiting</span><span class="is-run">Running</span><span class="is-done">Done</span></span>
+                </li>
+              <% }) %>
+            </ol>
+            <% if (visual.caption) { %><figcaption><%= visual.caption %></figcaption><% } %>
+          </figure>
+        <% } else if (visual.type === 'invoice') { %>
+          <%# A tax invoice card; each authority row turns from "Sending" to its result in turn %>
+          <figure class="hero-invoice" data-hero-run>
+            <div class="hero-invoice-paper">
+              <div class="hero-invoice-head">
+                <span><small>Tax invoice</small><strong><%= visual.number %></strong></span>
+                <% if (visual.qr) { %>
+                  <svg class="hero-invoice-qr" viewBox="0 0 21 21" aria-hidden="true"><% for (let y = 0; y < 21; y++) { for (let x = 0; x < 21; x++) { const finder = (x < 7 && y < 7) || (x > 13 && y < 7) || (x < 7 && y > 13); const on = finder ? ((x % 14 === 0 || x % 14 === 6 || x === 20 || y % 14 === 0 || y % 14 === 6 || y === 20) || ((x % 14) > 1 && (x % 14) < 5 && (y % 14) > 1 && (y % 14) < 5)) : ((x * 7 + y * 13 + x * y) % 5 < 2); if (on) { %><rect x="<%= x %>" y="<%= y %>" width="1" height="1"/><% } } } %></svg>
+                <% } %>
+              </div>
+              <p class="hero-invoice-seller"><%= visual.seller %></p>
+              <dl class="hero-invoice-lines">
+                <% (visual.lines || []).forEach((line) => { %><div><dt><%= line.item %></dt><dd><%= line.amount %></dd></div><% }) %>
+                <div class="hero-invoice-total"><dt><%= visual.totalLabel || 'Total' %></dt><dd><%= visual.total %></dd></div>
+              </dl>
+            </div>
+            <ul class="hero-invoice-status">
+              <% (visual.authorities || []).forEach((a) => { %>
+                <li data-run-step>
+                  <span class="hero-invoice-code"><%= a.code %></span>
+                  <span class="hero-invoice-msg"><span class="is-wait">Sending to <%= a.name %>…</span><span class="is-done"><%= a.status %></span></span>
+                  <span class="hero-invoice-tick" aria-hidden="true"><%- include('../partials/svg-icon', { iconName: 'shield', iconClass: 'svg-icon' }) %></span>
+                </li>
+              <% }) %>
+            </ul>
+            <% if (visual.caption) { %><figcaption><%= visual.caption %></figcaption><% } %>
+          </figure>
+        <% } else if (visual.type === 'photos') { %>
           <% (visual.items || []).forEach((photo) => { %>
             <figure class="page-hero-photo">
               <img src="<%= photo.src %>"<%- imgSize(photo.src) %> alt="<%= photo.alt %>" loading="eager" />
