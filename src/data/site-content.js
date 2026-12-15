@@ -2525,6 +2525,10 @@ Object.keys(pages)
 Object.entries(pageHeroes({ site, pages, products, caseStudies: caseStudiesData })).forEach(([slug, props]) => {
   // Service pages get the light hero with a picture of the work (hero-visuals.js) and the client logos under it
   if (heroVisuals[slug]) props = { ...props, ...heroVisuals[slug], logos: slug.startsWith('services/') ? heroLogos : null }
+  if (slug === 'career') {
+    const people = [founder, ...teamMembers].filter((person) => person.image).slice(0, 6)
+    props = { ...props, actions: [props.actions[0]], visual: { type: 'portraits', items: people.map((person) => ({ src: person.image, name: person.name, role: person.role })) } }
+  }
   pages[slug].sections.unshift({ component: props.component || 'page-hero', props })
 })
 

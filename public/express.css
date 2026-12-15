@@ -6988,3 +6988,37 @@ a.page-hero-panel:hover {
 .hero-windows-2 .hero-table th:nth-child(2), .hero-windows-2 .hero-table td:nth-child(2) { display: none; }
 .page-hero-stacked .page-hero-facts { display: none; }
 .page-hero-stacked .hero-actions { margin-bottom: 0; }
+
+/* ===== About: centred statement over one wide team photo ===== */
+.page-hero-story .page-hero-facts { display: flex; }
+.hero-photo-wide { margin: 0; }
+.hero-photo-wide img { display: block; width: 100%; height: clamp(260px, 42vw, 560px); object-fit: cover; border-radius: 20px; box-shadow: 0 30px 70px -35px rgba(15, 28, 40, .45); }
+.hero-photo-wide figcaption { margin-top: .7rem; font-size: .82rem; color: #64748b; text-align: center; }
+
+/* ===== Career: short dark band, team portraits either side of the centred heading ===== */
+.hero.page-hero-band { padding-bottom: clamp(5rem, 8vw, 7rem); }
+.page-hero-band .page-hero-grid { grid-template-columns: 1fr; justify-items: center; text-align: center; min-height: 360px; }
+.page-hero-band .page-hero-content { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; max-width: 620px; }
+.page-hero-band .page-hero-title { align-items: center; }
+.page-hero-band .page-hero-lead, .page-hero-band .page-hero-text { margin-left: auto; margin-right: auto; }
+.page-hero-band .hero-actions, .page-hero-band .page-hero-facts { justify-content: center; }
+.page-hero-band .page-hero-visual { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.hero-portraits { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
+.hero-portrait { position: absolute; display: flex; flex-direction: column; align-items: center; gap: .45rem; width: 130px; text-align: center; }
+.hero-portrait img { width: 104px; height: 104px; border-radius: 50%; object-fit: cover; border: 3px solid rgba(255, 255, 255, .9); box-shadow: 0 16px 40px -18px rgba(0, 0, 0, .6); }
+.hero-portrait:nth-child(odd) img { border-color: var(--accent, #f28c28); }
+.hero-portrait strong { display: block; font-size: .8rem; color: #fff; }
+.hero-portrait small { display: block; font-size: .72rem; color: rgba(255, 255, 255, .7); }
+.hero-portrait-1 { left: 0; top: 4%; }
+.hero-portrait-2 { left: 9%; top: 40%; }
+.hero-portrait-3 { left: 1%; top: 74%; }
+.hero-portrait-4 { right: 0; top: 4%; }
+.hero-portrait-5 { right: 9%; top: 40%; }
+.hero-portrait-6 { right: 1%; top: 74%; }
+@media (max-width: 1180px) {
+  .page-hero-band .page-hero-visual { position: static; width: 100%; }
+  .hero-portraits { position: static; display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 2rem; }
+  .hero-portrait { position: static; width: 96px; }
+  .hero-portrait img { width: 72px; height: 72px; }
+}
+@media (max-width: 640px) { .hero-portrait small { display: none; } .hero-portraits { gap: .6rem; } }

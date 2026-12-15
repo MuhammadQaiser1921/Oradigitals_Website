@@ -431,7 +431,7 @@ async function runTests() {
         const problems = [];
         for (const p of paths) {
           const body = await new Promise((done) => http.get(`http://localhost:${port}${p}`, (r) => { let b = ''; r.on('data', (c) => b += c); r.on('end', () => done(b)); }));
-          if (!body.includes('class="hero hero-dark page-hero"') && !body.includes('class="hero page-hero page-hero-light') && !body.includes('class="page-header')) problems.push(`${p}: no page hero or page header`);
+          if (!body.includes('class="hero hero-dark page-hero') && !body.includes('class="hero page-hero page-hero-light') && !body.includes('class="page-header')) problems.push(`${p}: no page hero or page header`);
           if ((body.match(/<h1[\s>]/g) || []).length !== 1) problems.push(`${p}: not exactly one H1`);
         }
         if (problems.length || !paths.length) {

@@ -5,7 +5,7 @@
 <%# Links to other sites (map, SECP portal) open in a new tab %>
 <% const external = (href) => /^https?:/.test(href || '') ? ' target="_blank" rel="noopener noreferrer"' : '' %>
 <% const light = props.theme === 'light' %>
-<section class="hero <%= light ? 'page-hero page-hero-light' : 'hero-dark page-hero' %><%= props.layout === 'stacked' ? ' page-hero-stacked' : '' %>">
+<section class="hero <%= light ? 'page-hero page-hero-light' : 'hero-dark page-hero' %><%= { stacked: ' page-hero-stacked', story: ' page-hero-stacked page-hero-story', band: ' page-hero-band' }[props.layout] || '' %>">
   <div class="page-hero-grid">
     <div class="page-hero-content">
       <h1 class="page-hero-title">
@@ -58,7 +58,22 @@
 
     <% if (visual.type) { %>
       <div class="page-hero-visual page-hero-visual-<%= visual.type %>">
-        <% if (visual.type === 'windows') { %>
+        <% if (visual.type === 'photo-wide') { %>
+          <figure class="hero-photo-wide">
+            <img src="<%= visual.src %>"<%- imgSize(visual.src) %> alt="<%= visual.alt %>" loading="eager" />
+            <% if (visual.caption) { %><figcaption><%= visual.caption %></figcaption><% } %>
+          </figure>
+        <% } else if (visual.type === 'portraits') { %>
+          <%# Team portraits, split to the left and right of the centred heading %>
+          <ul class="hero-portraits">
+            <% (visual.items || []).forEach((person, i) => { %>
+              <li class="hero-portrait hero-portrait-<%= i + 1 %>">
+                <img src="<%= person.src %>"<%- imgSize(person.src) %> alt="" loading="eager" />
+                <span><strong><%= person.name %></strong><small><%= person.role %></small></span>
+              </li>
+            <% }) %>
+          </ul>
+        <% } else if (visual.type === 'windows') { %>
           <%# Product windows: a table of example rows, the running row with a filling bar %>
           <div class="hero-windows hero-windows-<%= visual.windows.length %>">
             <% visual.windows.forEach((win) => { %>

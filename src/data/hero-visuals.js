@@ -190,6 +190,17 @@ Object.assign(heroVisuals, {
   'products/pimidrome': productHero([pimidromeWindow]),
 })
 
+// About: a centred statement over one wide photo of the team (Notion / Linear about pages)
+heroVisuals.about = {
+  theme: 'light',
+  layout: 'story',
+  actions: [{ label: 'Meet the team', href: '#team', style: 'primary' }, { label: 'Book a Free Consultation', href: '/contact', style: 'outline' }],
+  visual: { type: 'photo-wide', src: '/public/images/team-at-work.jpg', alt: 'The OraDigitals team at work in the Okara office', caption: 'Our office in Okara, Pakistan' },
+}
+// Career: a short dark band with team portraits on both sides and one button (Atlassian careers);
+// the portraits are filled in from the team list in site-content.js
+heroVisuals.career = { layout: 'band', visual: { type: 'portraits' } }
+
 // Client logos shown under the light service heroes (same clients as the landing page's "Trusted by" row)
 const heroLogos = [
   { name: 'Treet Corporation', src: '/public/images/treet-logo.png' },
