@@ -205,7 +205,7 @@
       // Every section sits on the same light grey background (cards, logos and forms are white on it).
       // Heroes carry the page's H1 (the case-study article does too when it has no hero above it); on any other
       // page the first section's heading is promoted to the page's H1.
-      const ownH1 = ['hero', 'page-hero', 'case-study-single']
+      const ownH1 = ['hero', 'page-hero', 'page-header', 'case-study-single']
       let hasH1 = page.sections.some((section) => ownH1.includes(section.component))
     %>
     <% page.sections.forEach((section) => { %>

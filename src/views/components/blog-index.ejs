@@ -1,9 +1,32 @@
-<%# Blog listing: one card per post (category, date, title, summary, read time) %>
+<%# Blog listing: the newest post as a large featured card (with its contents list), then one card per other post %>
+<% const posts = props.posts || [] %>
+<% const featured = props.featured ? posts[0] : null %>
+<% const rest = featured ? posts.slice(1) : posts %>
 <section class="section blog-index-section" id="<%= props.id || 'posts' %>">
   <div class="container">
+    <% if (featured) { %>
+      <article class="blog-feature">
+        <a class="blog-feature-link" href="/blog/<%= featured.slug %>">
+          <div class="blog-feature-text">
+            <span class="blog-card-meta"><span class="blog-card-cat"><%= featured.category %></span> <time datetime="<%= featured.date %>"><%= featured.dateLabel %></time></span>
+            <h2><%= featured.title %></h2>
+            <p><%= featured.summary %></p>
+            <span class="blog-card-more">Read the guide · <%= featured.readMinutes %> min <%- include('../partials/svg-icon', { iconName: 'arrow-right', iconClass: 'link-arrow' }) %></span>
+          </div>
+          <% if (featured.headings && featured.headings.length) { %>
+            <div class="blog-feature-toc" aria-hidden="true">
+              <span class="blog-feature-toc-label">In this guide</span>
+              <ol>
+                <% featured.headings.slice(0, 6).forEach((heading) => { %><li><%= heading %></li><% }) %>
+              </ol>
+            </div>
+          <% } %>
+        </a>
+      </article>
+    <% } %>
     <%- include('../partials/section-header', { props }) %>
     <div class="blog-grid">
-      <% (props.posts || []).forEach((post) => { %>
+      <% rest.forEach((post) => { %>
         <article class="blog-card">
           <a class="blog-card-link" href="/blog/<%= post.slug %>">
             <span class="blog-card-meta"><span class="blog-card-cat"><%= post.category %></span> <time datetime="<%= post.date %>"><%= post.dateLabel %></time></span>

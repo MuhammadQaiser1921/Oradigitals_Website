@@ -767,7 +767,8 @@ const BLOG_PREFIX = 'blog/'
 function blogCard(post) {
   const words = post.body.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length
   const dateLabel = new Date(post.date + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
-  return { ...post, dateLabel, readMinutes: Math.max(1, Math.round(words / 220)) }
+  const headings = [...post.body.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => m[1].replace(/<[^>]+>/g, '').replace(/^\d+\.\s*/, '').trim())
+  return { ...post, dateLabel, readMinutes: Math.max(1, Math.round(words / 220)), headings }
 }
 
 function generateBlogPost(slug) {
@@ -795,27 +796,17 @@ function generateBlogPost(slug) {
     },
     sections: [
       {
-        component: 'page-hero',
+        component: 'page-header',
         props: {
-          titleMain: post.title,
-          titleSub: post.category,
+          size: 'article',
+          crumbs: [{ label: 'Blog', href: '/blog' }, { label: post.category }],
+          title: post.title,
           text: post.summary,
-          actions: [
-            { label: 'Book a Free Consultation', href: '/contact', style: 'primary' },
-            { label: 'All posts', href: '/blog', style: 'outline' },
+          meta: [
+            { label: post.author || 'OraDigitals team' },
+            { label: post.dateLabel, datetime: post.date },
+            { label: `${post.readMinutes} min read` },
           ],
-          facts: [
-            { value: post.dateLabel, label: 'published' },
-            { value: `${post.readMinutes} min`, label: 'read' },
-          ],
-          visual: {
-            type: 'panels',
-            items: [
-              { icon: 'document', eyebrow: 'Topic', title: post.category },
-              { icon: 'users', eyebrow: 'Written by', title: post.author || 'OraDigitals team' },
-              ...((post.services || []).length ? [{ icon: 'layers', eyebrow: 'Related service', title: navLabel(`/services/${post.services[0]}`) || titleCase(post.services[0]) }] : []),
-            ],
-          },
         },
       },
       {
@@ -2223,9 +2214,6 @@ const pages = {
         component: 'case-studies',
         props: {
           compact: false,
-          badge: 'Full case studies',
-          title: 'Client projects in detail',
-          subtitle: 'The problem, what we built, the technology used and the outcome, for each project.',
           categories: caseStudyCategories,
           items: caseStudyCards(),
         },
@@ -2364,22 +2352,18 @@ const pages = {
     description: 'Practical notes on Oracle ERP, FBR, ZATCA and UAE e-invoicing, and connecting your ERP to banks, couriers and online stores.',
     sections: [
       {
-        component: 'page-hero',
+        component: 'page-header',
         props: {
-          titleMain: 'Blog',
-          titleSub: 'practical notes on ERP, e-invoicing and integration',
-          text: 'What we learn on client projects, written for the people who run finance, operations and IT.',
-          actions: [
-            { label: 'Book a Free Consultation', href: '/contact', style: 'primary' },
-            { label: 'See our case studies', href: '/customers/case-studies', style: 'outline' },
-          ],
+          title: 'Blog',
+          text: 'Practical guides on Oracle ERP, FBR, ZATCA and UAE e-invoicing, and connecting your ERP to banks, couriers and online stores. Written from client projects, with sources.',
         },
       },
       {
         component: 'blog-index',
         props: {
           id: 'posts',
-          titleMain: 'Latest posts',
+          titleMain: 'More guides',
+          featured: true,
           posts: blogPosts.map(blogCard),
         },
       },
@@ -2403,8 +2387,7 @@ const pages = {
         component: 'contact-form',
         props: {
           id: 'send-message',
-          title: 'Tell us about your project',
-          titleSub: 'we reply within one working day',
+          title: 'Send us a message',
           type: 'contact',
           // Two columns on wide screens so the whole form fits on one screen; one column on phones
           compact: true,
@@ -2539,7 +2522,7 @@ Object.keys(pages)
 
 // Every inner page opens with its own hero (the landing page already has one)
 Object.entries(pageHeroes({ site, pages, products, caseStudies: caseStudiesData })).forEach(([slug, props]) => {
-  pages[slug].sections.unshift({ component: 'page-hero', props })
+  pages[slug].sections.unshift({ component: props.component || 'page-hero', props })
 })
 
 const componentCatalog = {

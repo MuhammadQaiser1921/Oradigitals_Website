@@ -1,0 +1,38 @@
+<%# Light page header for reading and utility pages (blog, contact, case study list): breadcrumb, one heading,
+    a short line, then optional meta (date, read time) or contact links. No picture, no wave: the content starts
+    straight after it. Selling pages keep page-hero. %>
+<% const external = (href) => /^https?:/.test(href || '') ? ' target="_blank" rel="noopener noreferrer"' : '' %>
+<header class="page-header<%= props.size === 'article' ? ' page-header-article' : '' %>">
+  <div class="container page-header-inner">
+    <% if (props.crumbs && props.crumbs.length) { %>
+      <nav class="page-header-crumbs" aria-label="Breadcrumb">
+        <ol>
+          <% props.crumbs.forEach((crumb, i) => { %>
+            <li><% if (crumb.href && i < props.crumbs.length - 1) { %><a href="<%= crumb.href %>"><%= crumb.label %></a><% } else { %><span aria-current="page"><%= crumb.label %></span><% } %></li>
+          <% }) %>
+        </ol>
+      </nav>
+    <% } %>
+    <h1 class="page-header-title"><%= props.title %></h1>
+    <% if (props.text) { %><p class="page-header-text"><%= props.text %></p><% } %>
+    <% if (props.meta && props.meta.length) { %>
+      <ul class="page-header-meta">
+        <% props.meta.forEach((item) => { %>
+          <li><% if (item.datetime) { %><time datetime="<%= item.datetime %>"><%= item.label %></time><% } else { %><%= item.label %><% } %></li>
+        <% }) %>
+      </ul>
+    <% } %>
+    <% if (props.links && props.links.length) { %>
+      <ul class="page-header-links">
+        <% props.links.forEach((link) => { %>
+          <li>
+            <a href="<%= link.href %>"<%- external(link.href) %>>
+              <span class="page-header-link-icon"><%- include('../partials/svg-icon', { iconName: link.icon || 'arrow-right', iconClass: 'svg-icon' }) %></span>
+              <span><small><%= link.eyebrow %></small><strong><%= link.label %></strong></span>
+            </a>
+          </li>
+        <% }) %>
+      </ul>
+    <% } %>
+  </div>
+</header>

@@ -492,28 +492,12 @@ function pageHeroes({ site, pages, products, caseStudies }) {
       },
     },
 
+    // Proof page: a short light header, then the case-study cards and their filter straight away
     'customers/case-studies': {
-      titleMain: 'Case Studies',
-      titleSub: 'real projects, explained',
-      lead: 'The problem, the build and the stack',
-      leadAccent: 'behind each project.',
-      text: 'Order management and ERP integration for Treet, Shopify fulfilment for Primmeshiper and UAE tax automation for InvestMenter.',
-      actions: [{ label: 'Discuss your project', href: '/contact', style: 'primary' }, { label: 'Our customers', href: '/customers', style: 'outline' }],
-      facts: [
-        { value: `${caseStudies.length}`, label: 'case studies' },
-        { value: 'PK · KSA · UAE', label: 'clients' },
-        { value: 'ERP · tax · commerce', label: 'projects' },
-      ],
-      visual: {
-        type: 'panels',
-        items: caseStudies.map((cs) => ({
-          logo: cs.clientLogo,
-          eyebrow: cs.category,
-          title: cs.client,
-          text: cs.industry,
-          href: `/customers/case-studies/${cs.slug}`,
-        })),
-      },
+      component: 'page-header',
+      crumbs: [{ label: 'Customers', href: '/customers' }, { label: 'Case studies' }],
+      title: 'Case studies',
+      text: 'The problem, what we built and the systems involved, for each project: order management and ERP integration for Treet, Shopify fulfilment for Primmeshiper and UAE tax automation for InvestMenter.',
     },
 
     products: {
@@ -600,21 +584,16 @@ function pageHeroes({ site, pages, products, caseStudies }) {
       },
     },
 
+    // Utility page: no hero, the form is the page. Email, phone and the map sit in the header.
     contact: {
-      titleMain: 'Contact Us',
-      titleSub: "let's talk about your project",
-      lead: 'Tell us about',
-      leadAccent: 'your project.',
-      text: 'Questions, a project brief or a support request: send a message, call or WhatsApp us, and the right person on our team will reply.',
-      actions: [{ label: 'Send a message', href: '#send-message', style: 'primary' }, { label: 'Get directions', href: site.mapLink, style: 'outline' }],
-      visual: {
-        type: 'panels',
-        items: [
-          { icon: 'mail', eyebrow: 'Email us', title: site.email, text: 'Projects, partnerships and general questions', href: `mailto:${site.email}` },
-          { icon: 'phone', eyebrow: 'Call or WhatsApp', title: site.phone, text: 'Speak to our team in Okara', href: `tel:${site.phoneRaw}` },
-          { icon: 'map', eyebrow: 'Visit us', title: 'Okara, Pakistan', text: site.address, href: site.mapLink },
-        ],
-      },
+      component: 'page-header',
+      title: 'Contact us',
+      text: 'Tell us about your project or send a support request. The right person on our team replies within one working day.',
+      links: [
+        { icon: 'mail', eyebrow: 'Email', label: site.email, href: `mailto:${site.email}` },
+        { icon: 'phone', eyebrow: 'Call or WhatsApp', label: site.phone, href: `tel:${site.phoneRaw}` },
+        { icon: 'map', eyebrow: 'Office', label: 'Okara, Pakistan', href: site.mapLink },
+      ],
     },
 
     sitemap: {
