@@ -66,7 +66,7 @@ const testCases = [
     expected: 200,
     check: (res, body) => {
       assert.ok(/<h1 class="page-hero-title">\s*<span class="page-hero-title-main">Customers</.test(body), 'Customers page hero should carry the H1');
-      assert.ok(/<h2 class="customer-heading">\s*<span class="customer-heading-main">Our Customers</.test(body), 'Customer grid heading should follow the hero as an H2');
+      assert.ok(/<h2 class="customer-heading">\s*<span class="customer-heading-main">Our customers</.test(body), 'Customer grid heading should follow the hero as an H2');
       assert.ok(!/href="\/customers" class="customer-cta-link/.test(body), 'Customers page should not link to itself');
       assert.ok(body.includes('Industries we work in') && body.includes('Featured case studies'), 'Customers page should show industries and featured case studies');
     },
@@ -465,7 +465,7 @@ async function runTests() {
         assert.ok(body.includes('Read the Treet Corporation case study'), 'Oracle ERP page should link to the related Treet case study');
         const jsonLd = body.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
         const organization = JSON.parse(jsonLd[1]);
-        assert.strictEqual(organization.description, 'Enterprise Digital Systems, Oracle ERP & Compliance Integrations', 'Structured data should not double-encode "&"');
+        assert.strictEqual(organization.description, 'Oracle ERP, Tax E-Invoicing & System Integration', 'Structured data should not double-encode "&"');
         assert.ok(organization.logo.endsWith('.png'), 'Structured data logo should be a PNG');
         assert.strictEqual(organization.contactPoint.length, 2, 'Structured data should list both phone numbers');
         console.log('  [PASS] English dedicated service page, page heading & menu highlight verified');

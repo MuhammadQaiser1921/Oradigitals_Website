@@ -419,8 +419,8 @@ function pageHeroes({ site, pages, products, caseStudies }) {
       titleSub: 'Oracle ERP, compliance and integration specialists',
       lead: 'One team in Okara building and supporting',
       leadAccent: 'the systems businesses run on.',
-      text: 'Since 2021 we have grown from Oracle database consulting into a full service catalogue for clients in Pakistan, Saudi Arabia and the UAE.',
-      actions: [{ label: 'Work with us', href: '/contact', style: 'primary' }, { label: 'Meet the team', href: '#team', style: 'outline' }],
+      text: 'Since 2021 we have grown from Oracle database consulting into ERP, tax e-invoicing, integration and custom software work for clients in Pakistan, Saudi Arabia and the UAE.',
+      actions: [{ label: 'Book a Free Consultation', href: '/contact', style: 'primary' }, { label: 'Meet the team', href: '#team', style: 'outline' }],
       facts: [
         { value: '2021', label: 'founded' },
         { value: '10+', label: 'team members' },
@@ -469,11 +469,11 @@ function pageHeroes({ site, pages, products, caseStudies }) {
       lead: 'Manufacturers, retailers, real estate and finance firms',
       leadAccent: 'whose systems we build and connect.',
       text: 'From Oracle EBS and order management for Treet to UAE tax automation for InvestMenter, these are the companies we work with.',
-      actions: [{ label: 'Read the case studies', href: '/customers/case-studies', style: 'primary' }, { label: 'Become a client', href: '/contact', style: 'outline' }],
+      actions: [{ label: 'Read the case studies', href: '/customers/case-studies', style: 'primary' }, { label: 'Book a Free Consultation', href: '/contact', style: 'outline' }],
       facts: [
         { value: '10', label: 'customers' },
         { value: `${caseStudies.length}`, label: 'case studies' },
-        { value: 'PK · UAE', label: 'and beyond' },
+        { value: 'PK · KSA · UAE', label: 'countries' },
       ],
       visual: {
         type: 'logos',
@@ -501,7 +501,7 @@ function pageHeroes({ site, pages, products, caseStudies }) {
       actions: [{ label: 'Discuss your project', href: '/contact', style: 'primary' }, { label: 'Our customers', href: '/customers', style: 'outline' }],
       facts: [
         { value: `${caseStudies.length}`, label: 'case studies' },
-        { value: 'PK · UAE', label: 'clients' },
+        { value: 'PK · KSA · UAE', label: 'clients' },
         { value: 'ERP · tax · commerce', label: 'projects' },
       ],
       visual: {
@@ -540,7 +540,7 @@ function pageHeroes({ site, pages, products, caseStudies }) {
       lead: 'Files fetched from FTPS servers on a schedule',
       leadAccent: 'and delivered where you need them.',
       text: product('eastftp').text,
-      actions: [{ label: 'Ask about EastFTP', href: '/contact', style: 'primary' }, { label: 'All products', href: '/products', style: 'outline' }],
+      actions: [{ label: 'Request an EastFTP demo', href: '/contact?product=EastFTP', style: 'primary' }, { label: 'All products', href: '/products', style: 'outline' }],
       facts: [
         { value: 'FTPS', label: 'encrypted' },
         { value: 'Scheduled', label: 'background downloads' },
@@ -562,7 +562,7 @@ function pageHeroes({ site, pages, products, caseStudies }) {
       lead: 'Data moved out of legacy files and databases',
       leadAccent: 'cleanly, on a schedule.',
       text: product('pimidrome').text,
-      actions: [{ label: 'Ask about Pimidrome', href: '/contact', style: 'primary' }, { label: 'All products', href: '/products', style: 'outline' }],
+      actions: [{ label: 'Request a Pimidrome demo', href: '/contact?product=Pimidrome', style: 'primary' }, { label: 'All products', href: '/products', style: 'outline' }],
       facts: [
         { value: 'XML · CSV · JSON', label: 'formats' },
         { value: 'Mapping', label: 'and validation rules' },

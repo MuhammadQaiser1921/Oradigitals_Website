@@ -88,6 +88,29 @@ For content questions, write the answer under the item (*"Keep"*, *"Remove"*, *"
 - [ ] **[You] Career: hiring steps** — Apply → Interview → Technical task → Offer. Is there a technical task?
 - [ ] **[You] Primmeshiper logo** — the Home hero "Trusted by" row leaves it out because the file has a solid background. Send a version with a transparent background.
 
+### Copy edit 15 Dec — claims removed until you confirm them
+The whole site was copy-edited on 15 Dec (plain wording, one "Book a Free Consultation" button, sentence-case headings, "UAE FTA" instead of "Dubai FTA", "Leopards", "Courier & Logistics Integration"). These claims were taken out because nothing on the site proves them. **[You]** Tell us which are true and they go back in:
+- [ ] Bank page: **Emirates NBD, FAB, Al Rajhi** (now "UAE and Saudi banks that offer host-to-host or API channels")
+- [ ] Courier page: **FedEx, Aramex**
+- [ ] System Integration: **Salesforce, HubSpot, Microsoft Dynamics, Kafka, RabbitMQ, AWS SQS, AS400, FoxPro, SAP**
+- [ ] Tax pages and Shopify / E-Commerce Integration: **SAP and Odoo** ready-made connectors / stock sync (FBR now says "other ERPs on request")
+- [ ] FBR: **"QR codes in under 150 milliseconds"**
+- [ ] WooCommerce: **"100,000+ SKUs"**
+- [ ] E-commerce: **Stripe** (Visa / Mastercard dropped from the gateway list). Paymob and 2Checkout are still listed: did you integrate them?
+- [ ] UAE FTA: **"our UAE tax integration team"**, **"ready for UAE e-invoicing"** (now "preparing for"), FAF **"generated in one click"** (now "on request")
+- [ ] APEX: **Azure AD, Okta, Oracle Identity Cloud** single sign-on; Data Analytics: **Snowflake, Google BigQuery**
+- [ ] Compliance: **"our accounts are audited by a third party every year"**, "compliance certificates, or tax exemption forms", "legal team"
+- [ ] Contact: **"dedicated consulting and development wings"**, "a solutions lead", "expedited technical proposal and budgetary estimate"
+- [ ] Primmeshiper: **"Regional Distribution Centers (UAE & Pakistan)"**, "High-Volume"; the subtitle now names four couriers (TCS, DHL, Leopards, Trax): did they use all four? Is the flash-sales story right?
+- [ ] InvestMenter: "investment firm" (subtitle) or "multi-family office" (industry): which? Location "Dubai DIFC & Germany" and "European holding entities" are not shown but still in the data.
+- [ ] Treet Daraz case study still carries a "draft, scope to be confirmed" note in the data.
+
+### Copy edit 15 Dec — new wording to check
+- [ ] **ZATCA clearance card** — says B2B invoices are cleared by ZATCA before they reach the buyer, B2C invoices reported after the sale.
+- [ ] **Courier card** — the system picks the courier "by rules you set" (city, weight or price). Can it?
+- [ ] **Oracle ERP modules** — now "General Ledger, Payables (supplier bills), Receivables (customer invoices), Fixed Assets and Cash Management".
+- [ ] **E-Commerce Integration** — the duplicate "One Stock View" card was replaced by a Daraz marketplace card linking to the Treet Daraz case study.
+
 ### Case studies (other than Treet)
 - [ ] **[You] Primmeshiper** — really a 3PL / fulfillment company? (The figures and the "VP of E-Commerce Operations" quote were not true and were removed on 1 Dec.)
 - [ ] **[You] InvestMenter** — business description (FinTech, real estate, family office, DIFC & Germany) accurate?
@@ -181,6 +204,7 @@ Phones, tablets and desktops (320–1920 px) all work without sideways scrolling
 
 ## Done
 
+- **15 Dec (copy edit)** — Full review of all 35 pages with the content-writing method (hook check, line edits, claims check), then every page edited: result-led case study titles and leads, plain-language feature cards, one main button label, sentence-case headings, consistent names and British spelling, PK · KSA · UAE in the figure rows, repeated blocks removed (Contact estimates block, product lead and feature list, double closing panel on Case Studies), sitemap's second Treet entry named for Daraz, footer Life link points to About.
 - **15 Dec** — Home: "Trusted by" client logos in the hero, "See our work" button, How we work steps (light up on scroll), Ways to work with us, Technology stack, three case studies that stack on scroll on wide screens, new headline and copy edits, new share image. Motion: headings slide up from a mask, figures count up, main buttons lean toward the mouse (all off for reduced motion). Services menu icons. Services overview: How we work and engagement models instead of the office map. Contact: compact two-column form straight after the hero (fits one screen; budget and NDA fields), What happens next, direct WhatsApp / email / phone cards, FAQ. Products: feature cards, who it is for, deployment, FAQ. Case studies: challenge / solution / results at a glance, next case study link, Discuss a Similar Project. About: values and company registrations. Career: why work with us, hiring steps, Life gallery.
 
 - **14 Dec** — Home FAQ (7 buyer questions, FAQPage data for search; FAQ layout heading-left on wide screens). Floating WhatsApp button (+92 335 5546497). Honest wording on internship, Life cards and ZATCA. Phone fixes (12px+ labels, 44px tap areas). Lighthouse: accessibility 100 on all checked pages, performance 98–100 (self-hosted fonts, image sizes, footer contrast, popup focus). DESIGN.md design system plus review fixes (button and card shapes, slate borders, heading size). Colour update (navy-black text, navy outline buttons, dark navy closing band and footer, teal success, darker orange on white). Integration map lines draw in; button press, card lift, valid-field ticks, scroll reveals; WebP images (2.7 MB → 1.3 MB). Career page merged with Internship; Life moved into About; Customers before About in the menu; single Book a Free Consultation call to action; sharper Home headline.

@@ -153,7 +153,7 @@ const integrationMap = {
     { id: 'haball', name: 'Haball', note: 'FBR digital invoicing', logo: '/public/images/integrations/haball.png', logoClass: 'imap-logo-haball' },
     { id: 'flick', name: 'Flick', note: 'ZATCA and UAE e-invoicing', logo: '/public/images/integrations/flick.svg', logoClass: 'imap-logo-flick' },
     { id: 'oms', name: 'Custom OMS', note: 'Order management', icon: 'layers', row: '4 / span 3', twoWay: true },
-    { id: 'boomi', name: 'Dell Boomi', note: 'Integration platform (iPaaS)', logo: '/public/images/integrations/boomi.svg', logoClass: 'imap-logo-boomi', row: '7' },
+    { id: 'boomi', name: 'Dell Boomi', note: 'Integration platform', logo: '/public/images/integrations/boomi.svg', logoClass: 'imap-logo-boomi', row: '7' },
   ],
   // Systems the data reaches, in clusters grouped by kind; `col: 2` puts a cluster in the right-hand column
   targets: [
@@ -352,13 +352,13 @@ const products = [
     slug: 'eastftp',
     icon: 'folder',
     name: 'EastFTP',
-    tagline: 'Desktop Scheduled FTPS Sync Client',
+    tagline: 'Scheduled FTPS download client',
     text: 'JavaFX desktop software for scheduled, encrypted FTPS downloads, with files delivered automatically to folders on your local servers.',
     features: [
       'Scheduled background multi-threaded FTPS downloads',
       'Configurable polling intervals and retry queues',
       'Local folder directory structure mirroring',
-      'Secure credential vaulting and detailed audit logging',
+      'Server logins stored securely, and every transfer logged',
     ],
     // Product page: what it does (cards), who it is for, questions
     capabilities: [
@@ -384,10 +384,10 @@ const products = [
     slug: 'pimidrome',
     icon: 'refresh',
     name: 'Pimidrome',
-    tagline: 'Multi-Format Data Migration Engine',
-    text: 'Enterprise data migration and conversion suite for cross-platform legacy format transformations and recurring scheduled batch operations.',
+    tagline: 'Multi-format data migration engine',
+    text: 'Converts data from old files and databases into XML, CSV or JSON, once or on a schedule.',
     features: [
-      'Structured data extraction from legacy flat files & databases',
+      'Structured data extraction from legacy flat files and databases',
       'Configurable column mapping and validation logic',
       'Automated XML, CSV, and JSON data transformations',
       'Built-in error logging and recovery checkpoints',
@@ -426,7 +426,7 @@ function productCards() {
 }
 
 function productPage(product) {
-  const demo = { label: `Request ${product.name} Demo`, href: `/contact?product=${product.name}` }
+  const demo = { label: `Request ${/^[AEIOU]/.test(product.name) ? 'an' : 'a'} ${product.name} demo`, href: `/contact?product=${product.name}` }
   return {
     title: `${product.name} - ${product.tagline} - OraDigitals`,
     description: product.text,
@@ -438,7 +438,6 @@ function productPage(product) {
           id: 'capabilities',
           titleMain: `What ${product.name} does`,
           titleSub: 'features built for daily operations',
-          description: product.text,
           columns: 3,
           cards: product.capabilities,
         },
@@ -461,7 +460,6 @@ function productPage(product) {
           text: 'Available for on-premise and private cloud deployment. Request a demo to see it with a setup like yours and to discuss licensing for your environment.',
           actions: [{ ...demo, style: 'primary' }],
           actionsAfterText: true,
-          list: product.features,
         },
       },
       {
@@ -477,7 +475,7 @@ function productPage(product) {
         component: 'cta',
         props: {
           title: `Interested in ${product.name}?`,
-          text: 'Request a demo or inquire about licensing for on-premise and private cloud deployment.',
+          text: 'See it working with a setup like yours, and ask us about licensing for on-premise or private cloud.',
           actions: [{ ...demo, style: 'primary' }],
         },
       },
@@ -488,7 +486,7 @@ function productPage(product) {
 const site = {
   name: 'OraDigitals',
   legalName: 'ORADIGITALS (PRIVATE) LIMITED',
-  tagline: 'Enterprise Digital Systems, Oracle ERP & Compliance Integrations',
+  tagline: 'Oracle ERP, Tax E-Invoicing & System Integration',
   // Inboxes (owner, 2 Dec 2026): general enquiries and the contact form, job applications, internships.
   // Form emails go to these (src/mailer.js).
   email: 'info@oradigitals.com',
@@ -656,7 +654,7 @@ function sitemapCards() {
       list: [
         { label: 'Customers', href: '/customers' },
         { label: 'All Case Studies', href: '/customers/case-studies' },
-        ...caseStudiesData.map((cs) => ({ label: cs.client, href: `/customers/case-studies/${cs.slug}` })),
+        ...caseStudiesData.map((cs) => ({ label: cs.slug === 'treet-daraz-integration' ? 'Treet: Daraz integration' : cs.client, href: `/customers/case-studies/${cs.slug}` })),
       ],
     },
     {
@@ -670,7 +668,7 @@ function sitemapCards() {
       title: 'Company & Careers',
       list: [
         { label: 'About OraDigitals', href: '/about' },
-        { label: 'Compliance & Legal', href: '/compliance' },
+        { label: 'Compliance', href: '/compliance' },
         { label: 'Contact Us', href: '/contact' },
         { label: 'Career', href: '/career' },
         { label: 'Internship Program', href: '/career#internship' },
@@ -709,21 +707,21 @@ const engagementModelsSection = {
       cards: [
         {
           icon: 'layers',
-          title: 'Fixed-Scope Project',
+          title: 'Fixed-scope project',
           text: 'A defined deliverable, such as an ERP rollout, an e-invoicing integration or a custom app, with an agreed scope, timeline and price.',
           list: ['Written scope and milestones', 'Fixed price or phased payments', 'Handover and documentation'],
           link: { href: '/contact#send-message', label: 'Discuss this model' },
         },
         {
           icon: 'code',
-          title: 'Dedicated Team',
+          title: 'Dedicated team',
           text: 'Oracle, APEX or Node.js engineers who work as part of your team, on your priorities, for as long as you need them.',
           list: ['Monthly engagement', 'Your tools and processes', 'Scale up or down'],
           link: { href: '/contact#send-message', label: 'Discuss this model' },
         },
         {
           icon: 'refresh',
-          title: 'Support & Maintenance',
+          title: 'Support and maintenance',
           text: 'Ongoing support for systems already live: fixes, patches, small changes and help for your users.',
           list: ['Monthly support hours', 'Agreed response times', 'Upgrades and improvements'],
           link: { href: '/contact#send-message', label: 'Discuss this model' },
@@ -745,17 +743,17 @@ const lifeGallerySection = {
       // Four cards, two per row
       columns: 2,
       items: [
-        { category: 'Workplace', title: 'Our Office', text: 'One open office where consultants and developers work side by side.', image: '/public/images/about-team-office.jpg', imageAlt: 'The OraDigitals team at work in the Okara office' },
-        { category: 'Knowledge Sharing', title: 'Learning Together', text: 'Developers share new tools and techniques with the rest of the team.', image: '/public/images/life-knowledge-sharing.jpg', imageAlt: 'OraDigitals engineers discussing work around the office table' },
-        { category: 'Team Bonding', title: 'Team Dinners', text: 'Regular team dinners to celebrate project milestones together.', image: '/public/images/life-team-dinner.jpg', imageAlt: 'The OraDigitals team at a team dinner' },
-        { category: 'Team Bonding', title: 'Team Trips', text: 'Trips away from the office, with time to unwind together as a team.', image: '/public/images/life-team-trip.jpg', imageAlt: 'The OraDigitals team on a team trip' },
+        { category: 'Workplace', title: 'Our office', text: 'One open office where consultants and developers work side by side.', image: '/public/images/about-team-office.jpg', imageAlt: 'The OraDigitals team at work in the Okara office' },
+        { category: 'Knowledge Sharing', title: 'Learning together', text: 'Developers share new tools and techniques with the rest of the team.', image: '/public/images/life-knowledge-sharing.jpg', imageAlt: 'OraDigitals engineers discussing work around the office table' },
+        { category: 'Team Bonding', title: 'Team dinners', text: 'Regular team dinners to celebrate project milestones together.', image: '/public/images/life-team-dinner.jpg', imageAlt: 'The OraDigitals team at a team dinner' },
+        { category: 'Team Bonding', title: 'Team trips', text: 'Trips away from the office, with time to unwind together as a team.', image: '/public/images/life-team-trip.jpg', imageAlt: 'The OraDigitals team on a team trip' },
       ],
     },
   }
 
 const pages = {
   '': {
-    title: 'OraDigitals - Enterprise Oracle ERP, Compliance & Integrations',
+    title: 'OraDigitals - Oracle ERP, Tax E-Invoicing & Integrations',
     description:
       'Oracle ERP, FBR, ZATCA & UAE FTA e-invoicing, bank and courier API integration, e-commerce and custom apps, from OraDigitals in Okara, Pakistan.',
     sections: [
@@ -784,7 +782,7 @@ const pages = {
           // service count is confirmed, the others still need confirming before launch
           stats: [
             { value: '10+', label: 'Team members' },
-            { value: '9', label: 'Enterprise services' },
+            { value: '9', label: 'Services' },
             { value: '3', label: 'Countries served' },
             { value: '5+', label: 'Years in business' },
           ],
@@ -825,7 +823,7 @@ const pages = {
               badge: 'Flagship ERP',
               title: 'Oracle ERP Implementation',
               subtitle: 'Oracle Fusion & EBS',
-              text: 'End-to-end implementation, configuration, and support for Oracle Fusion Cloud ERP, Oracle EBS, Financials, SCM, and OIC middleware.',
+              text: 'Implementation, configuration and support for Oracle Fusion Cloud ERP, Oracle EBS, Financials, SCM, and OIC middleware.',
               featured: true,
               tags: ['Fusion Cloud', 'Oracle EBS', 'Financials & SCM', 'OIC'],
               link: { href: '/services/oracle-erp', label: 'View Oracle ERP Details' },
@@ -843,7 +841,7 @@ const pages = {
               icon: 'api',
               badge: 'Integration',
               title: 'System Integration',
-              subtitle: 'Banks, Couriers & APIs',
+              subtitle: 'Banks, couriers & APIs',
               text: 'Middleware and APIs that connect your ERP to banks, couriers, CRMs and online stores, with host-to-host payments and live shipment tracking.',
               short: 'Your ERP connected to banks, couriers, CRMs and online stores through APIs.',
               link: { href: '/services/system-integration', label: 'View System Integration' },
@@ -852,7 +850,7 @@ const pages = {
               icon: 'layers',
               badge: 'Custom ERP',
               title: 'Custom ERP Solutions',
-              subtitle: 'Built Around Your Operation',
+              subtitle: 'Built around your operation',
               text: 'Manufacturing, inventory, finance and sales modules built around your processes, with web and mobile access.',
               short: 'ERP modules built around your processes, with web and mobile access.',
               link: { href: '/services/custom-erp', label: 'View Custom ERP' },
@@ -861,7 +859,7 @@ const pages = {
               icon: 'refresh',
               badge: 'Upgrades',
               title: 'System Upgrade & Migration',
-              subtitle: 'EBS, Database & Legacy Moves',
+              subtitle: 'EBS, database & legacy moves',
               text: 'Oracle EBS and database upgrades, patching, EBS to Fusion Cloud moves and legacy data migration.',
               short: 'Oracle EBS and database upgrades, Fusion Cloud moves and data migration.',
               link: { href: '/services/system-upgrade-migration', label: 'View Upgrade & Migration' },
@@ -870,7 +868,7 @@ const pages = {
               icon: 'shopping',
               badge: 'E-Commerce',
               title: 'E-Commerce Solutions',
-              subtitle: 'Shopify, WordPress & Integration',
+              subtitle: 'Shopify, WordPress & integration',
               text: 'Shopify Plus and WordPress / WooCommerce stores, connected to your ERP, payment gateways and couriers.',
               short: 'Shopify and WooCommerce stores, connected to your ERP, payments and couriers.',
               link: { href: '/services/ecommerce-solutions', label: 'View E-Commerce Solutions' },
@@ -879,7 +877,7 @@ const pages = {
               icon: 'code',
               badge: 'Low-Code',
               title: 'Oracle APEX Applications',
-              subtitle: 'Web Apps on Oracle Database',
+              subtitle: 'Web apps on Oracle Database',
               text: 'Business web applications, forms and dashboards built on Oracle Database with Oracle APEX.',
               short: 'Business web apps and dashboards built on Oracle Database with Oracle APEX.',
               link: { href: '/services/oracle-apex', label: 'View Oracle APEX Details' },
@@ -888,7 +886,7 @@ const pages = {
               icon: 'chart',
               badge: 'Intelligence',
               title: 'Data Analytics & BI',
-              subtitle: 'Dashboards & ETL Pipelines',
+              subtitle: 'Dashboards & ETL pipelines',
               text: 'Power BI dashboards, data warehousing and automated management reports built from your ERP and sales data.',
               short: 'Power BI dashboards, data warehousing and automated management reports.',
               link: { href: '/services/data-analytics', label: 'View Data Analytics' },
@@ -897,7 +895,7 @@ const pages = {
               icon: 'mobile',
               badge: 'Apps',
               title: 'App Development',
-              subtitle: 'Mobile, Web & Desktop',
+              subtitle: 'Mobile, web & desktop',
               text: 'Flutter mobile apps, Oracle APEX web apps and JavaFX desktop apps on Java Spring Boot APIs, connected to your ERP and business systems.',
               short: 'Mobile, web and desktop apps connected to your ERP and business systems.',
               link: { href: '/services/app-development', label: 'View App Development' },
@@ -958,7 +956,7 @@ const pages = {
               ],
             },
             {
-              title: 'Backend & Integration',
+              title: 'Backend & integration',
               items: [
                 { name: 'Node.js', logo: 'nodedotjs' },
                 { name: 'Java & Spring Boot', logo: 'springboot' },
@@ -969,7 +967,7 @@ const pages = {
               ],
             },
             {
-              title: 'Apps & Commerce',
+              title: 'Apps & commerce',
               items: [
                 { name: 'Flutter', logo: 'flutter' },
                 { name: 'JavaFX', logo: 'openjdk' },
@@ -979,7 +977,7 @@ const pages = {
               ],
             },
             {
-              title: 'Data & Cloud',
+              title: 'Data & cloud',
               items: [
                 { name: 'Power BI', icon: 'chart' },
                 { name: 'Python', logo: 'python' },
@@ -1043,7 +1041,7 @@ const pages = {
       {
         component: 'cta',
         props: {
-          title: 'Tell Us What You Need to Connect',
+          title: 'Tell us what you need to connect',
           text: 'Book a free 30-minute call with our team. We will look at the systems you use today and suggest a plan for your ERP, tax and integration work. We reply within one working day.',
           actions: [
             { label: 'Book a Free Consultation', href: '/contact', style: 'primary' },
@@ -1824,13 +1822,13 @@ const pages = {
   sitemap: {
     title: 'Sitemap - OraDigitals',
     description:
-      'Complete HTML sitemap directory of OraDigitals. Navigate directly to all enterprise services, software products, team, and compliance resources.',
+      'Links to every page on the OraDigitals site: services, case studies, products, team, careers and compliance.',
     sections: [
       {
         component: 'cards',
         props: {
-          title: 'All Website Sections',
-          subtitle: 'Direct clickable links to every active page in our web application.',
+          title: 'All pages',
+          subtitle: 'Links to every page on the site.',
           columns: 4,
           cards: sitemapCards(),
         },
@@ -1851,7 +1849,7 @@ const pages = {
           id: 'introduction',
           titleMain: 'Introduction',
           titleSub: 'who we are and what we do',
-          text: 'OraDigitals is a software and consulting company in Okara, Pakistan. Since 2021 we have grown from Oracle database consulting into a full range of services: Oracle EBS and Fusion Cloud, FBR, ZATCA and UAE FTA e-invoicing, bank, courier and online store integrations, and custom applications for clients in Pakistan, Saudi Arabia and the UAE.',
+          text: 'OraDigitals is a software and consulting company in Okara, Pakistan. We work on Oracle EBS and Fusion Cloud, FBR, ZATCA and UAE FTA e-invoicing, bank, courier and online store integrations, and custom applications for clients in Pakistan, Saudi Arabia and the UAE.',
           image: '/public/images/team-at-work.jpg',
           imageAlt: 'OraDigitals consultants and engineers working together',
           list: [
@@ -1872,7 +1870,7 @@ const pages = {
             { icon: 'users', title: 'One team, start to finish', text: 'The people who scope your project are the ones who build and support it, so nothing is lost in handovers.' },
             { icon: 'document', title: 'Clear scope, no surprises', text: 'You get a written scope, timeline and estimate before work starts, and we tell you early if anything changes.' },
             { icon: 'shield', title: 'Built to be supported', text: 'Documented, tested work that your team, or ours, can keep running and improve after go-live.' },
-            { icon: 'globe', title: 'Local team, regional reach', text: 'An office in Okara and clients in Pakistan, Saudi Arabia and the UAE, worked with mostly remotely.' },
+            { icon: 'globe', title: 'Local team, regional reach', text: 'One office in Okara, with clients in Pakistan, Saudi Arabia and the UAE, served mostly remotely.' },
           ],
         },
       },
@@ -1902,7 +1900,7 @@ const pages = {
         component: 'team-carousel',
         props: {
           eyebrow: 'Our Team',
-          titleMain: 'The People Behind Every Delivery',
+          titleMain: 'The people behind every project',
           titleSub: 'consultants and engineers who build and support your systems',
           description: 'ERP functional consultants and Oracle EBS and OIC developers who deliver, integrate, and support every project.',
           members: teamMembers,
@@ -1913,16 +1911,16 @@ const pages = {
         component: 'map',
         props: {
           id: 'office',
-          titleMain: 'Our Office',
+          titleMain: 'Our office',
           titleSub: 'office in Okara, Pakistan',
         },
       },
       {
         component: 'cta',
         props: {
-          title: 'Work With Us',
+          title: 'Work with us',
           text: 'Tell us about your project, and we will explain how we would approach it.',
-          actions: [{ label: 'Get in Touch', href: '/contact', style: 'primary' }],
+          actions: [{ label: 'Book a Free Consultation', href: '/contact', style: 'primary' }],
         },
       },
     ],
@@ -1937,18 +1935,18 @@ const pages = {
         component: 'jobs',
         props: {
           id: 'openings',
-          title: 'Open Positions',
-          subtitle: 'Explore current full-time and remote-friendly career opportunities.',
+          title: 'Open positions',
+          subtitle: 'Roles open now, based in Okara with hybrid options.',
           items: [
             {
               title: 'Senior Oracle ERP Consultant',
-              department: 'Enterprise Practice',
+              department: 'Oracle ERP',
               location: 'Okara / Hybrid',
               type: 'Full-time',
               description: 'Lead client discovery, configuration, and go-live for Oracle Fusion Cloud Financials and SCM modules.',
               requirements: [
                 '3+ years hands-on experience in Oracle EBS or Fusion Cloud',
-                'Demonstrated track record of full lifecycle ERP implementations',
+                'Experience delivering full ERP implementations, from design to go-live',
                 'Strong communication and client relationship management skills',
               ],
             },
@@ -1983,13 +1981,12 @@ const pages = {
         component: 'split',
         props: {
           id: 'internship',
-          titleMain: 'Internship Program',
+          titleMain: 'Internship program',
           titleSub: 'work on production systems from day one',
-          text: 'Interns are mentored by our engineers and work on real client projects, learning version control, testing, API integration and Oracle database work along the way.',
+          text: 'Interns work on real client projects with our engineers, learning version control, testing, API integration and Oracle database work along the way.',
           image: '/public/images/internship-team.jpg',
           imageAlt: 'OraDigitals engineers working together in the office',
           list: [
-            'Regular mentoring from our engineers',
             'Hands-on experience with Node.js, Express, Oracle SQL, and REST APIs',
             'Code reviews on real client work',
             'Strong interns can be offered a full-time role',
@@ -1999,13 +1996,13 @@ const pages = {
       {
         component: 'cards',
         props: {
-          titleMain: 'What Interns Learn',
+          titleMain: 'What interns learn',
           subtitle: 'Core skills interns build during the program.',
           columns: 3,
           cards: [
-            { icon: 'code', title: 'Backend & API Engineering', text: 'Building REST APIs and webhook handlers in Node.js and Express.' },
-            { icon: 'database', title: 'Database Internals', text: 'Relational database schema design, indexing, performance tuning, and PL/SQL procedures in Oracle.' },
-            { icon: 'lock', title: 'Security & Encryption', text: 'Cryptographic hashing, digital signatures (ECDSA/RSA), and secure token authentication.' },
+            { icon: 'code', title: 'Backend and API engineering', text: 'Building REST APIs and webhook handlers in Node.js and Express.' },
+            { icon: 'database', title: 'Database internals', text: 'Relational database schema design, indexing, performance tuning, and PL/SQL procedures in Oracle.' },
+            { icon: 'lock', title: 'Security and encryption', text: 'Cryptographic hashing, digital signatures (ECDSA/RSA), and secure token authentication.' },
           ],
         },
       },
@@ -2017,7 +2014,7 @@ const pages = {
           titleSub: 'what you get from a role here',
           columns: 3,
           cards: [
-            { icon: 'oracle', title: 'Real enterprise projects', text: 'Oracle ERP, tax e-invoicing and integration work for manufacturers, retailers and finance companies.' },
+            { icon: 'oracle', title: 'Real client projects', text: 'Oracle ERP, tax e-invoicing and integration work for manufacturers, retailers and finance companies.' },
             { icon: 'users', title: 'Learn from the team', text: 'Work next to experienced Oracle and integration developers who review your work and share what they know.' },
             { icon: 'rocket', title: 'Room to grow', text: 'Take on more responsibility as you are ready for it, from your first tasks to owning parts of a project.' },
           ],
@@ -2066,15 +2063,15 @@ const pages = {
   // CLIENTS PAGE
   customers: {
     title: 'Our Clients & Success Stories - OraDigitals',
-    description: 'Our customers in manufacturing, e-commerce, logistics, real estate, software and investment, in Pakistan, the UAE and beyond.',
+    description: 'Our customers in manufacturing, e-commerce, logistics, real estate, software and investment, in Pakistan, Saudi Arabia and the UAE.',
     sections: [
       {
         component: 'customers',
         props: {
           eyebrow: 'Customers',
-          titleMain: 'Our Customers',
+          titleMain: 'Our customers',
           titleSub: 'the companies whose systems we build and integrate',
-          description: 'Manufacturing, e-commerce fulfilment, office furniture, jewellery retail, real estate, software, translation and investment firms in Pakistan, Saudi Arabia, the UAE and beyond.',
+          description: 'Manufacturing, e-commerce fulfilment, office furniture, jewellery retail, real estate, software, translation and investment firms in Pakistan, Saudi Arabia and the UAE.',
           ctaLabel: false,
         },
       },
@@ -2110,7 +2107,7 @@ const pages = {
       {
         component: 'testimonials',
         props: {
-          title: 'Client Reviews',
+          title: 'Client reviews',
           subtitle: 'What the companies and people we have worked with say about us.',
           items: clientTestimonials(),
         },
@@ -2118,7 +2115,7 @@ const pages = {
       {
         component: 'cta',
         props: {
-          title: 'Start a Project With Us',
+          title: 'Start a project with us',
           text: 'Tell us what you need, and we will plan it with you.',
           actions: [{ label: 'Book a Free Consultation', href: '/contact', style: 'primary' }],
         },
@@ -2129,29 +2126,23 @@ const pages = {
   // DEDICATED FULL CASE STUDIES PAGE
   'customers/case-studies': {
     title: 'Case Studies: Oracle ERP, E-Commerce & Tax - OraDigitals',
-    description: 'Full case studies of Oracle ERP, e-commerce, courier logistics and UAE tax automation projects in Pakistan and the UAE.',
+    description: 'Case studies of Oracle ERP, e-commerce, courier and UAE tax projects for clients in Pakistan and the UAE.',
     sections: [
       {
         component: 'case-studies',
         props: {
           compact: false,
-          badge: 'Complete Implementation Deep-Dives',
-          title: 'Client Projects in Detail',
+          badge: 'Full case studies',
+          title: 'Client projects in detail',
           subtitle: 'The problem, what we built, the technology used and the outcome, for each project.',
           categories: caseStudyCategories,
           items: caseStudyCards(),
-          footerCta: {
-            title: 'Have an integration or compliance problem?',
-            text: 'Tell us about your systems, and we will suggest a plan.',
-            buttonLabel: 'Book a Free Consultation',
-            href: '/contact',
-          },
         },
       },
       {
         component: 'cta',
         props: {
-          title: 'Tell Us What You Need to Connect',
+          title: 'Tell us what you need to connect',
           text: 'Book a free 30-minute call with our team. We will look at the systems you use today and suggest a plan for your ERP, tax and integration work. We reply within one working day.',
           actions: [{ label: 'Book a Free Consultation', href: '/contact', style: 'primary' }],
         },
@@ -2162,14 +2153,14 @@ const pages = {
   // PRODUCTS PAGE
   products: {
     title: 'Software Products - OraDigitals',
-    description: 'In-house specialized software products including EastFTP secure scheduled file transfer and Pimidrome data engine.',
+    description: 'Our own software: EastFTP for scheduled, encrypted file downloads and Pimidrome for data conversion and migration.',
     sections: [
       {
         component: 'cards',
         props: {
-          title: 'Our Product Suite',
+          title: 'Our products',
           titleSub: 'ready-made tools for data and file transfer',
-          subtitle: 'Available for enterprise on-premise and private cloud deployment.',
+          subtitle: 'Available for on-premise and private cloud deployment.',
           columns: 2,
           cards: productCards(),
         },
@@ -2177,9 +2168,9 @@ const pages = {
       {
         component: 'cta',
         props: {
-          title: 'Need Custom Software?',
+          title: 'Need custom software?',
           text: 'We can also build custom desktop or server software for your workflow.',
-          actions: [{ label: 'Discuss Custom Product', href: '/contact', style: 'primary' }],
+          actions: [{ label: 'Book a Free Consultation', href: '/contact', style: 'primary' }],
         },
       },
     ],
@@ -2190,14 +2181,14 @@ const pages = {
 
   // COMPLIANCE PAGE
   compliance: {
-    title: 'Legal & Regulatory Compliance - OraDigitals',
+    title: 'Compliance - OraDigitals',
     description:
       'Corporate governance, SECP registration, FBR, and PRA compliance information for ORADIGITALS (PRIVATE) LIMITED.',
     sections: [
       {
         component: 'split',
         props: {
-          title: 'Statutory Registrations & Corporate Identifiers',
+          title: 'Registrations and identifiers',
           titleSub: 'government of Pakistan records',
           text: 'Official records registered with the government of Pakistan:',
           list: [
@@ -2208,10 +2199,10 @@ const pages = {
             `Punjab Revenue Authority (PRA) STRN: ${site.praNumber}`,
             `Dun & Bradstreet D-U-N-S Number: ${site.dunsNumber}`,
             `Registered Corporate Office: ${site.address}, ${site.cityAddress}`,
-            `Authorized Verification Portal: ${site.secpVerificationLink}`,
+            `Verify on SECP: ${site.secpVerificationLink}`,
           ],
-          sideTitle: 'Corporate Governance Commitment',
-          sideText: 'We sign non-disclosure agreements (NDAs) covering client data, and our accounts are audited by a third party every year.',
+          sideTitle: 'Client confidentiality',
+          sideText: 'We sign non-disclosure agreements (NDAs) covering client data.',
         },
       },
       {
@@ -2219,7 +2210,7 @@ const pages = {
         props: {
           id: 'directors',
           eyebrow: 'Board of Directors',
-          titleMain: 'Company Directors',
+          titleMain: 'Company directors',
           titleSub: 'as registered with SECP',
           description: `${site.legalName} is registered with the Securities and Exchange Commission of Pakistan with the following directors.`,
           columns: 2,
@@ -2232,17 +2223,17 @@ const pages = {
         props: {
           id: 'business-activities',
           eyebrow: 'Registered Business Activities',
-          titleMain: 'What OraDigitals Is Registered To Do',
+          titleMain: 'What we are registered to do',
           titleSub: 'principal lines of business filed with SECP',
           description: 'A plain-language summary of the objects in our Memorandum of Association. The full registered wording follows below.',
           columns: 3,
           cards: [
-            { icon: 'code', badge: 'Clause (a)', title: 'Software Development & IT Consultancy', text: 'Consultancy in software development, IT consultancy and IT process development for domestic and international markets, with research and development in computer sciences.' },
-            { icon: 'layers', badge: 'Clause (a)', title: 'Project Management & System Design', text: 'Project management, IT requirements management, system analysis and design, and programming.' },
-            { icon: 'shield', badge: 'Clause (a)', title: 'Software Testing & Quality Assurance', text: 'Software testing and software quality assurance services.' },
-            { icon: 'globe', badge: 'Clause (a)', title: 'IT & Telecom Outsourcing', text: 'Outsourcing of IT and telecommunication services.' },
-            { icon: 'api', badge: 'Clause (b)', title: 'Hardware, Software & System Integration', text: 'Supplying and dealing in computers, accessories, software and hardware, system integration, data entry and computer bureau services, with related support.' },
-            { icon: 'database', badge: 'Clause (c)', title: 'Data Processing, Development Centres & Training', text: 'Running data processing, computer and software development centres, training in computer software and hardware, and buying, selling, importing and exporting software and hardware, subject to the relevant permissions.' },
+            { icon: 'code', badge: 'Clause (a)', title: 'Software development and IT consultancy', text: 'Consultancy in software development, IT consultancy and IT process development for domestic and international markets, with research and development in computer sciences.' },
+            { icon: 'layers', badge: 'Clause (a)', title: 'Project management and system design', text: 'Project management, IT requirements management, system analysis and design, and programming.' },
+            { icon: 'shield', badge: 'Clause (a)', title: 'Software testing and quality assurance', text: 'Software testing and software quality assurance services.' },
+            { icon: 'globe', badge: 'Clause (a)', title: 'IT and telecom outsourcing', text: 'Outsourcing of IT and telecommunication services.' },
+            { icon: 'api', badge: 'Clause (b)', title: 'Hardware, software and system integration', text: 'Supplying and dealing in computers, accessories, software and hardware, system integration, data entry and computer bureau services, with related support.' },
+            { icon: 'database', badge: 'Clause (c)', title: 'Data processing, development centres and training', text: 'Running data processing, computer and software development centres, training in computer software and hardware, and buying, selling, importing and exporting software and hardware, subject to the relevant permissions.' },
           ],
         },
       },
@@ -2251,7 +2242,7 @@ const pages = {
         props: {
           id: 'memorandum',
           eyebrow: 'Memorandum of Association',
-          titleMain: 'Principal Line of Business',
+          titleMain: 'Principal line of business',
           titleSub: 'registered wording',
           description: `Reproduced from the Memorandum of Association of ${site.legalName} as filed with SECP.`,
           items: registeredObjects.map((object) => ({ question: `Clause ${object.clause}: ${object.heading}`, answer: object.text })),
@@ -2260,16 +2251,16 @@ const pages = {
       {
         component: 'map',
         props: {
-          title: 'Registered Office',
+          title: 'Registered office',
           titleSub: 'our corporate address',
-          subtitle: 'Physical corporate location of ORADIGITALS (PRIVATE) LIMITED.',
+          subtitle: 'The registered address of ORADIGITALS (PRIVATE) LIMITED.',
         },
       },
       {
         component: 'cta',
         props: {
-          title: 'Request Corporate Documentation',
-          text: 'For vendor onboarding, compliance certificates, or tax exemption forms, contact our legal team.',
+          title: 'Request company documents',
+          text: 'For vendor onboarding or other documents we can share on request, email us.',
           actions: [{ label: `Email ${site.email}`, href: `mailto:${site.email}`, style: 'primary' }],
         },
       },
@@ -2280,7 +2271,7 @@ const pages = {
   contact: {
     title: 'Contact Us - OraDigitals',
     description:
-      'Get in touch with OraDigitals for enterprise Oracle ERP, custom ERP, FBR/ZATCA/FTA compliance, and API integrations.',
+      'Contact OraDigitals about Oracle ERP, custom ERP, FBR, ZATCA and UAE FTA e-invoicing, and system integrations.',
     sections: [
       {
         component: 'contact-form',
@@ -2317,19 +2308,16 @@ const pages = {
       {
         component: 'split',
         props: {
-          title: 'Direct Channels & Operational Hours',
-          titleSub: 'phone, email and working hours',
-          text: 'Connect with our team through the most convenient channel for you.',
+          title: 'Phone, email and hours',
+          titleSub: 'how to reach us',
           list: [
             `Office Location: ${site.address}, ${site.cityAddress}`,
             `Direct Phone: ${site.phone} / ${site.phone2}`,
             `General Inquiries: ${site.email}`,
             `Client Support Desk: ${site.supportEmail}`,
-            'Business Hours: Monday - Friday 9:00 AM - 6:00 PM (PKT / GST)',
+            'Business Hours: Monday - Friday 9:00 AM - 6:00 PM (PKT)',
             `SECP: ${site.secpNumber} | PSEB: ${site.psebNumber} | FBR: ${site.fbrNumber} | PRA: ${site.praNumber} | D-U-N-S: ${site.dunsNumber}`,
           ],
-          sideTitle: 'Fast Project Estimates',
-          sideText: 'Share your system architecture, user counts, and target go-live date in the contact form to receive an expedited technical proposal and budgetary estimate.',
         },
       },
       {
@@ -2339,7 +2327,7 @@ const pages = {
           titleMain: 'What happens next',
           titleSub: 'after you send the form',
           steps: [
-            { title: 'We reply', text: 'A solutions lead reads your request and replies within one working day, with any questions we have.' },
+            { title: 'We reply', text: 'Our team reads your request and replies within one working day, with any questions we have.' },
             { title: 'Free 30-minute call', text: 'We talk through your systems, goals and timeline, on a video call or at our office.' },
             { title: 'Written proposal', text: 'You receive a written scope, timeline and estimate, so you can decide with the full picture.' },
           ],
@@ -2391,10 +2379,10 @@ const pages = {
       {
         component: 'map',
         props: {
-          badge: 'Global Delivery & Local Presence',
+          badge: 'Our office',
           title: 'Visit our office',
           titleSub: 'meet the team in person',
-          subtitle: 'Conveniently located with dedicated consulting and development wings.',
+          subtitle: 'Our team works from one office in Okara.',
           cardTitle: 'OraDigitals (Private) Limited',
         },
       },
@@ -2475,7 +2463,7 @@ function titleCase(slug) {
 // Pages that are not in the menu, or whose menu entry reads poorly as a breadcrumb
 const pageLabels = {
   'customers/case-studies': 'Case Studies',
-  compliance: 'Compliance & Legal',
+  compliance: 'Compliance',
   contact: 'Contact Us',
   sitemap: 'Sitemap',
 }
