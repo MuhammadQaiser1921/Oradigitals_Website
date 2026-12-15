@@ -431,7 +431,7 @@ async function runTests() {
         const problems = [];
         for (const p of paths) {
           const body = await new Promise((done) => http.get(`http://localhost:${port}${p}`, (r) => { let b = ''; r.on('data', (c) => b += c); r.on('end', () => done(b)); }));
-          if (!body.includes('class="hero hero-dark page-hero') && !body.includes('class="hero page-hero page-hero-light') && !body.includes('class="page-header')) problems.push(`${p}: no page hero or page header`);
+          if (!body.includes('class="hero hero-dark page-hero') && !body.includes('class="page-header')) problems.push(`${p}: no page hero or page header`);
           if ((body.match(/<h1[\s>]/g) || []).length !== 1) problems.push(`${p}: not exactly one H1`);
         }
         if (problems.length || !paths.length) {
@@ -456,8 +456,8 @@ async function runTests() {
       res.on('end', () => {
         assert.ok(body.includes('Oracle ERP Implementation &amp; Cloud Consulting'), 'Missing English Oracle ERP title');
         assert.ok(body.includes('Oracle Financials Cloud'), 'Missing English Oracle ERP content');
-        assert.ok(body.includes('class="hero page-hero page-hero-light"'), 'Service page should open with its page hero');
-        assert.ok(!body.includes('<body class="has-hero">'), 'Light service hero: the header stays solid above it');
+        assert.ok(body.includes('class="hero hero-dark page-hero page-hero-work"'), 'Service page should open with its page hero');
+        assert.ok(body.includes('<body class="has-hero">'), 'Header should sit over the page hero');
         assert.strictEqual((body.match(/<h1[\s>]/g) || []).length, 1, 'Service page should have exactly one H1');
         assert.ok(/<h1 class="page-hero-title">\s*<span class="page-hero-title-main">Oracle ERP</.test(body), 'Page hero heading should be the page H1');
         assert.ok(body.includes('class="nav-link active">Services'), 'Services menu item should be highlighted on a service page');

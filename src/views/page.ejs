@@ -86,7 +86,7 @@
   <link rel="stylesheet" href="/public/express.css?v=<%= cssVersion %>" />
 </head>
 <%# Pages that open with the hero get a see-through header over it until the visitor scrolls %>
-<body class="<%= page.sections.some((section) => section.component === 'hero' || (section.component === 'page-hero' && section.props.theme !== 'light')) ? 'has-hero' : '' %>">
+<body class="<%= page.sections.some((section) => ['hero', 'page-hero', 'page-header'].includes(section.component)) ? 'has-hero' : '' %>">
   <header class="site-header">
     <div class="container nav-row">
       <a class="brand" href="/" aria-label="OraDigitals">

@@ -5,7 +5,7 @@
 <%# Links to other sites (map, SECP portal) open in a new tab %>
 <% const external = (href) => /^https?:/.test(href || '') ? ' target="_blank" rel="noopener noreferrer"' : '' %>
 <% const light = props.theme === 'light' %>
-<section class="hero <%= light ? 'page-hero page-hero-light' : 'hero-dark page-hero' %><%= { stacked: ' page-hero-stacked', story: ' page-hero-stacked page-hero-story', band: ' page-hero-band' }[props.layout] || '' %>">
+<section class="hero hero-dark page-hero<%= light ? ' page-hero-work' : '' %><%= { stacked: ' page-hero-stacked', story: ' page-hero-stacked page-hero-story', band: ' page-hero-band' }[props.layout] || '' %>">
   <div class="page-hero-grid">
     <div class="page-hero-content">
       <h1 class="page-hero-title">
