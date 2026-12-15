@@ -7143,3 +7143,12 @@ a.page-hero-panel:hover {
   .job-row-title { flex-basis: calc(100% - 50px); }
   .job-row-tags { order: 3; }
 }
+
+/* About and Career heroes: left-aligned text */
+.page-hero-story .page-hero-grid, .page-hero-band .page-hero-grid { justify-items: stretch; text-align: left; }
+.page-hero-story .page-hero-content, .page-hero-band .page-hero-content { align-items: flex-start; max-width: 760px; }
+.page-hero-story .page-hero-title, .page-hero-band .page-hero-title { align-items: flex-start; }
+.page-hero-story .page-hero-lead, .page-hero-story .page-hero-text,
+.page-hero-band .page-hero-lead, .page-hero-band .page-hero-text { margin-left: 0; margin-right: 0; }
+.page-hero-story .hero-actions, .page-hero-story .page-hero-facts,
+.page-hero-band .hero-actions, .page-hero-band .page-hero-facts { justify-content: flex-start; }
