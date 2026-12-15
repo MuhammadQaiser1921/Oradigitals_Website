@@ -127,6 +127,18 @@
       }
     }
 
+    // Fields that only apply to one choice (e.g. university for interns) show only when it is selected
+    form.querySelectorAll('[data-show-when]').forEach(function(label) {
+      var control = form.elements[label.getAttribute('data-show-when')];
+      if (!control) return;
+      var sync = function() {
+        label.hidden = control.value !== label.getAttribute('data-show-value');
+      };
+      control.addEventListener('change', sync);
+      form.addEventListener('reset', function() { setTimeout(sync, 0); });
+      sync();
+    });
+
     // Step-by-step forms: one fieldset at a time; "Next" checks only the fields in the current step
     var stepSets = form.querySelectorAll('[data-form-step]');
     var stepBar = form.querySelector('[data-form-steps]');

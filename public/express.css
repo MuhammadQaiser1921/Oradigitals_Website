@@ -6378,3 +6378,8 @@ a.page-hero-panel:hover {
 @media (max-width: 640px) {
   .credentials-list { grid-template-columns: 1fr 1fr; }
 }
+
+/* Fields shown only for one choice (e.g. intern details) */
+.api-form label[hidden] {
+  display: none;
+}

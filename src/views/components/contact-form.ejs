@@ -34,7 +34,7 @@
           const common = `id="${fieldId}" name="${field.name}" aria-describedby="${fieldId}-error"${field.required ? ' required' : ''}`
           const autocomplete = field.autocomplete || autofill[field.name]
         %>
-        <label for="<%= fieldId %>" class="<%= field.type === 'checkbox' ? 'form-check' : '' %><%= field.wide ? ' form-wide' : '' %>">
+        <label for="<%= fieldId %>" class="<%= field.type === 'checkbox' ? 'form-check' : '' %><%= field.wide ? ' form-wide' : '' %>"<% if (field.showWhen) { const k = Object.keys(field.showWhen)[0] %> data-show-when="<%= k %>" data-show-value="<%= field.showWhen[k] %>"<% } %>>
           <span><%= field.label %><%= field.required ? ' *' : '' %></span>
           <% if (field.type === 'checkbox') { %>
             <input type="checkbox" <%- common %> value="Yes" />
