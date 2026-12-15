@@ -281,8 +281,90 @@
         var i = Array.prototype.indexOf.call(parent.children, el);
         el.style.setProperty('--reveal-delay', (i % 4) * 80 + 'ms');
       }
+      // Section headings: each line of the heading slides up from behind a mask instead of fading
+      if (el.classList.contains('region-header')) {
+        el.querySelectorAll('.customer-heading > span').forEach(function(line, n) {
+          var inner = document.createElement('span');
+          inner.className = 'mr-inner';
+          inner.style.setProperty('--mr-delay', n * 110 + 'ms');
+          while (line.firstChild) inner.appendChild(line.firstChild);
+          line.appendChild(inner);
+        });
+        el.classList.add('mask-reveal');
+      }
       el.classList.add('reveal');
       io.observe(el);
+    });
+  }
+
+  // 8. Figures count up from zero when they first come into view ("10+" counts 0 → 10, then shows "+").
+  //    The real value is in the HTML, so screen readers, search engines and no-JS visitors see it unchanged.
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    var counters = document.querySelectorAll('.hero-stat-value, .stat-card h3');
+    var countIo = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (!entry.isIntersecting) return;
+        countIo.unobserve(entry.target);
+        var el = entry.target, text = el.getAttribute('data-count-text');
+        var m = text.match(/^(\D*)(\d+)(.*)$/);
+        var target = +m[2], start = null, duration = 1400;
+        var step = function(t) {
+          if (start === null) start = t;
+          var p = Math.min((t - start) / duration, 1);
+          var eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = m[1] + Math.round(target * eased) + (p === 1 ? m[3] : '');
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      });
+    }, { threshold: 0.6 });
+    counters.forEach(function(el) {
+      var text = el.textContent.trim();
+      if (!/^\D*\d+/.test(text)) return;
+      el.setAttribute('data-count-text', text);
+      el.setAttribute('aria-label', text);
+      countIo.observe(el);
+    });
+  }
+
+  // 9. "How we work": steps light up one after another as the visitor scrolls past them, and the line
+  //    between two steps fills in once the next one is reached. Scrolling back up dims them again.
+  document.querySelectorAll('.process-steps').forEach(function(list) {
+    var steps = list.children;
+    if (reduceMotion) {
+      Array.prototype.forEach.call(steps, function(s) { s.classList.add('is-active'); });
+      return;
+    }
+    list.classList.add('process-live');
+    var ticking = false;
+    var update = function() {
+      ticking = false;
+      var line = window.innerHeight * 0.72;
+      var rect = list.getBoundingClientRect();
+      var wide = steps.length > 1 && steps[1].getBoundingClientRect().top === steps[0].getBoundingClientRect().top;
+      Array.prototype.forEach.call(steps, function(s, i) {
+        // In a row, the steps share one top edge, so they switch on one by one across the scroll distance
+        var top = wide ? rect.top + i * (rect.height * 0.35) : s.getBoundingClientRect().top + 40;
+        s.classList.toggle('is-active', top < line);
+      });
+    };
+    var onScroll = function() { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
+  });
+
+  // 10. Main call-to-action buttons lean a little toward the mouse pointer (mouse and trackpad only)
+  if (!reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll('main .btn-primary:not([type="submit"]), .header-cta').forEach(function(btn) {
+      btn.classList.add('magnetic');
+      btn.addEventListener('mousemove', function(e) {
+        var r = btn.getBoundingClientRect();
+        var x = (e.clientX - r.left - r.width / 2) * 0.22;
+        var y = (e.clientY - r.top - r.height / 2) * 0.35;
+        btn.style.translate = x.toFixed(1) + 'px ' + y.toFixed(1) + 'px';
+      });
+      btn.addEventListener('mouseleave', function() { btn.style.translate = ''; });
     });
   }
 })();

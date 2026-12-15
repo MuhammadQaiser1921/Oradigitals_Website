@@ -5903,3 +5903,70 @@ a.page-hero-panel:hover {
   accent-color: #0f1c28;
 }
 .api-form button[type="submit"][hidden] { display: none; }
+
+/* Section headings: each line slides up from behind a mask (site.js wraps the text in .mr-inner) */
+.region-header.mask-reveal.reveal {
+  opacity: 1;
+  transform: none;
+}
+.mask-reveal .customer-heading > span {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.mask-reveal .mr-inner {
+  display: inline-block;
+  transform: translateY(110%);
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) var(--mr-delay, 0ms);
+}
+.mask-reveal.is-in .mr-inner {
+  transform: none;
+}
+.mask-reveal .customer-description {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.6s ease 0.25s, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+}
+.mask-reveal.is-in .customer-description {
+  opacity: 1;
+  transform: none;
+}
+
+/* Count-up figures keep their width steady while the digits change */
+.hero-stat-value,
+.stat-card h3 {
+  font-variant-numeric: tabular-nums;
+}
+
+/* How we work: steps start dimmed and light up as they are reached */
+.process-live .process-step {
+  transition: border-color 0.4s ease, box-shadow 0.4s ease;
+}
+.process-live .process-num {
+  background: #cbd5e1;
+  transition: background-color 0.4s ease, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.process-live .process-step:not(:last-child)::after {
+  opacity: 1;
+  background: linear-gradient(90deg, var(--accent, #f28c28) 50%, #e2e8f0 50%) right / 200% 100% no-repeat;
+  transition: background-position 0.5s ease;
+}
+.process-step.is-active {
+  border-color: rgba(242, 140, 40, 0.55);
+  box-shadow: 0 10px 28px rgba(15, 28, 40, 0.08);
+}
+.process-live .process-step.is-active .process-num {
+  background: var(--accent, #f28c28);
+  transform: scale(1.08);
+}
+.process-live .process-step.is-active:has(+ .is-active)::after {
+  background-position: left;
+}
+
+/* Magnetic buttons: the pull uses `translate`, so the press-in `transform` still works */
+.magnetic {
+  transition-property: background-color, border-color, color, opacity, transform, box-shadow, translate;
+  transition-duration: 0.2s, 0.2s, 0.2s, 0.2s, 0.15s, 0.2s, 0.35s;
+  transition-timing-function: ease, ease, ease, ease, cubic-bezier(0.22, 1, 0.36, 1), ease, cubic-bezier(0.22, 1, 0.36, 1);
+}
