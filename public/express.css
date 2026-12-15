@@ -5782,7 +5782,7 @@ a.page-hero-panel:hover {
 /* How we work: numbered steps joined by a line */
 .process-steps {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(var(--steps, 4), 1fr);
   gap: 1.5rem;
   margin: 2.5rem 0 0;
   padding: 0;
@@ -5828,7 +5828,9 @@ a.page-hero-panel:hover {
   line-height: 1.6;
 }
 @media (max-width: 960px) {
-  .process-steps { grid-template-columns: repeat(2, 1fr); }
+  .process-steps:not([style*="--steps: 3"]) { grid-template-columns: repeat(2, 1fr); }
+  .process-steps[style*="--steps: 3"] { grid-template-columns: 1fr; }
+  .process-steps[style*="--steps: 3"] .process-step::after { display: none; }
   .process-step:nth-child(2)::after { display: none; }
 }
 @media (max-width: 560px) {

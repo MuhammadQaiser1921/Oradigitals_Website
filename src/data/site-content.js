@@ -360,6 +360,25 @@ const products = [
       'Local folder directory structure mirroring',
       'Secure credential vaulting and detailed audit logging',
     ],
+    // Product page: what it does (cards), who it is for, questions
+    capabilities: [
+      { icon: 'speed', title: 'Scheduled downloads', text: 'Downloads run in the background on the schedule you set, using several threads so large batches finish sooner.' },
+      { icon: 'lock', title: 'Encrypted transfers', text: 'Files move over FTPS, so data is encrypted between the remote server and your network.' },
+      { icon: 'refresh', title: 'Polling and retries', text: 'Set how often each source is checked; failed transfers go into a retry queue instead of being lost.' },
+      { icon: 'folder', title: 'Folder mirroring', text: 'The remote folder structure is copied to your local folders, so files land exactly where your systems expect them.' },
+      { icon: 'shield', title: 'Stored credentials', text: 'Server logins are kept in a secure credential store rather than in plain configuration files.' },
+      { icon: 'document', title: 'Audit log', text: 'Every connection and file transfer is logged, so you can show what arrived and when.' },
+    ],
+    audience: [
+      { icon: 'building', title: 'Finance and operations teams', text: 'Teams that receive bank statements, reports or partner files on an FTPS server every day.' },
+      { icon: 'desktop', title: 'IT administrators', text: 'Admins who want a scheduled desktop client instead of scripts that are hard to monitor.' },
+      { icon: 'layers', title: 'ERP integrations', text: 'Businesses whose ERP imports files from a local folder that needs to be filled on time.' },
+    ],
+    faq: [
+      { question: 'Where does EastFTP run?', answer: 'EastFTP is a JavaFX desktop application installed on a computer or server in your network, on-premise or in your private cloud.' },
+      { question: 'Can we try it before buying?', answer: 'Yes. Request a demo and we will show EastFTP working with a setup like yours and discuss licensing.' },
+      { question: 'Can it be customised for our servers?', answer: 'Tell us about your servers, folders and schedule in the demo request, and we will confirm what fits as it is and what we would need to adjust.' },
+    ],
   },
   {
     slug: 'pimidrome',
@@ -372,6 +391,24 @@ const products = [
       'Configurable column mapping and validation logic',
       'Automated XML, CSV, and JSON data transformations',
       'Built-in error logging and recovery checkpoints',
+    ],
+    capabilities: [
+      { icon: 'database', title: 'Legacy extraction', text: 'Pulls structured data out of legacy flat files and databases, ready to move to a new platform.' },
+      { icon: 'layers', title: 'Column mapping', text: 'Map source columns to target fields in configuration, without writing a new script for every file.' },
+      { icon: 'shield', title: 'Validation rules', text: 'Check records against your rules during conversion, so bad data is caught before it reaches the new system.' },
+      { icon: 'file', title: 'XML, CSV and JSON', text: 'Convert between XML, CSV and JSON as part of the same migration run.' },
+      { icon: 'sync', title: 'Scheduled batches', text: 'Run recurring conversions on a schedule, not just a one-off migration.' },
+      { icon: 'document', title: 'Error log and checkpoints', text: 'Errors are logged and checkpoints let a stopped run continue from where it stopped instead of starting again.' },
+    ],
+    audience: [
+      { icon: 'refresh', title: 'System replacements', text: 'Companies moving from an old system to a new ERP that need their history carried over cleanly.' },
+      { icon: 'api', title: 'Recurring data feeds', text: 'Teams that receive files from partners in one format and need them in another, every day or week.' },
+      { icon: 'users', title: 'IT and data teams', text: 'Teams that want mapping and validation in configuration rather than one-off scripts.' },
+    ],
+    faq: [
+      { question: 'Is Pimidrome only for one-off migrations?', answer: 'No. It handles one-off migrations and recurring scheduled conversions, such as a daily partner file in a different format.' },
+      { question: 'Can we try it before buying?', answer: 'Yes. Request a demo with a sample of your data format, and we will show the mapping and validation working on it.' },
+      { question: 'Where does Pimidrome run?', answer: 'It is deployed on-premise or in your private cloud, so your data stays in your environment.' },
     ],
   },
 ]
@@ -396,15 +433,44 @@ function productPage(product) {
     image: shareImage(`product-${product.slug}`),
     sections: [
       {
+        component: 'cards',
+        props: {
+          id: 'capabilities',
+          titleMain: `What ${product.name} does`,
+          titleSub: 'features built for daily operations',
+          description: product.text,
+          columns: 3,
+          cards: product.capabilities,
+        },
+      },
+      {
+        component: 'cards',
+        props: {
+          id: 'who-its-for',
+          titleMain: 'Who it is for',
+          titleSub: `teams that use ${product.name}`,
+          columns: 3,
+          cards: product.audience,
+        },
+      },
+      {
         component: 'split',
         props: {
-          badge: 'Key Capabilities',
-          title: `What ${product.name} Does`,
-          titleSub: 'features built for daily operations',
-          text: product.text,
+          title: 'Deployment and licensing',
+          titleSub: 'on-premise or private cloud',
+          text: 'Available for on-premise and private cloud deployment. Request a demo to see it with a setup like yours and to discuss licensing for your environment.',
+          actions: [{ ...demo, style: 'primary' }],
+          actionsAfterText: true,
           list: product.features,
-          sideTitle: 'Deployment & Licensing',
-          sideText: 'Available for enterprise on-premise and private cloud deployment. Contact our team to request a demo or discuss licensing for your environment.',
+        },
+      },
+      {
+        component: 'faq',
+        props: {
+          id: 'product-faq',
+          titleMain: 'Questions about ' + product.name,
+          titleSub: 'before you request a demo',
+          items: product.faq,
         },
       },
       {
@@ -615,6 +681,57 @@ function sitemapCards() {
   ]
 }
 
+// "How we work" steps and "Ways to work with us" cards: on Home and the Services overview
+const howWeWorkSection = {
+    component: 'process',
+    props: {
+      id: 'how-we-work',
+      eyebrow: 'How We Work',
+      titleMain: 'From first call to go-live',
+      titleSub: 'four clear steps',
+      steps: [
+        { title: 'Discover', text: 'A free call to understand your systems, users and goals, followed by a written scope and estimate.' },
+        { title: 'Design', text: 'We map your processes, data and integrations, and agree the plan and milestones with your team.' },
+        { title: 'Build', text: 'Configuration and development in short cycles, with demos and testing on your own data.' },
+        { title: 'Go-live & Support', text: 'Data migration, user training and launch, then ongoing support and improvements.' },
+      ],
+    },
+  }
+
+const engagementModelsSection = {
+    component: 'cards',
+    props: {
+      id: 'engagement-models',
+      eyebrow: 'Work With Us',
+      titleMain: 'Ways to work with us',
+      titleSub: 'choose what fits your project',
+      columns: 3,
+      cards: [
+        {
+          icon: 'layers',
+          title: 'Fixed-Scope Project',
+          text: 'A defined deliverable, such as an ERP rollout, an e-invoicing integration or a custom app, with an agreed scope, timeline and price.',
+          list: ['Written scope and milestones', 'Fixed price or phased payments', 'Handover and documentation'],
+          link: { href: '/contact#send-message', label: 'Discuss this model' },
+        },
+        {
+          icon: 'code',
+          title: 'Dedicated Team',
+          text: 'Oracle, APEX or Node.js engineers who work as part of your team, on your priorities, for as long as you need them.',
+          list: ['Monthly engagement', 'Your tools and processes', 'Scale up or down'],
+          link: { href: '/contact#send-message', label: 'Discuss this model' },
+        },
+        {
+          icon: 'refresh',
+          title: 'Support & Maintenance',
+          text: 'Ongoing support for systems already live: fixes, patches, small changes and help for your users.',
+          list: ['Monthly support hours', 'Agreed response times', 'Upgrades and improvements'],
+          link: { href: '/contact#send-message', label: 'Discuss this model' },
+        },
+      ],
+    },
+  }
+
 const pages = {
   '': {
     title: 'OraDigitals - Enterprise Oracle ERP, Compliance & Integrations',
@@ -803,21 +920,7 @@ const pages = {
           items: caseStudyShowcase(['treet-corporation', 'prepsaas', 'investmenter-dubai']),
         },
       },
-      {
-        component: 'process',
-        props: {
-          id: 'how-we-work',
-          eyebrow: 'How We Work',
-          titleMain: 'From first call to go-live',
-          titleSub: 'four clear steps',
-          steps: [
-            { title: 'Discover', text: 'A free call to understand your systems, users and goals, followed by a written scope and estimate.' },
-            { title: 'Design', text: 'We map your processes, data and integrations, and agree the plan and milestones with your team.' },
-            { title: 'Build', text: 'Configuration and development in short cycles, with demos and testing on your own data.' },
-            { title: 'Go-live & Support', text: 'Data migration, user training and launch, then ongoing support and improvements.' },
-          ],
-        },
-      },
+      howWeWorkSection,
       {
         component: 'tech-stack',
         props: {
@@ -869,39 +972,7 @@ const pages = {
           ],
         },
       },
-      {
-        component: 'cards',
-        props: {
-          id: 'engagement-models',
-          eyebrow: 'Work With Us',
-          titleMain: 'Ways to work with us',
-          titleSub: 'choose what fits your project',
-          columns: 3,
-          cards: [
-            {
-              icon: 'layers',
-              title: 'Fixed-Scope Project',
-              text: 'A defined deliverable, such as an ERP rollout, an e-invoicing integration or a custom app, with an agreed scope, timeline and price.',
-              list: ['Written scope and milestones', 'Fixed price or phased payments', 'Handover and documentation'],
-              link: { href: '/contact#send-message', label: 'Discuss this model' },
-            },
-            {
-              icon: 'code',
-              title: 'Dedicated Team',
-              text: 'Oracle, APEX or Node.js engineers who work as part of your team, on your priorities, for as long as you need them.',
-              list: ['Monthly engagement', 'Your tools and processes', 'Scale up or down'],
-              link: { href: '/contact#send-message', label: 'Discuss this model' },
-            },
-            {
-              icon: 'refresh',
-              title: 'Support & Maintenance',
-              text: 'Ongoing support for systems already live: fixes, patches, small changes and help for your users.',
-              list: ['Monthly support hours', 'Agreed response times', 'Upgrades and improvements'],
-              link: { href: '/contact#send-message', label: 'Discuss this model' },
-            },
-          ],
-        },
-      },
+      engagementModelsSection,
       {
         component: 'reviews',
         props: {
@@ -1718,14 +1789,8 @@ const pages = {
           ],
         },
       },
-      {
-        component: 'map',
-        props: {
-          badge: 'Visit Us',
-          title: 'Consult Our Engineering Team',
-          subtitle: 'Stop by our office or arrange a virtual consultation.',
-        },
-      },
+      howWeWorkSection,
+      engagementModelsSection,
       {
         component: 'cta',
         props: {
@@ -2213,6 +2278,62 @@ const pages = {
             { name: 'phone', label: 'Phone / WhatsApp Number', type: 'tel', required: true, step: 3 },
           ],
           submitLabel: 'Send Inquiry to OraDigitals',
+        },
+      },
+      {
+        component: 'process',
+        props: {
+          id: 'what-happens-next',
+          titleMain: 'What happens next',
+          titleSub: 'after you send the form',
+          steps: [
+            { title: 'We reply', text: 'A solutions lead reads your request and replies within one working day, with any questions we have.' },
+            { title: 'Free 30-minute call', text: 'We talk through your systems, goals and timeline, on a video call or at our office.' },
+            { title: 'Written proposal', text: 'You receive a written scope, timeline and estimate, so you can decide with the full picture.' },
+          ],
+        },
+      },
+      {
+        component: 'cards',
+        props: {
+          id: 'talk-directly',
+          titleMain: 'Prefer to talk directly?',
+          titleSub: 'reach the team without the form',
+          columns: 3,
+          cards: [
+            {
+              icon: 'phone',
+              title: 'WhatsApp',
+              text: `Message us on WhatsApp at ${site.phone} for a quick question or to arrange a call.`,
+              link: { href: `https://wa.me/${site.phoneRaw.replace(/\D/g, '')}`, label: 'Chat on WhatsApp' },
+            },
+            {
+              icon: 'mail',
+              title: 'Email',
+              text: `Send your requirements or documents to ${site.email}. Existing clients can write to ${site.supportEmail}.`,
+              link: { href: `mailto:${site.email}`, label: 'Send an email' },
+            },
+            {
+              icon: 'phone',
+              title: 'Phone',
+              text: `Call ${site.phone} or ${site.phone2}, Monday to Friday, 9:00 AM to 6:00 PM (PKT).`,
+              link: { href: `tel:${site.phoneRaw}`, label: 'Call us' },
+            },
+          ],
+        },
+      },
+      {
+        component: 'faq',
+        props: {
+          id: 'contact-faq',
+          titleMain: 'Before you get in touch',
+          titleSub: 'common questions',
+          items: [
+            { question: 'Will you sign an NDA before we share details?', answer: 'Yes. Tick the NDA box in the form, or mention it in your message, and we will send or sign an NDA before you share anything confidential.' },
+            { question: 'What should I include in my message?', answer: 'The systems you use today, what you want to change or connect, roughly how many users, and your target date. A short description is enough to start; we will ask for the rest on the call.' },
+            { question: 'Do you work with clients outside Pakistan?', answer: 'Yes. We work with clients in Pakistan, Saudi Arabia and the UAE, mostly over video calls, at times that suit your working hours.' },
+            { question: 'Is the first consultation really free?', answer: 'Yes. The first call and the written proposal are free, and there is no obligation to go ahead.' },
+          ],
         },
       },
       {
