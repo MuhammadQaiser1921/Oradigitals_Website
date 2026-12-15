@@ -732,6 +732,27 @@ const engagementModelsSection = {
     },
   }
 
+// Life at OraDigitals photos: on About and Career
+const lifeGallerySection = {
+    component: 'gallery',
+    props: {
+      id: 'life',
+      eyebrow: 'Life at OraDigitals',
+      titleMain: 'Life at OraDigitals',
+      titleSub: 'how we work, learn and celebrate together',
+      image: '/public/images/life-independence-day.jpg',
+      imageAlt: 'The OraDigitals team celebrating Independence Day at the office',
+      // Four cards, two per row
+      columns: 2,
+      items: [
+        { category: 'Workplace', title: 'Our Office', text: 'One open office where consultants and developers work side by side.', image: '/public/images/about-team-office.jpg', imageAlt: 'The OraDigitals team at work in the Okara office' },
+        { category: 'Knowledge Sharing', title: 'Learning Together', text: 'Developers share new tools and techniques with the rest of the team.', image: '/public/images/life-knowledge-sharing.jpg', imageAlt: 'OraDigitals engineers discussing work around the office table' },
+        { category: 'Team Bonding', title: 'Team Dinners', text: 'Regular team dinners to celebrate project milestones together.', image: '/public/images/life-team-dinner.jpg', imageAlt: 'The OraDigitals team at a team dinner' },
+        { category: 'Team Bonding', title: 'Team Trips', text: 'Trips away from the office, with time to unwind together as a team.', image: '/public/images/life-team-trip.jpg', imageAlt: 'The OraDigitals team on a team trip' },
+      ],
+    },
+  }
+
 const pages = {
   '': {
     title: 'OraDigitals - Enterprise Oracle ERP, Compliance & Integrations',
@@ -1844,6 +1865,36 @@ const pages = {
         },
       },
       {
+        component: 'cards',
+        props: {
+          id: 'values',
+          titleMain: 'What we stand for',
+          titleSub: 'how we treat every project',
+          columns: 4,
+          cards: [
+            { icon: 'users', title: 'One team, start to finish', text: 'The people who scope your project are the ones who build and support it, so nothing is lost in handovers.' },
+            { icon: 'document', title: 'Clear scope, no surprises', text: 'You get a written scope, timeline and estimate before work starts, and we tell you early if anything changes.' },
+            { icon: 'shield', title: 'Built to be supported', text: 'Documented, tested work that your team, or ours, can keep running and improve after go-live.' },
+            { icon: 'globe', title: 'Local team, regional reach', text: 'An office in Okara and clients in Pakistan, Saudi Arabia and the UAE, worked with mostly remotely.' },
+          ],
+        },
+      },
+      {
+        component: 'credentials',
+        props: {
+          id: 'registrations',
+          titleMain: 'Registered and verified',
+          titleSub: 'a company you can check',
+          items: [
+            { icon: 'building', name: 'SECP', what: 'Company registration', number: site.secpNumber },
+            { icon: 'code', name: 'PSEB', what: 'Software export registration', number: site.psebNumber },
+            { icon: 'tax', name: 'FBR', what: 'National Tax Number', number: site.fbrNumber },
+            { icon: 'document', name: 'PRA', what: 'Punjab Revenue Authority', number: site.praNumber },
+            { icon: 'globe', name: 'D-U-N-S', what: 'Dun & Bradstreet number', number: site.dunsNumber },
+          ],
+        },
+      },
+      {
         component: 'leader-profile',
         props: {
           eyebrow: 'Leadership',
@@ -1860,25 +1911,7 @@ const pages = {
           members: teamMembers,
         },
       },
-      {
-        component: 'gallery',
-        props: {
-          id: 'life',
-          eyebrow: 'Life at OraDigitals',
-          titleMain: 'Life at OraDigitals',
-          titleSub: 'how we work, learn and celebrate together',
-          image: '/public/images/life-independence-day.jpg',
-          imageAlt: 'The OraDigitals team celebrating Independence Day at the office',
-          // Four cards, two per row
-          columns: 2,
-          items: [
-            { category: 'Workplace', title: 'Our Office', text: 'One open office where consultants and developers work side by side.', image: '/public/images/about-team-office.jpg', imageAlt: 'The OraDigitals team at work in the Okara office' },
-            { category: 'Knowledge Sharing', title: 'Learning Together', text: 'Developers share new tools and techniques with the rest of the team.', image: '/public/images/life-knowledge-sharing.jpg', imageAlt: 'OraDigitals engineers discussing work around the office table' },
-            { category: 'Team Bonding', title: 'Team Dinners', text: 'Regular team dinners to celebrate project milestones together.', image: '/public/images/life-team-dinner.jpg', imageAlt: 'The OraDigitals team at a team dinner' },
-            { category: 'Team Bonding', title: 'Team Trips', text: 'Trips away from the office, with time to unwind together as a team.', image: '/public/images/life-team-trip.jpg', imageAlt: 'The OraDigitals team on a team trip' },
-          ],
-        },
-      },
+      lifeGallerySection,
       {
         component: 'map',
         props: {
@@ -1979,6 +2012,35 @@ const pages = {
           ],
         },
       },
+      {
+        component: 'cards',
+        props: {
+          id: 'why-join',
+          titleMain: 'Why work with us',
+          titleSub: 'what you get from a role here',
+          columns: 3,
+          cards: [
+            { icon: 'oracle', title: 'Real enterprise projects', text: 'Oracle ERP, tax e-invoicing and integration work for manufacturers, retailers and finance companies.' },
+            { icon: 'users', title: 'Learn from the team', text: 'Work next to experienced Oracle and integration developers who review your work and share what they know.' },
+            { icon: 'rocket', title: 'Room to grow', text: 'Take on more responsibility as you are ready for it, from your first tasks to owning parts of a project.' },
+          ],
+        },
+      },
+      {
+        component: 'process',
+        props: {
+          id: 'hiring-process',
+          titleMain: 'How hiring works',
+          titleSub: 'from application to offer',
+          steps: [
+            { title: 'Apply', text: 'Send the form below with a link to your GitHub or portfolio. We read every application.' },
+            { title: 'Interview', text: 'A conversation about your experience, what you want to learn and the role.' },
+            { title: 'Technical task', text: 'A short practical task or discussion, related to the work you would do.' },
+            { title: 'Offer', text: 'If it is a fit on both sides, we send an offer and agree a start date.' },
+          ],
+        },
+      },
+      lifeGallerySection,
       {
         component: 'contact-form',
         props: {

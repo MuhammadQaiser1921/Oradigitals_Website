@@ -6198,3 +6198,183 @@ a.page-hero-panel:hover {
   .api-form-compact { grid-template-columns: 1fr; }
   .api-form-compact > .form-check { padding-bottom: 0; }
 }
+
+/* Case study: challenge, solution and results at a glance */
+.cs-glance {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1.25rem;
+  margin: 2.5rem 0 3rem;
+}
+.cs-glance-block {
+  padding: 1.5rem;
+  background: #fff;
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 16px;
+}
+.cs-glance-block p {
+  margin: 0.75rem 0 0;
+  line-height: 1.65;
+  color: var(--text-body, #334155);
+}
+.cs-glance-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+.cs-glance-label span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: #0f1c28;
+  color: #fff;
+  font-size: 0.8rem;
+  letter-spacing: 0;
+}
+.cs-glance-results {
+  background: #0f1c28;
+  border-color: #0f1c28;
+  color: #fff;
+}
+.cs-glance-results .cs-glance-label {
+  color: #f6b26b;
+}
+.cs-glance-results .cs-glance-label span {
+  background: var(--accent, #f28c28);
+  color: #10202e;
+}
+.cs-glance-results ul {
+  display: grid;
+  gap: 0.9rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.cs-glance-results li {
+  display: flex;
+  flex-direction: column;
+}
+.cs-glance-results strong {
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+.cs-glance-results li span {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.9rem;
+}
+@media (max-width: 900px) {
+  .cs-glance { grid-template-columns: 1fr; }
+}
+
+/* Case study: next case study link */
+.cs-next {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 3rem 0 0;
+  padding: 1.75rem 5rem 1.75rem 1.75rem;
+  border-radius: 16px;
+  background: linear-gradient(100deg, #0f1c28 0%, #1d3a52 100%);
+  color: #fff;
+  text-decoration: none;
+}
+.cs-next-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #f6b26b;
+}
+.cs-next-client {
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+.cs-next-title {
+  color: rgba(255, 255, 255, 0.78);
+}
+.cs-next-arrow {
+  position: absolute;
+  right: 1.75rem;
+  top: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  margin-top: -1.5rem;
+  border-radius: 50%;
+  background: var(--accent, #f28c28);
+  color: #10202e;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cs-next:hover .cs-next-arrow {
+  transform: translateX(6px);
+}
+.cs-next-svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* About: company registrations */
+.credentials-list {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1rem;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.credential {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1.25rem;
+  background: #fff;
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 16px;
+}
+.credential-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  margin-bottom: 0.5rem;
+  border-radius: 10px;
+  background: var(--surface-soft, #f1f5f9);
+  color: var(--primary);
+}
+.credential-svg {
+  width: 18px;
+  height: 18px;
+}
+.credential-name {
+  font-size: 1.1rem;
+  color: var(--text);
+}
+.credential-what {
+  font-size: 0.85rem;
+  color: var(--text-muted, #475569);
+}
+.credential-number {
+  margin-top: 0.4rem;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #1d3a52;
+}
+@media (max-width: 1000px) {
+  .credentials-list { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 640px) {
+  .credentials-list { grid-template-columns: 1fr 1fr; }
+}

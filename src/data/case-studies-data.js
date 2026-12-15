@@ -627,7 +627,10 @@ function generateCaseStudyPage(rawSlug) {
   const url = `${SITE_URL}/customers/case-studies/${cs.slug}`;
   const image = shareImage(`case-study-${cs.slug}`) || '/public/images/share/oradigitals.png';
 
-  const otherStudies = getAllCaseStudies().filter((s) => s.slug !== cs.slug);
+  const all = getAllCaseStudies();
+  const otherStudies = all.filter((s) => s.slug !== cs.slug);
+  // The one after this in the list (the first after the last), linked at the end of the page
+  const nextStudy = all[(all.findIndex((s) => s.slug === cs.slug) + 1) % all.length];
 
   return {
     title: `${cs.seoTitle || cs.client} - OraDigitals`,
@@ -659,6 +662,7 @@ function generateCaseStudyPage(rawSlug) {
         props: {
           caseStudy: cs,
           otherStudies,
+          nextStudy,
           // The hero above shows the client, category, title and subtitle
           hasHero: true,
         },
@@ -670,7 +674,7 @@ function generateCaseStudyPage(rawSlug) {
           text: 'Tell us about your systems, and our Oracle and integration team will suggest how to approach it.',
           actions: [
             {
-              label: 'Book a Consultation',
+              label: 'Discuss a Similar Project',
               href: '/contact',
               style: 'primary',
             },

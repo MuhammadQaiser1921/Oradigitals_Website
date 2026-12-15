@@ -1,6 +1,8 @@
 <%
   const cs = props.caseStudy || {};
   const otherStudies = props.otherStudies || [];
+  const nextStudy = props.nextStudy && props.nextStudy.slug !== cs.slug ? props.nextStudy : null;
+  const results = cs.metrics || cs.highlights || [];
 %>
 
 <section class="section case-study-single-section">
@@ -58,6 +60,30 @@
         <% } %>
       </div>
     </header>
+
+    <%# At a glance: challenge, solution and results side by side, before the full write-up %>
+    <% if (cs.challenge && (cs.solutionSummary || cs.summary)) { %>
+      <div class="cs-glance" aria-label="Project at a glance">
+        <div class="cs-glance-block">
+          <span class="cs-glance-label"><span aria-hidden="true">01</span> Challenge</span>
+          <p><%= cs.challenge %></p>
+        </div>
+        <div class="cs-glance-block">
+          <span class="cs-glance-label"><span aria-hidden="true">02</span> Solution</span>
+          <p><%= cs.solutionSummary || cs.summary %></p>
+        </div>
+        <% if (results.length) { %>
+          <div class="cs-glance-block cs-glance-results">
+            <span class="cs-glance-label"><span aria-hidden="true">03</span> Results</span>
+            <ul>
+              <% results.slice(0, 3).forEach((r) => { %>
+                <li><strong><%= r.value %></strong><span><%= r.label %></span></li>
+              <% }) %>
+            </ul>
+          </div>
+        <% } %>
+      </div>
+    <% } %>
 
     <!-- Clean Editorial Article Content -->
     <% if (cs.contentHtml) { %>
@@ -118,6 +144,15 @@
       </div>
     <% } %>
 
+    <% if (nextStudy) { %>
+      <a class="cs-next" href="/customers/case-studies/<%= nextStudy.slug %>">
+        <span class="cs-next-label">Next case study</span>
+        <span class="cs-next-client"><%= nextStudy.client %></span>
+        <span class="cs-next-title"><%= nextStudy.title %></span>
+        <span class="cs-next-arrow" aria-hidden="true"><%- include('../partials/svg-icon', { iconName: 'arrow-right', iconClass: 'cs-next-svg' }) %></span>
+      </a>
+    <% } %>
+
     <!-- Explore More Case Studies -->
     <% if (Array.isArray(otherStudies) && otherStudies.length) { %>
       <div class="cs-single-other-section">
@@ -132,7 +167,7 @@
         </div>
 
         <div class="cs-other-grid">
-          <% otherStudies.slice(0, 2).forEach((item) => { %>
+          <% otherStudies.filter((s) => !nextStudy || s.slug !== nextStudy.slug).slice(0, 2).forEach((item) => { %>
             <a href="/customers/case-studies/<%= item.slug %>" class="cs-other-card">
               <div class="cs-other-top">
                 <span class="cs-other-client"><%= item.client %></span>
