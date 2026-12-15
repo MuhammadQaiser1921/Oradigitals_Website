@@ -128,7 +128,7 @@ async function main() {
   const shares = [
     {
       name: 'oradigitals',
-      title: 'Oracle ERP, apps and integrations for growing businesses',
+      title: 'Your ERP, tax authority, bank and couriers, working as one system',
       text: 'Built, connected and supported by one team · Oracle Fusion & EBS · FBR, ZATCA & UAE FTA e-invoicing',
     },
     ...getAllCaseStudies().map((cs) => ({ name: `case-study-${cs.slug}`, eyebrow: 'Case Study', title: cs.client, text: cs.title })),

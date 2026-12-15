@@ -1,6 +1,6 @@
 # To-Do — OraDigitals website
 
-Full review of all 31 pages on 28 Oct 2026; all development items that didn't need your input were done on 29 Oct 2026 (see *Done* at the end). **Checked again 2 Dec 2026:** all 36 pages load, there are no broken links or missing anchors, nothing overflows on phones (390 px), and all 94 automated checks pass. **Security and UI/UX check 4 Dec 2026:** no vulnerable packages, security headers set, private files not reachable, form limits and rate limiting work (see *Done*). What remains is listed below.
+Full review of all 31 pages on 28 Oct 2026; all development items that didn't need your input were done on 29 Oct 2026 (see *Done* at the end). **Checked again 2 Dec 2026:** all 36 pages load, there are no broken links or missing anchors, nothing overflows on phones (390 px), and all 94 automated checks pass. **Security and UI/UX check 4 Dec 2026:** no vulnerable packages, security headers set, private files not reachable, form limits and rate limiting work (see *Done*). **Checked again 15 Dec 2026:** all 100 automated checks pass, nothing overflows on phones, and Lighthouse scores 99–100 for speed and 100 for accessibility, best practices and SEO on Home, Contact, Services and Customers. What remains is listed below.
 
 **[You]** = needs your answer, a decision or material (photos, text). **[Dev]** = development work that can be done as soon as you say go.
 For content questions, write the answer under the item (*"Keep"*, *"Remove"*, *"Change to: …"*).
@@ -29,7 +29,7 @@ For content questions, write the answer under the item (*"Keep"*, *"Remove"*, *"
 - [x] **Team size / experience** — "decades of combined experience" was only in the About page's How We Work section, removed 11 Dec.
 - [ ] **[You] Inner page heroes** (new, 5 Nov) — every inner page now opens with its own hero: heading, short lead, two buttons, three facts and a picture (info cards, photos or client logos). All the text is in `src/data/page-heroes.js`, one block per page; case study heroes are built from the case study record. Please read them through, especially the facts: **8** customers (Customers page, with D-Translation added 24 Nov), **PSEB registered exporter** (Compliance), **Okara, hybrid roles** (Career), and "clients in Pakistan, Saudi Arabia and the UAE" (About).
 - [ ] **[You] Home hero figures** (new, 4 Nov) — the Home hero now shows a row of figures: **10+** team members (the Team page lists 11 people), **9** enterprise services (confirmed 5 Nov), **3** countries served (Pakistan, UAE, Saudi Arabia), **5+** years in business (founded 2021 per the About page). Confirm or send the real numbers (e.g. projects delivered, clients served); they are in `src/data/site-content.js` under the home hero's `stats`.
-- [ ] **[You] Home "Who We Are" section** (new, 4 Nov) — under the hero, in the same style as the other sections: "We turn complex business operations / into simple, connected systems", then "From Oracle ERP and tax e-invoicing to bank, courier and e-commerce integrations, one team in Okara builds, connects and supports the systems your business runs on.", with the team photo and a "More About OraDigitals" button. Change the wording if you like (`src/data/site-content.js`, the home page section with `id: 'who-we-are'`).
+- [ ] **[You] Home wording (rewritten 15 Dec)** — the Home page copy was edited section by section: headline "Your ERP, tax authority, bank and couriers, working as one system", one supporting line under it, "One team for the systems / your business runs on" (Who We Are), "What we do / nine services, one team", "Case studies / what we built, and what changed". Read it through and say if anything doesn't sound like you. The same review can be done for the other pages, one at a time.
 - [ ] **[You] Departments** — "product engineering division", "legal team" — do these exist?
 - [ ] **[You] Reach** — "tailored for multinational corporations", "automate enterprise systems globally" — accurate?
 - [ ] **[You] Memorandum of Association** — the pasted SECP text repeated clause (c) under (a); the Compliance page shows it once. Check against the original.
@@ -60,13 +60,12 @@ For content questions, write the answer under the item (*"Keep"*, *"Remove"*, *"
 - [ ] **[You] Courier** — FedEx and Aramex built? (other pages list only TCS, DHL, Leopard, Trax)
 - [ ] **[You] Oracle APEX** — "20x faster" — compared to what?
 - [ ] **[You] System Upgrade & Migration (new, 29 Oct)** — review the new page (`/services/system-upgrade-migration`): is the scope right (Oracle EBS upgrades to 12.2, database upgrades e.g. 11g/12c → 19c, patching, EBS → Fusion Cloud, legacy data migration, server / cloud moves)? Is the 5-step approach and the FAQ answers (rehearsal on a copy, rollback plan, cut-over window) how you actually work? Can Pimidrome be mentioned as your migration tool? Named "Upgrade" rather than "Updation" for Gulf clients — say if you prefer another name.
-- [ ] **[You] Services page has an office map** ("Visit Us — Consult Our Engineering Team") in the middle of the service catalogue. Remove it? The map is already on About, Contact and Compliance.
 
 ### Integration map logos (Home)
 
 ### Software screenshots (Home)
 - [ ] **[You] Treet data in the screenshots** (2 Dec) — the OMS dashboard (Home hero and Treet case study) shows real order numbers, courier tracking numbers and FBR invoice numbers; the dispatch note (Treet case study) shows Treet product names, SKUs and a dispatch number. Confirm Treet is happy for these to be public, or send blurred versions.
-- [ ] **[You] Screenshots for the Home hero** (2 Dec) — the Home hero shows screens of software we built, as on PixelPK: one row of window frames under the buttons, drifting slowly sideways, each with its title and client and a link to the case study or product. **3 of 8 frames have a screenshot now** (Vacuum Forming Quality Prediction and the Treet OMS dashboard, 2 Dec; the PrepSaas dashboard, 11 Dec), so **the row now shows on the live site** with those three. More screenshots make it fuller. Your local preview shows a marked placeholder in the others. Send one screenshot per frame (a full-screen capture of the main screen, about 1600 × 1000 px or larger, PNG; blur or use test data for customer names, phone numbers and amounts):
+- [ ] **[You] Screenshots for the Home hero** (2 Dec) — the Home hero shows screens of software we built, as on PixelPK: one row of window frames under the buttons, drifting slowly sideways, each with its title and client and a link to the case study or product. **3 of 8 frames have a screenshot now** (Vacuum Forming Quality Prediction and the Treet OMS dashboard, 2 Dec; the PrepSaas dashboard, 11 Dec), so **the row now shows on the live site** with those three. More screenshots make it fuller. Frames without a screenshot are now left out everywhere, locally too (15 Dec). Send one screenshot per frame (a full-screen capture of the main screen, about 1600 × 1000 px or larger, PNG; blur or use test data for customer names, phone numbers and amounts):
   1. ~~Treet Order Management System: the order dashboard~~ (done 2 Dec)
   2. Treet Daraz orders in the OMS
   3. Primmeshiper: the order / courier booking screen
@@ -78,7 +77,16 @@ For content questions, write the answer under the item (*"Keep"*, *"Remove"*, *"
 
 ### Products
 - [ ] **[You] EastFTP and Pimidrome** — both shipped and licensable today, with every listed feature implemented?
-- [ ] **[You] Product pages are thin** — they repeat the catalogue text. Send screenshots, system requirements or use cases to fill them out.
+- [ ] **[You] Product pages (filled out 15 Dec)** — each now has six feature cards, "Who it is for", deployment and licensing, and three FAQ questions, all written from the existing feature lists. Check the wording, and send screenshots and system requirements to complete them.
+
+### New sections to check (15 Dec)
+- [ ] **[You] Contact page promises** — "What happens next" says we reply within one working day, then a **free 30-minute call**, then a **free written proposal** (scope, timeline, estimate); the FAQ says we **sign an NDA on request**. Confirm all three are true.
+- [ ] **[You] Contact form budget ranges** — Under $5,000 / $5,000–15,000 / $15,000–50,000 / Over $50,000 / Not sure yet. Change them to fit the projects you take.
+- [ ] **[You] How we work and Ways to work with us** (Home and Services) — Discover → Design → Build → Go-live & Support; Fixed-Scope Project, Dedicated Team, Support & Maintenance (monthly support hours, agreed response times). Do you offer all three models?
+- [ ] **[You] Technology stack** (Home) — lists Oracle EBS, Fusion, APEX, OIC, Database, OCI; Node.js, Java & Spring Boot, Boomi, PostgreSQL, Redis, Nginx; Flutter, JavaFX, Shopify, WordPress, WooCommerce; Power BI, Python, AWS, Docker. Remove anything you don't want to be asked about.
+- [ ] **[You] About: values and registrations** — the four values ("One team, start to finish", "Clear scope, no surprises", "Built to be supported", "Local team, regional reach") and the labels on the registration tiles (PSEB "Software export registration", FBR "National Tax Number").
+- [ ] **[You] Career: hiring steps** — Apply → Interview → Technical task → Offer. Is there a technical task?
+- [ ] **[You] Primmeshiper logo** — the Home hero "Trusted by" row leaves it out because the file has a solid background. Send a version with a transparent background.
 
 ### Case studies (other than Treet)
 - [ ] **[You] Primmeshiper** — really a 3PL / fulfillment company? (The figures and the "VP of E-Commerce Operations" quote were not true and were removed on 1 Dec.)
@@ -172,6 +180,8 @@ Phones, tablets and desktops (320–1920 px) all work without sideways scrolling
 ---
 
 ## Done
+
+- **15 Dec** — Home: "Trusted by" client logos in the hero, "See our work" button, How we work steps (light up on scroll), Ways to work with us, Technology stack, three case studies that stack on scroll on wide screens, new headline and copy edits, new share image. Motion: headings slide up from a mask, figures count up, main buttons lean toward the mouse (all off for reduced motion). Services menu icons. Services overview: How we work and engagement models instead of the office map. Contact: compact two-column form straight after the hero (fits one screen; budget and NDA fields), What happens next, direct WhatsApp / email / phone cards, FAQ. Products: feature cards, who it is for, deployment, FAQ. Case studies: challenge / solution / results at a glance, next case study link, Discuss a Similar Project. About: values and company registrations. Career: why work with us, hiring steps, Life gallery.
 
 - **14 Dec** — Home FAQ (7 buyer questions, FAQPage data for search; FAQ layout heading-left on wide screens). Floating WhatsApp button (+92 335 5546497). Honest wording on internship, Life cards and ZATCA. Phone fixes (12px+ labels, 44px tap areas). Lighthouse: accessibility 100 on all checked pages, performance 98–100 (self-hosted fonts, image sizes, footer contrast, popup focus). DESIGN.md design system plus review fixes (button and card shapes, slate borders, heading size). Colour update (navy-black text, navy outline buttons, dark navy closing band and footer, teal success, darker orange on white). Integration map lines draw in; button press, card lift, valid-field ticks, scroll reveals; WebP images (2.7 MB → 1.3 MB). Career page merged with Internship; Life moved into About; Customers before About in the menu; single Book a Free Consultation call to action; sharper Home headline.
 

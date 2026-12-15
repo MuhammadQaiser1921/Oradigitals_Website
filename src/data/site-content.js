@@ -764,9 +764,8 @@ const pages = {
         props: {
           dark: true,
           centered: true,
-          heading: 'Oracle ERP, apps and integrations for growing businesses',
-          subheading: 'Built, connected and supported by one team: Oracle Fusion Cloud & EBS, FBR, ZATCA and UAE FTA e-invoicing, bank and courier APIs, and custom business applications.',
-          text: 'We connect your ERP to tax authorities, banks, couriers and online stores, so orders, invoices and payments move between systems without being typed in twice.',
+          heading: 'Your ERP, tax authority, bank and couriers, working as one system',
+          subheading: 'We connect Oracle Fusion and EBS to FBR, ZATCA and UAE FTA e-invoicing, your banks, couriers and online stores, then support it after go-live.',
           actions: [
             { label: 'Book a Free Consultation', href: '/contact', style: 'primary' },
             { label: 'See our work', href: '#case-studies', style: 'outline' },
@@ -796,9 +795,9 @@ const pages = {
         props: {
           id: 'who-we-are',
           eyebrow: 'Who We Are',
-          titleMain: 'We turn complex business operations',
-          titleSub: 'into simple, connected systems',
-          text: 'From Oracle ERP and tax e-invoicing to bank, courier and e-commerce integrations, one team in Okara builds, connects and supports the systems your business runs on.',
+          titleMain: 'One team for the systems',
+          titleSub: 'your business runs on',
+          text: 'From Oracle ERP and tax e-invoicing to bank, courier and e-commerce integrations, the same people in Okara scope, build and support your project, so nothing is lost between teams.',
           image: '/public/images/about-team-office.jpg',
           imageAlt: 'The OraDigitals team at work in the Okara office',
           actions: [{ label: 'More About OraDigitals', href: '/about', style: 'outline' }],
@@ -809,9 +808,9 @@ const pages = {
         props: {
           eyebrow: 'Services',
           badge: 'Services',
-          title: 'Our Services',
-          titleMain: 'Our Services',
-          titleSub: 'from ERP and tax e-invoicing to online stores and apps',
+          title: 'What we do',
+          titleMain: 'What we do',
+          titleSub: 'nine services, one team',
           subtitle: 'Implementation, tax e-invoicing and integration work, from the first scoping call to support after go-live.',
           description: 'Implementation, tax e-invoicing and integration work, from the first scoping call to support after go-live.',
           columns: 4,
@@ -923,8 +922,6 @@ const pages = {
           eyebrow: 'Customers',
           titleMain: 'Companies we work with',
           titleSub: 'from manufacturing and retail to finance and real estate',
-          description:
-            'Manufacturers, online retailers, real estate and finance firms, software companies and others whose systems we have built or connected.',
           ctaLabel: 'Meet our customers',
         },
       },
@@ -932,8 +929,8 @@ const pages = {
         component: 'case-study-showcase',
         props: {
           eyebrow: 'Case Studies',
-          titleMain: 'Case Studies',
-          titleSub: 'real projects for manufacturing, commerce and finance',
+          titleMain: 'Case studies',
+          titleSub: 'what we built, and what changed',
           allLink: { href: '/customers/case-studies', label: 'All case studies' },
           // Wide screens: the cards stack on top of each other as the visitor scrolls (a slider elsewhere)
           stack: true,
@@ -1022,7 +1019,7 @@ const pages = {
             },
             {
               question: 'Can you connect our ERP to FBR, ZATCA or the UAE FTA?',
-              answer: 'Yes. We connect Oracle and other ERPs to FBR and PRA in Pakistan, ZATCA in Saudi Arabia and the FTA in the UAE, so invoices are reported from the ERP without being typed in twice.',
+              answer: 'Yes. We connect Oracle and other ERPs to FBR and PRA in Pakistan, ZATCA in Saudi Arabia and the FTA in the UAE, so invoices are reported straight from the ERP.',
             },
             {
               question: 'We do not use Oracle. Can you still help?',
