@@ -28,7 +28,7 @@ function pageHeroes({ site, pages, products, caseStudies }) {
       facts: [
         { value: '9+', label: 'core services' },
         { value: 'PK · KSA · UAE', label: 'tax authorities covered' },
-        { value: '2021', label: 'delivering since' },
+        { value: '20+', label: 'team members' },
       ],
       visual: {
         type: 'panels',

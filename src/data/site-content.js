@@ -507,7 +507,7 @@ const site = {
   phone2: '+92 309 1235777',
   phone2Raw: '+923091235777',
   address: 'Building No. 59, Street No. 1, Latifabad, Okara',
-  cityAddress: 'Fateh Town, Okara, Pakistan',
+  cityAddress: 'Punjab, Pakistan',
   mapLink: 'https://maps.app.goo.gl/WTutNSjnZ2KM4qfB6',
   mapEmbed:
     'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d428.2979914227311!2d73.45983337150201!3d30.819906556031672!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3922a7604f87bc7d%3A0x7c09f01c5c018f8b!2sOraDigitals%20Consultant!5e0!3m2!1sen!2s!4v1775035383138!5m2!1sen!2s',
@@ -864,7 +864,7 @@ const pages = {
             { value: '20+', label: 'Team members' },
             { value: '9+', label: 'Services' },
             { value: '10+', label: 'Countries served' },
-            { value: '5+', label: 'Years in business' },
+            { value: '50+', label: 'Customers' },
           ],
         },
       },
