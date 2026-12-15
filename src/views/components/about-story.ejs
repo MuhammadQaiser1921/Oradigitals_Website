@@ -1,0 +1,26 @@
+<%# About: who we are on the left (statement, short text, checks), the company's timeline in a navy panel on the right %>
+<section class="section section-white about-story" id="<%= props.id || 'story' %>">
+  <div class="container about-story-grid">
+    <div class="about-story-text">
+      <%- include('../partials/section-header', { props }) %>
+      <% if (props.text) { %><p class="about-story-lead"><%= props.text %></p><% } %>
+      <% if (props.list && props.list.length) { %>
+        <ul class="feature-list"><% props.list.forEach((item) => { %><li><%= item %></li><% }) %></ul>
+      <% } %>
+    </div>
+    <% if (props.timeline && props.timeline.length) { %>
+      <div class="about-timeline">
+        <p class="about-timeline-label"><%= props.timelineLabel || 'Our story so far' %></p>
+        <ol>
+          <% props.timeline.forEach((step) => { %>
+            <li>
+              <span class="about-timeline-year"><%= step.year %></span>
+              <strong><%= step.title %></strong>
+              <span><%= step.text %></span>
+            </li>
+          <% }) %>
+        </ol>
+      </div>
+    <% } %>
+  </div>
+</section>

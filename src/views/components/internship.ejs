@@ -1,0 +1,24 @@
+<%# Career: the internship in two halves, what it is (with the apply button) and what interns learn in a navy panel %>
+<section class="section section-white internship-section" id="<%= props.id || 'internship' %>">
+  <div class="container internship-grid">
+    <div>
+      <%- include('../partials/section-header', { props }) %>
+      <% if (props.text) { %><p class="about-story-lead"><%= props.text %></p><% } %>
+      <% if (props.list && props.list.length) { %>
+        <ul class="feature-list"><% props.list.forEach((item) => { %><li><%= item %></li><% }) %></ul>
+      <% } %>
+      <% if (props.action) { %><a class="btn btn-primary" href="<%= props.action.href %>"><%= props.action.label %></a><% } %>
+    </div>
+    <div class="internship-learn">
+      <p class="about-timeline-label"><%= props.learnLabel || 'What interns learn' %></p>
+      <ul>
+        <% (props.learn || []).forEach((item) => { %>
+          <li>
+            <span class="internship-learn-icon"><%- include('../partials/svg-icon', { iconName: item.icon, iconClass: 'svg-icon' }) %></span>
+            <span><strong><%= item.title %></strong><small><%= item.text %></small></span>
+          </li>
+        <% }) %>
+      </ul>
+    </div>
+  </div>
+</section>

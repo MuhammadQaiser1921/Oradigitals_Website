@@ -197,9 +197,8 @@ heroVisuals.about = {
   actions: [{ label: 'Meet the team', href: '#team', style: 'primary' }, { label: 'Book a Free Consultation', href: '/contact', style: 'outline' }],
   visual: { type: 'photo-wide', src: '/public/images/team-at-work.jpg', alt: 'The OraDigitals team at work in the Okara office', caption: 'Our office in Okara, Pakistan' },
 }
-// Career: a short dark band with team portraits on both sides and one button (Atlassian careers);
-// the portraits are filled in from the team list in site-content.js
-heroVisuals.career = { layout: 'band', visual: { type: 'portraits' } }
+// Career: a short, centred navy band with one button (no pictures)
+heroVisuals.career = { layout: 'band' }
 
 // Client logos shown under the light service heroes (same clients as the landing page's "Trusted by" row)
 const heroLogos = [

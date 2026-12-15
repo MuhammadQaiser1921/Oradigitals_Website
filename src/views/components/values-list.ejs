@@ -1,0 +1,15 @@
+<%# Numbered points in two columns (01, 02 …) under a line each: values on About, reasons to join on Career %>
+<section class="section<%= props.white ? ' section-white' : '' %> values-list-section" id="<%= props.id || '' %>">
+  <div class="container">
+    <%- include('../partials/section-header', { props }) %>
+    <ol class="values-list values-list-<%= (props.items || []).length %>">
+      <% (props.items || []).forEach((item, i) => { %>
+        <li>
+          <span class="values-num" aria-hidden="true"><%= String(i + 1).padStart(2, '0') %></span>
+          <h3><%= item.title %></h3>
+          <p><%= item.text %></p>
+        </li>
+      <% }) %>
+    </ol>
+  </div>
+</section>

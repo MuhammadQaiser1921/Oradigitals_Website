@@ -1924,48 +1924,34 @@ const pages = {
       'OraDigitals is an Oracle ERP, tax compliance and system integration firm in Okara. Meet our founder and the consultants and developers behind every project.',
     sections: [
       {
-        component: 'split',
+        component: 'about-story',
         props: {
           id: 'introduction',
-          titleMain: 'Introduction',
-          titleSub: 'who we are and what we do',
+          titleMain: 'Who we are',
+          titleSub: 'one team for Oracle and the systems around it',
+          timeline: [
+            { year: '2021', title: 'Founded in Okara', text: 'Started with Oracle database consulting.' },
+            { year: '2023', title: 'Incorporated', text: 'Registered with SECP as ORADIGITALS (PRIVATE) LIMITED.' },
+            { year: 'Today', title: 'ERP, e-invoicing and integration', text: 'Oracle EBS and Fusion, FBR, ZATCA and UAE FTA, banks, couriers and online stores, for clients in Pakistan, Saudi Arabia and the UAE.' },
+          ],
           text: 'OraDigitals is a software and consulting company in Okara, Pakistan. We work on Oracle EBS and Fusion Cloud, FBR, ZATCA and UAE FTA e-invoicing, bank, courier and online store integrations, and custom applications for clients in Pakistan, Saudi Arabia and the UAE.',
-          image: '/public/images/team-at-work.jpg',
-          imageAlt: 'OraDigitals consultants and engineers working together',
           list: [
-            'Founded in 2021, incorporated as ORADIGITALS (PRIVATE) LIMITED in 2023',
             'Clients in Pakistan, Saudi Arabia and the UAE',
             'One team that builds, connects and supports your systems',
           ],
         },
       },
       {
-        component: 'cards',
+        component: 'values-list',
         props: {
           id: 'values',
           titleMain: 'What we stand for',
           titleSub: 'how we treat every project',
-          columns: 4,
-          cards: [
+          items: [
             { icon: 'users', title: 'One team, start to finish', text: 'The people who scope your project are the ones who build and support it, so nothing is lost in handovers.' },
             { icon: 'document', title: 'Clear scope, no surprises', text: 'You get a written scope, timeline and estimate before work starts, and we tell you early if anything changes.' },
             { icon: 'shield', title: 'Built to be supported', text: 'Documented, tested work that your team, or ours, can keep running and improve after go-live.' },
             { icon: 'globe', title: 'Local team, regional reach', text: 'One office in Okara, with clients in Pakistan, Saudi Arabia and the UAE, served mostly remotely.' },
-          ],
-        },
-      },
-      {
-        component: 'credentials',
-        props: {
-          id: 'registrations',
-          titleMain: 'Registered and verified',
-          titleSub: 'a company you can check',
-          items: [
-            { icon: 'building', name: 'SECP', what: 'Company registration', number: site.secpNumber },
-            { icon: 'code', name: 'PSEB', what: 'Software export registration', number: site.psebNumber },
-            { icon: 'tax', name: 'FBR', what: 'National Tax Number', number: site.fbrNumber },
-            { icon: 'document', name: 'PRA', what: 'Punjab Revenue Authority', number: site.praNumber },
-            { icon: 'globe', name: 'D-U-N-S', what: 'Dun & Bradstreet number', number: site.dunsNumber },
           ],
         },
       },
@@ -1977,13 +1963,30 @@ const pages = {
         },
       },
       {
-        component: 'team-carousel',
+        component: 'team-grid',
         props: {
-          eyebrow: 'Our Team',
+          id: 'team',
           titleMain: 'The people behind every project',
           titleSub: 'consultants and engineers who build and support your systems',
           description: 'ERP functional consultants and Oracle EBS and OIC developers who deliver, integrate, and support every project.',
           members: teamMembers,
+        },
+      },
+      {
+        component: 'credentials',
+        props: {
+          id: 'registrations',
+          variant: 'band',
+          titleMain: 'Registered and verified',
+          titleSub: 'a company you can check',
+          link: { label: 'Directors and registration details', href: '/compliance' },
+          items: [
+            { icon: 'building', name: 'SECP', what: 'Company registration', number: site.secpNumber },
+            { icon: 'code', name: 'PSEB', what: 'Software export registration', number: site.psebNumber },
+            { icon: 'tax', name: 'FBR', what: 'National Tax Number', number: site.fbrNumber },
+            { icon: 'document', name: 'PRA', what: 'Punjab Revenue Authority', number: site.praNumber },
+            { icon: 'globe', name: 'D-U-N-S', what: 'Dun & Bradstreet number', number: site.dunsNumber },
+          ],
         },
       },
       lifeGallerySection,
@@ -2011,6 +2014,20 @@ const pages = {
     title: 'Career Opportunities - OraDigitals',
     description: 'Open roles at OraDigitals in Oracle ERP consulting, backend engineering and Oracle APEX development, in Okara or hybrid.',
     sections: [
+      {
+        component: 'values-list',
+        props: {
+          id: 'why-join',
+          white: true,
+          titleMain: 'Why work with us',
+          titleSub: 'what you get from a role here',
+          items: [
+            { title: 'Real client projects', text: 'Oracle ERP, tax e-invoicing and integration work for manufacturers, retailers and finance companies.' },
+            { title: 'Learn from the team', text: 'Work next to experienced Oracle and integration developers who review your work and share what they know.' },
+            { title: 'Room to grow', text: 'Take on more responsibility as you are ready for it, from your first tasks to owning parts of a project.' },
+          ],
+        },
+      },
       {
         component: 'jobs',
         props: {
@@ -2058,45 +2075,22 @@ const pages = {
         },
       },
       {
-        component: 'split',
+        component: 'internship',
         props: {
           id: 'internship',
           titleMain: 'Internship program',
           titleSub: 'work on production systems from day one',
           text: 'Interns work on real client projects with our engineers, learning version control, testing, API integration and Oracle database work along the way.',
-          image: '/public/images/internship-team.jpg',
-          imageAlt: 'OraDigitals engineers working together in the office',
           list: [
             'Hands-on experience with Node.js, Express, Oracle SQL, and REST APIs',
             'Code reviews on real client work',
             'Strong interns can be offered a full-time role',
           ],
-        },
-      },
-      {
-        component: 'cards',
-        props: {
-          titleMain: 'What interns learn',
-          subtitle: 'Core skills interns build during the program.',
-          columns: 3,
-          cards: [
+          action: { label: 'Apply for the internship', href: '#apply' },
+          learn: [
             { icon: 'code', title: 'Backend and API engineering', text: 'Building REST APIs and webhook handlers in Node.js and Express.' },
             { icon: 'database', title: 'Database internals', text: 'Relational database schema design, indexing, performance tuning, and PL/SQL procedures in Oracle.' },
             { icon: 'lock', title: 'Security and encryption', text: 'Cryptographic hashing, digital signatures (ECDSA/RSA), and secure token authentication.' },
-          ],
-        },
-      },
-      {
-        component: 'cards',
-        props: {
-          id: 'why-join',
-          titleMain: 'Why work with us',
-          titleSub: 'what you get from a role here',
-          columns: 3,
-          cards: [
-            { icon: 'oracle', title: 'Real client projects', text: 'Oracle ERP, tax e-invoicing and integration work for manufacturers, retailers and finance companies.' },
-            { icon: 'users', title: 'Learn from the team', text: 'Work next to experienced Oracle and integration developers who review your work and share what they know.' },
-            { icon: 'rocket', title: 'Room to grow', text: 'Take on more responsibility as you are ready for it, from your first tasks to owning parts of a project.' },
           ],
         },
       },
@@ -2114,7 +2108,6 @@ const pages = {
           ],
         },
       },
-      lifeGallerySection,
       {
         component: 'contact-form',
         props: {
@@ -2525,10 +2518,7 @@ Object.keys(pages)
 Object.entries(pageHeroes({ site, pages, products, caseStudies: caseStudiesData })).forEach(([slug, props]) => {
   // Service pages get the light hero with a picture of the work (hero-visuals.js) and the client logos under it
   if (heroVisuals[slug]) props = { ...props, ...heroVisuals[slug], logos: slug.startsWith('services/') ? heroLogos : null }
-  if (slug === 'career') {
-    const people = [founder, ...teamMembers].filter((person) => person.image).slice(0, 6)
-    props = { ...props, actions: [props.actions[0]], visual: { type: 'portraits', items: people.map((person) => ({ src: person.image, name: person.name, role: person.role })) } }
-  }
+  if (slug === 'career') props = { ...props, actions: [props.actions[0]], visual: {} }
   pages[slug].sections.unshift({ component: props.component || 'page-hero', props })
 })
 

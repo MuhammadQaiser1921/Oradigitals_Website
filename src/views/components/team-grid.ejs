@@ -1,0 +1,20 @@
+<%# The whole team at once (no carousel): photo or initials, name and role %>
+<section class="section section-white team-grid-section" id="<%= props.id || 'team' %>">
+  <div class="container">
+    <%- include('../partials/section-header', { props }) %>
+    <ul class="team-grid">
+      <% (props.members || []).forEach((member) => { %>
+        <% const parts = member.name.trim().split(/\s+/); const initials = (parts[0][0] + (parts.length > 1 ? parts[parts.length - 1][0] : '')).toUpperCase() %>
+        <li class="team-person">
+          <% if (member.image) { %>
+            <img src="<%= member.image %>"<%- imgSize(member.image) %> alt="" loading="lazy" />
+          <% } else { %>
+            <span class="team-person-initials" aria-hidden="true"><%= initials %></span>
+          <% } %>
+          <strong><%= member.name %></strong>
+          <span><%= member.role %></span>
+        </li>
+      <% }) %>
+    </ul>
+  </div>
+</section>
