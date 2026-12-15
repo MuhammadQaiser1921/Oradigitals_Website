@@ -33,8 +33,10 @@ function relatedCaseStudies(serviceSlug) {
 }
 
 // Home case study showcase: one wide card per case study with tags, three figures, logo and technologies
-function caseStudyShowcase() {
-  return caseStudiesData.map((cs) => ({
+// slugs: which case studies to show, in that order (all of them when left out)
+function caseStudyShowcase(slugs) {
+  const list = slugs ? slugs.map((slug) => caseStudiesData.find((cs) => cs.slug === slug)).filter(Boolean) : caseStudiesData
+  return list.map((cs) => ({
     client: cs.client,
     href: `/customers/case-studies/${cs.slug}`,
     tags: [cs.category, cs.industry.split(/,| & | and /)[0].trim()],
@@ -806,7 +808,8 @@ const pages = {
           allLink: { href: '/customers/case-studies', label: 'All case studies' },
           // Wide screens: the cards stack on top of each other as the visitor scrolls (a slider elsewhere)
           stack: true,
-          items: caseStudyShowcase(),
+          // Three on Home; the full list is on the Case Studies page
+          items: caseStudyShowcase(['treet-corporation', 'prepsaas', 'investmenter-dubai']),
         },
       },
       {
