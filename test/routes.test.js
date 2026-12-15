@@ -483,9 +483,9 @@ async function runTests() {
       let body = '';
       res.on('data', chunk => body += chunk);
       res.on('end', () => {
-        assert.ok(body.includes('Integrating E-Commerce and Enterprise Operations'), 'Missing English case study title');
-        assert.ok(body.includes('The Challenge'), 'Missing English Challenge header');
-        assert.ok(body.includes('The Solution: A Custom Order Management System'), 'Missing English Solution header');
+        assert.ok(body.includes('A custom order management system linking Treet'), 'Missing English case study title');
+        assert.ok(body.includes('The challenge'), 'Missing English Challenge header');
+        assert.ok(body.includes('The solution: a custom order management system'), 'Missing English Solution header');
         assert.ok(body.includes('Treet Corporation'), 'Missing Treet Corporation client name');
         assert.ok(!body.includes('aria-label="Breadcrumb"'), 'Case study page should not show a breadcrumb trail');
         assert.strictEqual((body.match(/<h1[\s>]/g) || []).length, 1, 'Case study page should have exactly one H1');
