@@ -19,10 +19,10 @@ function pageHeroes({ site, pages, products, caseStudies }) {
 
   return {
     services: {
-      titleMain: 'Enterprise Services',
-      titleSub: 'for the systems your business runs on',
+      titleMain: 'Our services',
+      titleSub: 'Oracle ERP, tax e-invoicing and integrations, from one team',
       lead: 'Oracle ERP, tax e-invoicing, integrations and custom software,',
-      leadAccent: 'from one team.',
+      leadAccent: 'built and supported by the same people.',
       text: 'We implement and support Oracle ERP, connect it to tax authorities, banks, couriers and online stores, and build the custom applications around it.',
       actions: [SERVICES_CTA, { label: 'See case studies', href: '/customers/case-studies', style: 'outline' }],
       facts: [
@@ -46,7 +46,7 @@ function pageHeroes({ site, pages, products, caseStudies }) {
       lead: 'Financials, supply chain, procurement and HR on Oracle,',
       leadAccent: 'set up the way you work.',
       text: 'We implement Oracle Fusion Cloud and Oracle EBS, connect them to the systems around them with Oracle Integration Cloud, and support them after go-live.',
-      actions: [{ ...SERVICES_CTA, label: 'Book an Oracle consultation' }, TREET],
+      actions: [SERVICES_CTA, TREET],
       facts: [
         { value: 'Fusion · EBS', label: 'both platforms' },
         { value: 'OIC', label: 'Oracle Integration Cloud' },
@@ -55,8 +55,8 @@ function pageHeroes({ site, pages, products, caseStudies }) {
       visual: {
         type: 'panels',
         items: [
-          { icon: 'corporate', eyebrow: 'Financials', title: 'Oracle Financials Cloud', text: 'Ledger, payables, receivables, assets and cash' },
-          { icon: 'layers', eyebrow: 'Supply chain', title: 'SCM & Procurement', text: 'Sourcing, purchasing and inventory' },
+          { icon: 'corporate', eyebrow: 'Financials', title: 'Oracle Financials Cloud', text: 'Accounts, supplier bills, customer invoices, assets and cash' },
+          { icon: 'layers', eyebrow: 'Supply chain', title: 'Supply chain & procurement', text: 'Sourcing, purchasing and inventory' },
           { icon: 'refresh', eyebrow: 'Integration', title: 'Oracle Integration Cloud', text: 'Banks, tax authorities and legacy systems' },
         ],
       },
@@ -67,8 +67,8 @@ function pageHeroes({ site, pages, products, caseStudies }) {
       titleSub: 'software built around your business',
       lead: 'When off-the-shelf ERP does not fit,',
       leadAccent: 'we build one that does.',
-      text: 'Manufacturing, inventory, finance and sales modules designed around your processes, with web and mobile access and role-based security.',
-      actions: [{ ...SERVICES_CTA, label: 'Discuss your ERP' }, TREET],
+      text: 'Manufacturing, inventory, finance and sales modules designed around your processes, with web and mobile access. You own the source code, with no per-user licence fees.',
+      actions: [SERVICES_CTA, TREET],
       facts: [
         { value: 'Modular', label: 'only the modules you need' },
         { value: 'Web + mobile', label: 'office and field access' },
@@ -78,8 +78,8 @@ function pageHeroes({ site, pages, products, caseStudies }) {
         type: 'panels',
         items: [
           { icon: 'building', eyebrow: 'Manufacturing', title: 'Manufacturing & BOM', text: 'Bills of materials, shop floor and capacity' },
-          { icon: 'layers', eyebrow: 'Inventory', title: 'Inventory & Warehousing', text: 'Batches, barcodes and bin locations' },
-          { icon: 'bank', eyebrow: 'Finance', title: 'Financials & Double-Entry', text: 'Journals, balance sheet and profit & loss' },
+          { icon: 'layers', eyebrow: 'Inventory', title: 'Inventory & warehousing', text: 'Batches, barcodes and bin locations' },
+          { icon: 'bank', eyebrow: 'Finance', title: 'Financials & double-entry', text: 'Journals, balance sheet and profit & loss' },
         ],
       },
     },
@@ -90,7 +90,7 @@ function pageHeroes({ site, pages, products, caseStudies }) {
       lead: 'Apps your customers and teams use every day,',
       leadAccent: 'connected to the systems behind them.',
       text: 'We build Flutter mobile apps, Oracle APEX web apps and JavaFX desktop apps on Java Spring Boot APIs, and connect them to your ERP, payments and other business systems.',
-      actions: [{ ...SERVICES_CTA, label: 'Discuss your app' }, ALL_SERVICES],
+      actions: [SERVICES_CTA, ALL_SERVICES],
       facts: [
         { value: 'Flutter', label: 'Android & iOS' },
         { value: 'Oracle APEX', label: 'web apps' },
@@ -111,7 +111,7 @@ function pageHeroes({ site, pages, products, caseStudies }) {
       titleSub: 'FBR, ZATCA and UAE FTA from your ERP',
       lead: 'Invoices and returns sent to the tax authority',
       leadAccent: 'straight from the systems you already use.',
-      text: 'We connect Oracle, SAP, Odoo, custom ERPs and POS counters to FBR in Pakistan, ZATCA in Saudi Arabia and the Federal Tax Authority in the UAE.',
+      text: 'We connect Oracle, custom ERPs and POS counters to FBR in Pakistan, ZATCA in Saudi Arabia and the Federal Tax Authority in the UAE.',
       actions: [SERVICES_CTA, { label: 'See case studies', href: '/customers/case-studies', style: 'outline' }],
       facts: [
         { value: 'FBR', label: 'Pakistan' },
@@ -122,7 +122,7 @@ function pageHeroes({ site, pages, products, caseStudies }) {
         type: 'panels',
         items: [
           { icon: 'tax', eyebrow: 'Pakistan', title: 'FBR digital invoicing', text: 'Invoice numbers and QR codes in real time', href: `${TAX}/fbr-integration` },
-          { icon: 'shield', eyebrow: 'Saudi Arabia', title: 'ZATCA Fatoora Phase 1 & 2', text: 'Clearance, reporting and onboarding', href: `${TAX}/zatca-integration` },
+          { icon: 'shield', eyebrow: 'Saudi Arabia', title: 'ZATCA Fatoora Phase 1 and 2', text: 'Invoices cleared or reported, onboarding done for you', href: `${TAX}/zatca-integration` },
           { icon: 'building', eyebrow: 'UAE', title: 'FTA VAT & corporate tax', text: 'Returns and audit files from your books', href: `${TAX}/dubai-fta-integration` },
         ],
       },
@@ -133,18 +133,18 @@ function pageHeroes({ site, pages, products, caseStudies }) {
       titleSub: 'digital invoicing from your ERP or POS',
       lead: 'Every sale reported to FBR',
       leadAccent: 'with its invoice number and QR code.',
-      text: 'We connect Oracle EBS, Fusion, SAP, Odoo, custom systems and POS counters to FBR, with offline queueing so no sale is lost when the internet drops.',
-      actions: [{ ...SERVICES_CTA, label: 'Get FBR-ready' }, TREET],
+      text: 'We connect Oracle EBS, Fusion, custom systems and POS counters to FBR. If the internet drops, sales are saved and sent to FBR when it is back.',
+      actions: [SERVICES_CTA, TREET],
       facts: [
         { value: 'Real time', label: 'invoice numbers & QR codes' },
-        { value: 'Offline', label: 'queue and sync' },
-        { value: 'Treet', label: 'FBR digital invoicing' },
+        { value: 'Offline', label: 'sales sent when back online' },
+        { value: 'Treet', label: 'FBR invoices from the OMS' },
       ],
       visual: {
         type: 'panels',
         items: [
-          { icon: 'code', eyebrow: 'Every invoice', title: 'FBR invoice number & QR', text: 'Issued as each sale is posted' },
-          { icon: 'refresh', eyebrow: 'Connectors', title: 'Oracle, SAP, Odoo & POS', text: 'Ready-made ERP connectors' },
+          { icon: 'code', eyebrow: 'Every invoice', title: 'FBR invoice number & QR code', text: 'Issued as each sale is posted' },
+          { icon: 'refresh', eyebrow: 'Connectors', title: 'Oracle, custom ERP & POS', text: 'Connected to the system you bill from' },
           { icon: 'chart', eyebrow: 'Returns', title: 'Annexure-C reconciliation', text: 'Sales ledger matched to FBR records' },
         ],
       },
@@ -155,18 +155,18 @@ function pageHeroes({ site, pages, products, caseStudies }) {
       titleSub: 'e-invoicing for Saudi Arabia',
       lead: 'Phase 2 invoices cleared and reported',
       leadAccent: 'straight from your ERP.',
-      text: 'We generate UBL 2.1 XML, cryptographic stamps and QR codes from Oracle, SAP or custom systems, and handle onboarding to the ZATCA portal.',
-      actions: [{ ...SERVICES_CTA, label: 'Plan your Phase 2 rollout' }, ALL_SERVICES],
+      text: 'We produce invoices in the XML format ZATCA requires, signed and with QR codes, from Oracle or custom systems, and register you on the ZATCA portal.',
+      actions: [SERVICES_CTA, ALL_SERVICES],
       facts: [
-        { value: 'Phase 1 & 2', label: 'clearance & reporting' },
-        { value: 'UBL 2.1', label: 'XML invoices' },
-        { value: 'CSID', label: 'onboarding handled' },
+        { value: 'Phase 1 and 2', label: 'both covered' },
+        { value: 'UBL 2.1', label: 'XML invoice format' },
+        { value: 'Onboarding', label: 'ZATCA certificate set up for you' },
       ],
       visual: {
         type: 'panels',
         items: [
-          { icon: 'lock', eyebrow: 'Onboarding', title: 'Cryptographic stamp (CSID)', text: 'Issued, stored and renewed securely' },
-          { icon: 'file', eyebrow: 'Invoices', title: 'UBL 2.1 XML', text: 'Built from Oracle, SAP or custom data' },
+          { icon: 'lock', eyebrow: 'Onboarding', title: 'ZATCA signing certificate', text: 'Issued, stored and renewed for you' },
+          { icon: 'file', eyebrow: 'Invoices', title: 'Invoices in ZATCA XML', text: 'Built from Oracle or custom data' },
           { icon: 'code', eyebrow: 'Clearance', title: 'Clearance & reporting', text: 'B2B invoices cleared, B2C reported' },
         ],
       },
@@ -174,11 +174,11 @@ function pageHeroes({ site, pages, products, caseStudies }) {
 
     'services/tax-e-invoicing/dubai-fta-integration': {
       titleMain: 'UAE FTA Integration',
-      titleSub: 'corporate tax & VAT for Dubai and the UAE',
+      titleSub: 'corporate tax & VAT in the UAE',
       lead: 'VAT returns, corporate tax and audit files',
       leadAccent: 'prepared from your books.',
-      text: 'For mainland companies, free zone entities and multi-branch groups, with early work on the UAE e-invoicing framework.',
-      actions: [{ ...SERVICES_CTA, label: 'Discuss your UAE tax setup' }, INVESTMENTER],
+      text: 'For mainland companies, free zone entities and multi-branch groups, and preparing for UAE e-invoicing.',
+      actions: [SERVICES_CTA, INVESTMENTER],
       facts: [
         { value: '9%', label: 'corporate tax computed' },
         { value: 'VAT 201', label: 'return preparation' },
@@ -187,20 +187,20 @@ function pageHeroes({ site, pages, products, caseStudies }) {
       visual: {
         type: 'panels',
         items: [
-          { icon: 'building', eyebrow: 'Corporate tax', title: 'UAE corporate tax engine', text: 'Adjustments, reliefs and the 9% computation' },
-          { icon: 'chart', eyebrow: 'VAT', title: 'VAT 201 audit trail', text: 'Every supply type tracked' },
-          { icon: 'file', eyebrow: 'Audits', title: 'FTA Audit File (FAF)', text: 'Generated in one click' },
+          { icon: 'building', eyebrow: 'Corporate tax', title: 'UAE corporate tax', text: 'Adjustments, reliefs and the 9% computation' },
+          { icon: 'chart', eyebrow: 'VAT', title: 'VAT 201 returns', text: 'Standard, zero-rated and exempt sales tracked' },
+          { icon: 'file', eyebrow: 'Audits', title: 'FTA Audit File (FAF)', text: 'Produced from your books on request' },
         ],
       },
     },
 
     'services/system-integration': {
       titleMain: 'System Integration',
-      titleSub: 'one connected set of systems',
+      titleSub: 'your ERP, banks, couriers and store sharing data',
       lead: 'Your ERP, CRM, store and databases',
       leadAccent: 'sharing the same data in real time.',
-      text: 'We build middleware, API gateways and data pipelines that link Oracle, SAP and custom systems to CRMs, banks, couriers and online stores.',
-      actions: [{ ...SERVICES_CTA, label: 'Map your integrations' }, { label: 'See case studies', href: '/customers/case-studies', style: 'outline' }],
+      text: 'We build the connecting software that links Oracle and custom systems to CRMs, banks, couriers and online stores.',
+      actions: [SERVICES_CTA, { label: 'See case studies', href: '/customers/case-studies', style: 'outline' }],
       facts: [
         { value: 'Two-way', label: 'real-time sync' },
         { value: 'Treet', label: 'order management middleware' },
@@ -211,7 +211,7 @@ function pageHeroes({ site, pages, products, caseStudies }) {
         items: [
           { icon: 'bank', eyebrow: 'Banking', title: 'Bank API Integration', text: 'Host-to-host payments and statement matching', href: `${SI}/bank-integration` },
           { icon: 'truck', eyebrow: 'Logistics', title: 'Courier & Logistics Integration', text: 'Bookings, labels and tracking automated', href: `${SI}/courier-integration` },
-          { icon: 'api', eyebrow: 'Middleware', title: 'ERP, CRM & API connectors', text: 'Oracle and SAP with CRMs, queues and gateways' },
+          { icon: 'api', eyebrow: 'Middleware', title: 'ERP, CRM & other connections', text: 'Oracle and custom systems linked to your CRM and other tools' },
         ],
       },
     },
@@ -222,7 +222,7 @@ function pageHeroes({ site, pages, products, caseStudies }) {
       lead: 'Upgrades and moves planned and rehearsed',
       leadAccent: 'so daily work carries on.',
       text: 'Oracle EBS and database upgrades, patching, EBS to Fusion Cloud moves and legacy data migration, with balances reconciled before go-live.',
-      actions: [{ ...SERVICES_CTA, label: 'Plan your upgrade' }, ALL_SERVICES],
+      actions: [SERVICES_CTA, ALL_SERVICES],
       facts: [
         { value: '12.2', label: 'Oracle EBS upgrades' },
         { value: '19c', label: 'database upgrades' },
@@ -243,8 +243,8 @@ function pageHeroes({ site, pages, products, caseStudies }) {
       titleSub: 'custom apps and ERP sync',
       lead: 'Your Shopify store and back office',
       leadAccent: 'working from the same stock and orders.',
-      text: 'Private apps, checkout extensions, B2B wholesale and live inventory sync with Oracle, SAP, your warehouse and your couriers.',
-      actions: [{ ...SERVICES_CTA, label: 'Discuss your store' }, PRIMMESHIPER],
+      text: 'Private apps, checkout extensions, B2B wholesale and live stock sync with Oracle, your warehouse and your couriers.',
+      actions: [SERVICES_CTA, PRIMMESHIPER],
       facts: [
         { value: 'Live', label: 'multi-location stock' },
         { value: 'B2B', label: 'wholesale pricing' },
@@ -254,7 +254,7 @@ function pageHeroes({ site, pages, products, caseStudies }) {
         type: 'panels',
         items: [
           { icon: 'shopping', eyebrow: 'Apps', title: 'Custom private apps', text: 'Built with Node.js and GraphQL' },
-          { icon: 'refresh', eyebrow: 'Inventory', title: 'Oracle / SAP stock sync', text: 'No overselling across channels' },
+          { icon: 'refresh', eyebrow: 'Inventory', title: 'Oracle stock sync', text: 'No overselling across channels' },
           { icon: 'layers', eyebrow: 'Fulfilment', title: 'Warehouse & courier sync', text: 'Orders dispatched automatically' },
         ],
       },
@@ -262,11 +262,11 @@ function pageHeroes({ site, pages, products, caseStudies }) {
 
     'services/ecommerce-solutions': {
       titleMain: 'E-Commerce Solutions',
-      titleSub: 'stores built to sell, connected to your business',
+      titleSub: 'Shopify and WooCommerce stores connected to your ERP and couriers',
       lead: 'Shopify and WooCommerce stores',
       leadAccent: 'linked to your stock, payments and couriers.',
       text: 'We build on Shopify Plus or WordPress and WooCommerce, then connect the store to your ERP, payment gateways, couriers and tax e-invoicing.',
-      actions: [{ ...SERVICES_CTA, label: 'Plan your store' }, { label: 'See case studies', href: '/customers/case-studies', style: 'outline' }],
+      actions: [SERVICES_CTA, { label: 'See case studies', href: '/customers/case-studies', style: 'outline' }],
       facts: [
         { value: 'Treet', label: 'WooCommerce + Oracle EBS' },
         { value: 'Primmeshiper', label: 'Shopify Plus client' },
@@ -276,7 +276,7 @@ function pageHeroes({ site, pages, products, caseStudies }) {
         type: 'panels',
         items: [
           { icon: 'shopping', eyebrow: 'Shopify', title: 'Shopify Plus Solutions', text: 'Custom apps, checkout and B2B', href: `${EC}/shopify-solutions` },
-          { icon: 'code', eyebrow: 'WordPress', title: 'WordPress & WooCommerce', text: 'Stores, custom plugins and scaling', href: `${EC}/wordpress-woocommerce` },
+          { icon: 'code', eyebrow: 'WordPress', title: 'WordPress & WooCommerce', text: 'Stores and custom plugins', href: `${EC}/wordpress-woocommerce` },
           { icon: 'api', eyebrow: 'Integration', title: 'E-Commerce Integration', text: 'ERP, payments, couriers and tax', href: `${EC}/ecommerce-integration` },
         ],
       },
@@ -284,13 +284,13 @@ function pageHeroes({ site, pages, products, caseStudies }) {
 
     'services/ecommerce-solutions/wordpress-woocommerce': {
       titleMain: 'WordPress & WooCommerce',
-      titleSub: 'online stores you can grow with',
+      titleSub: 'WooCommerce stores linked to your back office',
       lead: 'WooCommerce stores built for your catalogue',
-      leadAccent: 'and connected to your back office.',
-      text: 'New stores, custom plugins and scaling for existing WooCommerce sites, with payment gateways, couriers and ERP sync built in.',
-      actions: [{ ...SERVICES_CTA, label: 'Plan your store' }, TREET],
+      leadAccent: 'and connected to your ERP, couriers and tax.',
+      text: 'New stores, custom plugins and speed work for existing WooCommerce sites, with payment gateways, couriers and ERP sync built in.',
+      actions: [SERVICES_CTA, TREET],
       facts: [
-        { value: '100,000+', label: 'SKU catalogues' },
+        { value: 'Large', label: 'catalogues' },
         { value: 'Custom', label: 'plugins & themes' },
         { value: 'Treet', label: 'WooCommerce + Oracle EBS' },
       ],
@@ -309,8 +309,8 @@ function pageHeroes({ site, pages, products, caseStudies }) {
       titleSub: 'your store connected to everything behind it',
       lead: 'Orders, stock, payments and deliveries',
       leadAccent: 'flowing without re-keying.',
-      text: 'We connect Shopify, WooCommerce and custom stores to your ERP, payment gateways, couriers, FBR e-invoicing and customer messaging.',
-      actions: [{ ...SERVICES_CTA, label: 'Map your integration' }, TREET],
+      text: 'We connect Shopify, WooCommerce, custom stores and Daraz to your ERP, payment gateways, couriers, FBR e-invoicing and customer messaging.',
+      actions: [SERVICES_CTA, TREET],
       facts: [
         { value: 'ERP', label: 'orders & stock in sync' },
         { value: 'Couriers', label: 'booked automatically' },
@@ -319,7 +319,7 @@ function pageHeroes({ site, pages, products, caseStudies }) {
       visual: {
         type: 'panels',
         items: [
-          { icon: 'oracle', eyebrow: 'ERP', title: 'Orders & inventory', text: 'Oracle, SAP or custom ERP' },
+          { icon: 'oracle', eyebrow: 'ERP', title: 'Orders & inventory', text: 'Oracle or custom ERP' },
           { icon: 'bank', eyebrow: 'Payments', title: 'Gateways & reconciliation', text: 'Payments matched to orders' },
           { icon: 'truck', eyebrow: 'Delivery', title: 'Courier booking & tracking', text: 'Labels and updates sent automatically' },
         ],
@@ -331,41 +331,41 @@ function pageHeroes({ site, pages, products, caseStudies }) {
       titleSub: 'payments and statements inside your ERP',
       lead: 'Pay vendors and reconcile statements',
       leadAccent: 'without leaving your ERP.',
-      text: 'Host-to-host bank channels, MT940 and CAMT.053 statement parsing, Raast and 1Link transfers, and maker-checker approvals for Pakistani and GCC banks.',
-      actions: [{ ...SERVICES_CTA, label: 'Connect your bank' }, INVESTMENTER],
+      text: 'Direct bank connections for payments, bank statements read in and matched daily, Raast and 1Link transfers, and two-person approval, for Pakistani and GCC banks.',
+      actions: [SERVICES_CTA, INVESTMENTER],
       facts: [
         { value: 'H2H', label: 'host-to-host channels' },
-        { value: 'MT940', label: 'statement parsing' },
+        { value: 'MT940', label: 'statements read in' },
         { value: 'PK + GCC', label: 'banks' },
       ],
       visual: {
         type: 'panels',
         items: [
           { icon: 'bank', eyebrow: 'Payments', title: 'Host-to-host transfers', text: 'Vendor payments and payroll in bulk' },
-          { icon: 'file', eyebrow: 'Statements', title: 'MT940 / CAMT.053', text: 'Parsed and matched to the ledger' },
+          { icon: 'file', eyebrow: 'Statements', title: 'MT940 / CAMT.053', text: 'Read in and matched to the ledger' },
           { icon: 'lock', eyebrow: 'Approvals', title: 'Maker-checker workflow', text: 'Two approvals before money leaves' },
         ],
       },
     },
 
     'services/system-integration/courier-integration': {
-      titleMain: 'Courier Integration',
+      titleMain: 'Courier & Logistics Integration',
       titleSub: 'bookings, labels and tracking automated',
       lead: 'Orders booked with the right courier',
       leadAccent: 'and tracked to the doorstep.',
       text: 'We connect your store or ERP to local and international couriers for automatic booking, label printing, tracking updates and COD reconciliation.',
-      actions: [{ ...SERVICES_CTA, label: 'Connect your couriers' }, TREET],
+      actions: [SERVICES_CTA, TREET],
       facts: [
-        { value: 'Multi-carrier', label: 'routing' },
+        { value: 'Multi-courier', label: 'one booking screen' },
         { value: 'COD', label: 'cash reconciled' },
         { value: 'Treet', label: 'courier bookings & tracking' },
       ],
       visual: {
         type: 'panels',
         items: [
-          { icon: 'truck', eyebrow: 'Routing', title: 'Multi-carrier engine', text: 'Cheapest or fastest courier per order' },
+          { icon: 'truck', eyebrow: 'Routing', title: 'Courier choice per order', text: 'Pick the courier by rules you set' },
           { icon: 'file', eyebrow: 'Labels', title: 'Labels & consignment notes', text: 'Printed from the pack screen' },
-          { icon: 'api', eyebrow: 'Tracking', title: 'Tracking webhooks', text: 'Customers updated by SMS and email' },
+          { icon: 'api', eyebrow: 'Tracking', title: 'Tracking updates', text: 'Customers updated by SMS and email' },
         ],
       },
     },
@@ -376,11 +376,11 @@ function pageHeroes({ site, pages, products, caseStudies }) {
       lead: 'Replace old Forms, spreadsheets and Access databases',
       leadAccent: 'with secure web apps.',
       text: 'Portals, dashboards, mobile apps and Oracle ERP extensions built with Oracle APEX, on your own servers or on Oracle Cloud.',
-      actions: [{ ...SERVICES_CTA, label: 'Discuss your app' }, ALL_SERVICES],
+      actions: [SERVICES_CTA, ALL_SERVICES],
       facts: [
         { value: 'Forms to web', label: 'legacy modernisation' },
         { value: 'PWA', label: 'installable mobile apps' },
-        { value: 'SSO', label: 'Azure AD, Okta & Oracle' },
+        { value: 'SSO', label: 'sign in with your company account' },
       ],
       visual: {
         type: 'panels',
@@ -398,7 +398,7 @@ function pageHeroes({ site, pages, products, caseStudies }) {
       lead: 'ERP, POS and sales data',
       leadAccent: 'turned into dashboards your team uses.',
       text: 'Data warehouses, automated pipelines and Power BI dashboards for finance, sales and inventory, with forecasting where it helps.',
-      actions: [{ ...SERVICES_CTA, label: 'Discuss your reporting' }, ALL_SERVICES],
+      actions: [SERVICES_CTA, ALL_SERVICES],
       facts: [
         { value: 'Power BI', label: 'dashboards' },
         { value: 'Automated', label: 'ETL pipelines' },
@@ -408,7 +408,7 @@ function pageHeroes({ site, pages, products, caseStudies }) {
         type: 'panels',
         items: [
           { icon: 'chart', eyebrow: 'Dashboards', title: 'Power BI', text: 'KPI scorecards and profitability' },
-          { icon: 'database', eyebrow: 'Warehouse', title: 'Cloud data warehousing', text: 'Snowflake, BigQuery and Oracle ADW' },
+          { icon: 'database', eyebrow: 'Warehouse', title: 'Data warehousing', text: 'Oracle Autonomous Data Warehouse or your own database' },
           { icon: 'refresh', eyebrow: 'Pipelines', title: 'Automated ETL / ELT', text: 'From ERP, POS and ad channels' },
         ],
       },
