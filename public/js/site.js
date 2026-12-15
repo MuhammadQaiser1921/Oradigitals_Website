@@ -229,6 +229,30 @@
   document.querySelectorAll('[data-showcase]').forEach(function(showcase) {
     var track = showcase.querySelector('[data-showcase-track]');
     var cards = track.children;
+    // Stacking cards (wide screens, motion allowed): each card sticks under the header and the next one slides
+    // over it; covered cards shrink and dim a little. The slider controls are hidden in this mode.
+    if (showcase.classList.contains('cs-can-stack') && !reduceMotion && window.matchMedia('(min-width: 1000px)').matches) {
+      showcase.classList.add('cs-stacked');
+      Array.prototype.forEach.call(cards, function(card, i) { card.style.setProperty('--i', i); });
+      var stackTicking = false;
+      var stackUpdate = function() {
+        stackTicking = false;
+        Array.prototype.forEach.call(cards, function(card, i) {
+          var next = cards[i + 1];
+          var cover = 0;
+          if (next) {
+            var gap = next.getBoundingClientRect().top - card.getBoundingClientRect().top;
+            cover = Math.min(Math.max(1 - gap / card.offsetHeight, 0), 1);
+          }
+          card.style.setProperty('--cover', cover.toFixed(3));
+        });
+      };
+      var stackScroll = function() { if (!stackTicking) { stackTicking = true; requestAnimationFrame(stackUpdate); } };
+      window.addEventListener('scroll', stackScroll, { passive: true });
+      window.addEventListener('resize', stackScroll);
+      stackUpdate();
+      return;
+    }
     var current = showcase.querySelector('[data-showcase-current]');
     var bar = showcase.querySelector('[data-showcase-bar]');
     if (!cards.length) return;

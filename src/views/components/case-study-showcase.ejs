@@ -2,7 +2,7 @@
     seconds (page script 6). The page scrolls normally; visitors can also swipe the cards or use the arrows. %>
 <% const pad = (n) => String(n).padStart(2, '0') %>
 <% const items = props.items || [] %>
-<section class="section cs-showcase" id="<%= props.id || 'case-studies' %>" data-showcase>
+<section class="section cs-showcase<%= props.stack ? ' cs-can-stack' : '' %>" id="<%= props.id || 'case-studies' %>" data-showcase>
   <div class="container">
     <div class="cs-showcase-head">
       <%- include('../partials/section-header', { props }) %>

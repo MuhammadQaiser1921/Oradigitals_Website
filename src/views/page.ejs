@@ -128,7 +128,8 @@
                         <h5><%= grp.heading %></h5>
                       <% } %>
                       <% grp.items.forEach((sub) => { %>
-                        <a href="<%= sub.href %>" class="mega-item">
+                        <a href="<%= sub.href %>" class="mega-item<%= sub.icon ? ' has-icon' : '' %>">
+                          <% if (sub.icon) { %><span class="mega-item-icon" aria-hidden="true"><%- include('partials/svg-icon', { iconName: sub.icon, iconClass: 'mega-svg' }) %></span><% } %>
                           <span class="mega-item-title"><%= sub.label %></span>
                           <span class="mega-item-desc"><%= sub.desc %></span>
                         </a>
@@ -136,6 +137,19 @@
                     </div>
                   <% }) %>
                 </div>
+                <% if (item.feature) { const ft = item.feature %>
+                  <div class="mega-feature">
+                    <a class="mega-feature-link" href="<%= ft.href %>">
+                      <span class="mega-feature-shot"><img src="<%= ft.image %>"<%- imgSize(ft.image) %> alt="" loading="lazy" decoding="async" /></span>
+                      <span class="mega-feature-text">
+                        <span class="mega-feature-eyebrow"><%= ft.eyebrow %></span>
+                        <span class="mega-feature-title"><%= ft.title %></span>
+                        <span class="mega-feature-more"><%= ft.linkLabel %> <%- include('partials/svg-icon', { iconName: 'arrow-right', iconClass: 'link-arrow' }) %></span>
+                      </span>
+                    </a>
+                    <% if (ft.cta) { %><a class="btn btn-primary mega-feature-cta" href="<%= ft.cta.href %>"><%= ft.cta.label %></a><% } %>
+                  </div>
+                <% } %>
               </div>
             </div>
           <% } else if (item.submenu && item.submenu.length > 0) { %>

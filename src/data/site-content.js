@@ -463,16 +463,25 @@ const site = {
       label: 'Services',
       href: '/services',
       isMega: true,
+      // Strip along the bottom of the menu: a real project with its screenshot, plus the consultation button
+      feature: {
+        image: '/public/images/work/treet-oms-dashboard.jpg',
+        eyebrow: 'Featured project',
+        title: 'Treet Corporation: Oracle EBS connected to Daraz and their online store',
+        href: '/customers/case-studies/treet-corporation',
+        linkLabel: 'Read the case study',
+        cta: { label: 'Book a Free Consultation', href: '/contact' },
+      },
       groups: [
         {
           heading: 'ERP, Apps & Data',
           items: [
-            { label: 'Oracle ERP Implementation', href: '/services/oracle-erp', desc: 'Oracle Fusion Cloud & EBS rollout' },
-            { label: 'Custom ERP Solutions', href: '/services/custom-erp', desc: 'Tailored enterprise ERP workflows' },
-            { label: 'App Development', href: '/services/app-development', desc: 'Mobile, web & desktop apps' },
-            { label: 'Oracle APEX Applications', href: '/services/oracle-apex', desc: 'Rapid low-code database applications' },
-            { label: 'System Upgrade & Migration', href: '/services/system-upgrade-migration', desc: 'EBS, database & legacy system moves' },
-            { label: 'Data Analytics & BI', href: '/services/data-analytics', desc: 'Dashboards, pipelines & forecasting' },
+            { label: 'Oracle ERP Implementation', href: '/services/oracle-erp', icon: 'oracle', desc: 'Oracle Fusion Cloud & EBS rollout' },
+            { label: 'Custom ERP Solutions', href: '/services/custom-erp', icon: 'layers', desc: 'Tailored enterprise ERP workflows' },
+            { label: 'App Development', href: '/services/app-development', icon: 'mobile', desc: 'Mobile, web & desktop apps' },
+            { label: 'Oracle APEX Applications', href: '/services/oracle-apex', icon: 'code', desc: 'Rapid low-code database applications' },
+            { label: 'System Upgrade & Migration', href: '/services/system-upgrade-migration', icon: 'refresh', desc: 'EBS, database & legacy system moves' },
+            { label: 'Data Analytics & BI', href: '/services/data-analytics', icon: 'chart', desc: 'Dashboards, pipelines & forecasting' },
           ],
         },
         {
@@ -480,26 +489,26 @@ const site = {
           heading: 'Tax & E-Invoicing Integration',
           href: '/services/tax-e-invoicing',
           items: [
-            { label: 'FBR Integration (Pakistan)', href: '/services/tax-e-invoicing/fbr-integration', desc: 'Digital Invoicing & POS fiscalization' },
-            { label: 'ZATCA Integration (Saudi Arabia)', href: '/services/tax-e-invoicing/zatca-integration', desc: 'Fatoora Phase 1 & 2 e-Invoicing' },
-            { label: 'Dubai FTA Integration (UAE)', href: '/services/tax-e-invoicing/dubai-fta-integration', desc: 'VAT & Corporate Tax compliance' },
+            { label: 'FBR Integration (Pakistan)', href: '/services/tax-e-invoicing/fbr-integration', icon: 'fbr', desc: 'Digital Invoicing & POS fiscalization' },
+            { label: 'ZATCA Integration (Saudi Arabia)', href: '/services/tax-e-invoicing/zatca-integration', icon: 'zatca', desc: 'Fatoora Phase 1 & 2 e-Invoicing' },
+            { label: 'Dubai FTA Integration (UAE)', href: '/services/tax-e-invoicing/dubai-fta-integration', icon: 'fta', desc: 'VAT & Corporate Tax compliance' },
           ],
         },
         {
           heading: 'System Integration',
           href: '/services/system-integration',
           items: [
-            { label: 'Bank API Integration', href: '/services/system-integration/bank-integration', desc: 'Automated reconciliations & H2H' },
-            { label: 'Courier & Logistics Integration', href: '/services/system-integration/courier-integration', desc: 'TCS, DHL, Leopard automated dispatch' },
+            { label: 'Bank API Integration', href: '/services/system-integration/bank-integration', icon: 'bank', desc: 'Automated reconciliations & H2H' },
+            { label: 'Courier & Logistics Integration', href: '/services/system-integration/courier-integration', icon: 'truck', desc: 'TCS, DHL, Leopard automated dispatch' },
           ],
         },
         {
           heading: 'E-Commerce Solutions',
           href: '/services/ecommerce-solutions',
           items: [
-            { label: 'Shopify Plus Solutions', href: '/services/ecommerce-solutions/shopify-solutions', desc: 'Custom apps & bi-directional sync' },
-            { label: 'WordPress & WooCommerce', href: '/services/ecommerce-solutions/wordpress-woocommerce', desc: 'Stores, custom plugins & scaling' },
-            { label: 'E-Commerce Integration', href: '/services/ecommerce-solutions/ecommerce-integration', desc: 'Store linked to ERP, payments & couriers' },
+            { label: 'Shopify Plus Solutions', href: '/services/ecommerce-solutions/shopify-solutions', icon: 'shopify', desc: 'Custom apps & bi-directional sync' },
+            { label: 'WordPress & WooCommerce', href: '/services/ecommerce-solutions/wordpress-woocommerce', icon: 'ecommerce', desc: 'Stores, custom plugins & scaling' },
+            { label: 'E-Commerce Integration', href: '/services/ecommerce-solutions/ecommerce-integration', icon: 'api', desc: 'Store linked to ERP, payments & couriers' },
           ],
         },
       ],
@@ -795,6 +804,8 @@ const pages = {
           titleMain: 'Case Studies',
           titleSub: 'real projects for manufacturing, commerce and finance',
           allLink: { href: '/customers/case-studies', label: 'All case studies' },
+          // Wide screens: the cards stack on top of each other as the visitor scrolls (a slider elsewhere)
+          stack: true,
           items: caseStudyShowcase(),
         },
       },
