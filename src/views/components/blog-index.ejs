@@ -1,0 +1,18 @@
+<%# Blog listing: one card per post (category, date, title, summary, read time) %>
+<section class="section blog-index-section" id="<%= props.id || 'posts' %>">
+  <div class="container">
+    <%- include('../partials/section-header', { props }) %>
+    <div class="blog-grid">
+      <% (props.posts || []).forEach((post) => { %>
+        <article class="blog-card">
+          <a class="blog-card-link" href="/blog/<%= post.slug %>">
+            <span class="blog-card-meta"><span class="blog-card-cat"><%= post.category %></span> <time datetime="<%= post.date %>"><%= post.dateLabel %></time></span>
+            <h3><%= post.title %></h3>
+            <p><%= post.summary %></p>
+            <span class="blog-card-more"><%= post.readMinutes %> min read <%- include('../partials/svg-icon', { iconName: 'arrow-right', iconClass: 'link-arrow' }) %></span>
+          </a>
+        </article>
+      <% }) %>
+    </div>
+  </div>
+</section>

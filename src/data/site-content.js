@@ -6,6 +6,8 @@ const {
 } = require('./case-studies-data')
 const { shareImage } = require('./share-images')
 const { pageHeroes } = require('./page-heroes')
+const { posts: blogPosts } = require('./blog-posts')
+const SITE_URL = 'https://oradigitals.com'
 
 // Listing cards are built from the case study registry so they always match the full case study pages
 function caseStudyCards() {
@@ -626,6 +628,10 @@ const site = {
       label: 'Career',
       href: '/career',
     },
+    {
+      label: 'Blog',
+      href: '/blog',
+    },
   ],
 }
 
@@ -657,6 +663,10 @@ function sitemapCards() {
         ...caseStudiesData.map((cs) => ({ label: cs.slug === 'treet-daraz-integration' ? 'Treet: Daraz integration' : cs.client, href: `/customers/case-studies/${cs.slug}` })),
       ],
     },
+    ...(blogPosts.length ? [{
+      title: 'Blog',
+      list: [{ label: 'All Posts', href: '/blog' }, ...blogPosts.map((p) => ({ label: p.title, href: `/blog/${p.slug}` }))],
+    }] : []),
     {
       title: 'Products',
       list: [
@@ -673,6 +683,7 @@ function sitemapCards() {
         { label: 'Career', href: '/career' },
         { label: 'Internship Program', href: '/career#internship' },
         { label: 'Life at OraDigitals', href: '/about#life' },
+        { label: 'Blog', href: '/blog' },
         { label: 'XML Sitemap', href: '/sitemap.xml' },
       ],
     },
@@ -750,6 +761,83 @@ const lifeGallerySection = {
       ],
     },
   }
+
+// Blog helpers: date label, reading time (about 220 words a minute) and the card data for listings
+const BLOG_PREFIX = 'blog/'
+function blogCard(post) {
+  const words = post.body.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length
+  const dateLabel = new Date(post.date + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+  return { ...post, dateLabel, readMinutes: Math.max(1, Math.round(words / 220)) }
+}
+
+function generateBlogPost(slug) {
+  const raw = blogPosts.find((p) => p.slug === slug)
+  if (!raw) return null
+  const post = blogCard(raw)
+  const url = `${SITE_URL}/blog/${post.slug}`
+  const image = shareImage(`blog-${post.slug}`) || '/public/images/share/oradigitals.png'
+  return {
+    title: `${post.seoTitle || post.title} - OraDigitals`,
+    description: post.summary,
+    image,
+    updated: post.updated || post.date,
+    schema: {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: post.title,
+      description: post.summary,
+      image: `${SITE_URL}${image}`,
+      datePublished: post.date,
+      dateModified: post.updated || post.date,
+      mainEntityOfPage: url,
+      author: { '@type': 'Organization', name: 'OraDigitals', url: SITE_URL },
+      publisher: { '@type': 'Organization', name: 'OraDigitals', logo: { '@type': 'ImageObject', url: `${SITE_URL}/public/icons/icon-512.png` } },
+    },
+    sections: [
+      {
+        component: 'page-hero',
+        props: {
+          titleMain: post.title,
+          titleSub: post.category,
+          text: post.summary,
+          actions: [
+            { label: 'Book a Free Consultation', href: '/contact', style: 'primary' },
+            { label: 'All posts', href: '/blog', style: 'outline' },
+          ],
+          facts: [
+            { value: post.dateLabel, label: 'published' },
+            { value: `${post.readMinutes} min`, label: 'read' },
+          ],
+          visual: {
+            type: 'panels',
+            items: [
+              { icon: 'document', eyebrow: 'Topic', title: post.category },
+              { icon: 'users', eyebrow: 'Written by', title: post.author || 'OraDigitals team' },
+              ...((post.services || []).length ? [{ icon: 'layers', eyebrow: 'Related service', title: navLabel(`/services/${post.services[0]}`) || titleCase(post.services[0]) }] : []),
+            ],
+          },
+        },
+      },
+      {
+        component: 'blog-post',
+        props: {
+          post,
+          relatedServices: (post.services || []).map((serviceSlug) => ({ label: navLabel(`/services/${serviceSlug}`) || titleCase(serviceSlug), href: `/services/${serviceSlug}` })),
+          relatedCaseStudies: (post.caseStudies || []).map((csSlug) => caseStudiesData.find((cs) => cs.slug === csSlug)).filter(Boolean).map((cs) => ({ label: cs.slug === 'treet-daraz-integration' ? 'Treet: Daraz integration' : cs.client, href: `/customers/case-studies/${cs.slug}` })),
+          otherPosts: blogPosts.filter((p) => p.slug !== post.slug).slice(0, 2).map(blogCard),
+        },
+      },
+      {
+        component: 'cta',
+        props: {
+          title: post.ctaTitle || 'Want to talk it through?',
+          text: 'Book a free 30-minute call and we will look at your systems with you.',
+          actions: [{ label: 'Book a Free Consultation', href: '/contact', style: 'primary' }],
+        },
+      },
+    ],
+  }
+}
 
 const pages = {
   '': {
@@ -2271,6 +2359,41 @@ const pages = {
   },
 
   // CONTACT PAGE (with embedded interactive Google Map)
+  blog: {
+    title: 'Blog - OraDigitals',
+    description: 'Practical notes on Oracle ERP, FBR, ZATCA and UAE e-invoicing, and connecting your ERP to banks, couriers and online stores.',
+    sections: [
+      {
+        component: 'page-hero',
+        props: {
+          titleMain: 'Blog',
+          titleSub: 'practical notes on ERP, e-invoicing and integration',
+          text: 'What we learn on client projects, written for the people who run finance, operations and IT.',
+          actions: [
+            { label: 'Book a Free Consultation', href: '/contact', style: 'primary' },
+            { label: 'See our case studies', href: '/customers/case-studies', style: 'outline' },
+          ],
+        },
+      },
+      {
+        component: 'blog-index',
+        props: {
+          id: 'posts',
+          titleMain: 'Latest posts',
+          posts: blogPosts.map(blogCard),
+        },
+      },
+      {
+        component: 'cta',
+        props: {
+          title: 'Have a question we have not covered?',
+          text: 'Ask us on a free 30-minute call.',
+          actions: [{ label: 'Book a Free Consultation', href: '/contact', style: 'primary' }],
+        },
+      },
+    ],
+  },
+
   contact: {
     title: 'Contact Us - OraDigitals',
     description:
@@ -2422,6 +2545,8 @@ Object.entries(pageHeroes({ site, pages, products, caseStudies: caseStudiesData 
 const componentCatalog = {
   hero: { description: 'Home banner: headline, actions, a drifting row of screenshots of software we built, and figures.' },
   'integration-map': { description: 'Home: Oracle, middleware and connected systems joined by dotted lines; every 5 s one route lights up with an orange signal.' },
+  'blog-index': { description: 'Blog listing: a card per post with category, date, title, summary and reading time.' },
+  'blog-post': { description: 'Blog article: body, sources, related services and case studies, and other posts.' },
   'page-hero': { description: 'Inner page hero: two-part heading, actions, facts and a page-specific picture.' },
   customers: { description: 'Customer logo grid (the confirmed customers only).' },
   'case-study-showcase': { description: 'Home case studies: wide cards that move on their own, with counter and arrows.' },
@@ -2507,6 +2632,9 @@ function getPageBySlug(slug = '') {
   if (pages[normalized]) {
     return pages[normalized]
   }
+  if (normalized.startsWith(BLOG_PREFIX)) {
+    return generateBlogPost(normalized.slice(BLOG_PREFIX.length))
+  }
   if (normalized.startsWith(CASE_STUDY_PREFIX)) {
     const page = generateCaseStudyPage(normalized.slice(CASE_STUDY_PREFIX.length))
     // Link the case study to the service pages for the services it used, labelled as in the Services menu
@@ -2541,7 +2669,8 @@ function getProducts() {
 function getAllRoutes() {
   const coreRoutes = Object.keys(pages)
   const csRoutes = caseStudiesData.map((cs) => `${CASE_STUDY_PREFIX}${cs.slug}`)
-  return Array.from(new Set([...coreRoutes, ...csRoutes]))
+  const blogRoutes = blogPosts.map((p) => `${BLOG_PREFIX}${p.slug}`)
+  return Array.from(new Set([...coreRoutes, ...csRoutes, ...blogRoutes]))
 }
 
 module.exports = {

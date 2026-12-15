@@ -1,0 +1,58 @@
+<%# Blog article: body, sources, related services and case studies, and the other posts %>
+<% const post = props.post %>
+<section class="section blog-post-section">
+  <div class="container blog-post-container">
+    <article class="blog-article">
+      <%- post.body %>
+
+      <% if (post.sources && post.sources.length) { %>
+        <div class="blog-sources">
+          <h2>Sources</h2>
+          <ol>
+            <% post.sources.forEach((src) => { %>
+              <li><a href="<%= src.url %>" target="_blank" rel="noopener noreferrer"><%= src.label %></a></li>
+            <% }) %>
+          </ol>
+        </div>
+      <% } %>
+    </article>
+
+    <% if ((props.relatedServices || []).length || (props.relatedCaseStudies || []).length) { %>
+      <div class="cs-related-services">
+        <% if ((props.relatedServices || []).length) { %>
+          <h2 class="cs-related-title">Related services</h2>
+          <div class="cs-related-links">
+            <% props.relatedServices.forEach((s) => { %>
+              <a href="<%= s.href %>" class="cs-related-link"><%= s.label %> <%- include('../partials/svg-icon', { iconName: 'arrow-right', iconClass: 'link-arrow' }) %></a>
+            <% }) %>
+          </div>
+        <% } %>
+        <% if ((props.relatedCaseStudies || []).length) { %>
+          <h2 class="cs-related-title blog-related-cs">Related case studies</h2>
+          <div class="cs-related-links">
+            <% props.relatedCaseStudies.forEach((s) => { %>
+              <a href="<%= s.href %>" class="cs-related-link"><%= s.label %> <%- include('../partials/svg-icon', { iconName: 'arrow-right', iconClass: 'link-arrow' }) %></a>
+            <% }) %>
+          </div>
+        <% } %>
+      </div>
+    <% } %>
+
+    <% if ((props.otherPosts || []).length) { %>
+      <div class="blog-more">
+        <h2>More from the blog</h2>
+        <div class="blog-grid">
+          <% props.otherPosts.forEach((p) => { %>
+            <article class="blog-card">
+              <a class="blog-card-link" href="/blog/<%= p.slug %>">
+                <span class="blog-card-meta"><span class="blog-card-cat"><%= p.category %></span> <time datetime="<%= p.date %>"><%= p.dateLabel %></time></span>
+                <h3><%= p.title %></h3>
+                <span class="blog-card-more"><%= p.readMinutes %> min read <%- include('../partials/svg-icon', { iconName: 'arrow-right', iconClass: 'link-arrow' }) %></span>
+              </a>
+            </article>
+          <% }) %>
+        </div>
+      </div>
+    <% } %>
+  </div>
+</section>

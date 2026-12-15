@@ -302,7 +302,7 @@
   //    after another. Only for content still below the fold at load (nothing on screen ever blinks), and
   //    never for visitors who prefer reduced motion or browsers without IntersectionObserver.
   if (!reduceMotion && 'IntersectionObserver' in window) {
-    var revealables = document.querySelectorAll('main .region-header, main .cards-grid > *, main .split-content, main .split-media, main .gallery-photo, main .process-steps > *, main .tech-group, main .credential');
+    var revealables = document.querySelectorAll('main .region-header, main .cards-grid > *, main .split-content, main .split-media, main .gallery-photo, main .process-steps > *, main .tech-group, main .credential, main .blog-card');
     var io = new IntersectionObserver(function(entries) {
       entries.forEach(function(entry) {
         if (!entry.isIntersecting) return;
