@@ -22,13 +22,13 @@ For content questions, write the answer under the item (*"Keep"*, *"Remove"*, *"
 ## 2. Content questions
 
 ### Company facts
-- [ ] **[You] Address** — the site shows "Building No. 59, Street No. 1, Latifabad, Okara" and "Fateh Town, Okara", while the Google Maps listing embedded on the site says "House 256, Street Number 1, New Latifabad, Okara 56300". Which is correct (and matches the SECP record)? Update Google or the site so they agree.
+- [x] ** Address** — **Answered 15 Dec:** the address on the site is correct. Update the Google Maps listing to match it.
 - [ ] **[You] Offices** — any office besides Okara? Pages mention "headquarters", "our offices", "Dubai team", "Global Delivery & Local Presence", "consulting and development wings".
 - [ ] **[You] Working hours / time zone** — "Mon–Fri 9:00–6:00 (PKT / GST)". Which time zone?
-- [ ] **[You] History (About page timeline)** — founded 2021? SECP incorporation 2023? FBR & ZATCA connectors 2024? UAE work started 2025 or 2026?
+- [x] ** History (About page timeline)** — **Answered 15 Dec:** dates removed; the About panel now lists what we do instead.
 - [x] **Team size / experience** — "decades of combined experience" was only in the About page's How We Work section, removed 11 Dec.
 - [ ] **[You] Inner page heroes** (new, 5 Nov) — every inner page now opens with its own hero: heading, short lead, two buttons, three facts and a picture (info cards, photos or client logos). All the text is in `src/data/page-heroes.js`, one block per page; case study heroes are built from the case study record. Please read them through, especially the facts: **8** customers (Customers page, with D-Translation added 24 Nov), **PSEB registered exporter** (Compliance), **Okara, hybrid roles** (Career), and "clients in Pakistan, Saudi Arabia and the UAE" (About).
-- [ ] **[You] Home hero figures** (new, 4 Nov) — the Home hero now shows a row of figures: **10+** team members (the Team page lists 11 people), **9** enterprise services (confirmed 5 Nov), **3** countries served (Pakistan, UAE, Saudi Arabia), **5+** years in business (founded 2021 per the About page). Confirm or send the real numbers (e.g. projects delivered, clients served); they are in `src/data/site-content.js` under the home hero's `stats`.
+- [x] ** Home hero figures** — **Answered 15 Dec:** 20+ team members, 9+ services, 10+ countries, 50+ customers; applied on Home, About, Services and Customers.
 - [ ] **[You] Home wording (rewritten 15 Dec)** — the Home page copy was edited section by section: headline "Your ERP, tax authority, bank and couriers, working as one system", one supporting line under it, "One team for the systems / your business runs on" (Who We Are), "What we do / nine services, one team", "Case studies / what we built, and what changed". Read it through and say if anything doesn't sound like you. The same review can be done for the other pages, one at a time.
 - [ ] **[You] Departments** — "product engineering division", "legal team" — do these exist?
 - [ ] **[You] Reach** — "tailored for multinational corporations", "automate enterprise systems globally" — accurate?
@@ -37,11 +37,11 @@ For content questions, write the answer under the item (*"Keep"*, *"Remove"*, *"
 ### Team page
 - [x] **CEO & Founder photo** — Muhammad Faisal's photo (cropped to the portrait frame) is at `public/images/team/muhammad-faisal.jpg`; used on the Team page and his director card on the Compliance page. Review the two-paragraph intro.
 - [x] **Director photo for Muhammad Qaiser** — `public/images/team/muhammad-qaiser.jpg`, on his Compliance director card and his Team page card.
-- [ ] **[You] Team photos** — 5 people still show initials: Muhammad Zeeshan Shafi, Tahir Sardar, Hammad, Rizwan and Zain. Send one head-and-shoulders photo per person (named after the person). Also confirm Uzair Farooq's role (shown as "OIC Developer").
+- [x] ** Team photos** — **Answered 15 Dec:** Uzair Farooq is OIC Developer (confirmed). Photos for the other 5 still needed.
 
 ### Customers
-- [ ] **[You] AgileCentral** — in the Customers menu under *Featured Clients* but has no case study; it links to `/customers` as a placeholder. Remove it, or supply a case study? (Its logo file is kept until you decide.)
-- [ ] **[You] Case study filter** — the "Oracle ERP & SCM" filter holds only Treet, whose category is "System Integration & ERP". Which label should be used?
+- [x] ** AgileCentral** — **Answered 15 Dec:** AgileCentral is a customer; kept, case study to follow.
+- [x] ** Case study filter** — **Answered 15 Dec:** renamed to "ERP & Integration".
 
 ### Careers
 - [ ] **[You] Open roles** — Senior Oracle ERP Consultant, Backend Node.js & API Engineer, Oracle APEX Developer — are these open now?
@@ -64,7 +64,7 @@ For content questions, write the answer under the item (*"Keep"*, *"Remove"*, *"
 ### Integration map logos (Home)
 
 ### Software screenshots (Home)
-- [ ] **[You] Treet data in the screenshots** (2 Dec) — the OMS dashboard (Home hero and Treet case study) shows real order numbers, courier tracking numbers and FBR invoice numbers; the dispatch note (Treet case study) shows Treet product names, SKUs and a dispatch number. Confirm Treet is happy for these to be public, or send blurred versions.
+- [x] ** Treet data in the screenshots** — **Answered 15 Dec:** tracking, FBR, dispatch and EBS numbers, SKUs and product names blurred.
 - [ ] **[You] Screenshots for the Home hero** (2 Dec) — the Home hero shows screens of software we built, as on PixelPK: one row of window frames under the buttons, drifting slowly sideways, each with its title and client and a link to the case study or product. **3 of 8 frames have a screenshot now** (Vacuum Forming Quality Prediction and the Treet OMS dashboard, 2 Dec; the PrepSaas dashboard, 11 Dec), so **the row now shows on the live site** with those three. More screenshots make it fuller. Frames without a screenshot are now left out everywhere, locally too (15 Dec). Send one screenshot per frame (a full-screen capture of the main screen, about 1600 × 1000 px or larger, PNG; blur or use test data for customer names, phone numbers and amounts):
   1. ~~Treet Order Management System: the order dashboard~~ (done 2 Dec)
   2. Treet Daraz orders in the OMS

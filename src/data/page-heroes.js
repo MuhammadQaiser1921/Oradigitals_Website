@@ -26,7 +26,7 @@ function pageHeroes({ site, pages, products, caseStudies }) {
       text: 'We implement and support Oracle ERP, connect it to tax authorities, banks, couriers and online stores, and build the custom applications around it.',
       actions: [SERVICES_CTA, { label: 'See case studies', href: '/customers/case-studies', style: 'outline' }],
       facts: [
-        { value: '9', label: 'core services' },
+        { value: '9+', label: 'core services' },
         { value: 'PK · KSA · UAE', label: 'tax authorities covered' },
         { value: '2021', label: 'delivering since' },
       ],
@@ -419,12 +419,12 @@ function pageHeroes({ site, pages, products, caseStudies }) {
       titleSub: 'Oracle ERP, compliance and integration specialists',
       lead: 'One team in Okara building and supporting',
       leadAccent: 'the systems businesses run on.',
-      text: 'Since 2021 we have grown from Oracle database consulting into ERP, tax e-invoicing, integration and custom software work for clients in Pakistan, Saudi Arabia and the UAE.',
+      text: 'We work on Oracle ERP, tax e-invoicing, integration and custom software for 50+ customers in 10+ countries, including Pakistan, Saudi Arabia and the UAE.',
       actions: [{ label: 'Book a Free Consultation', href: '/contact', style: 'primary' }, { label: 'Meet the team', href: '#team', style: 'outline' }],
       facts: [
-        { value: '2021', label: 'founded' },
-        { value: '10+', label: 'team members' },
-        { value: '3', label: 'countries served' },
+        { value: '20+', label: 'team members' },
+        { value: '50+', label: 'customers' },
+        { value: '10+', label: 'countries served' },
       ],
       visual: {
         type: 'photos',
@@ -471,9 +471,9 @@ function pageHeroes({ site, pages, products, caseStudies }) {
       text: 'From Oracle EBS and order management for Treet to UAE tax automation for InvestMenter, these are the companies we work with.',
       actions: [{ label: 'Read the case studies', href: '/customers/case-studies', style: 'primary' }, { label: 'Book a Free Consultation', href: '/contact', style: 'outline' }],
       facts: [
-        { value: '10', label: 'customers' },
+        { value: '50+', label: 'customers' },
         { value: `${caseStudies.length}`, label: 'case studies' },
-        { value: 'PK · KSA · UAE', label: 'countries' },
+        { value: '10+', label: 'countries' },
       ],
       visual: {
         type: 'logos',

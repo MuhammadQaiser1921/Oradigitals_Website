@@ -289,7 +289,7 @@ const clientReviews = [
 // Filter buttons above the case study cards (Customers and Case Studies pages)
 const caseStudyCategories = [
   { key: 'all', label: 'All Case Studies' },
-  { key: 'erp', label: 'Oracle ERP & SCM' },
+  { key: 'erp', label: 'ERP & Integration' },
   { key: 'commerce', label: 'Commerce & Logistics' },
   { key: 'fintech', label: 'FinTech & Corporate Tax' },
 ]
@@ -861,9 +861,9 @@ const pages = {
           // Figures the site already supports (Team page, Services page, client countries, About timeline); the
           // service count is confirmed, the others still need confirming before launch
           stats: [
-            { value: '10+', label: 'Team members' },
-            { value: '9', label: 'Services' },
-            { value: '3', label: 'Countries served' },
+            { value: '20+', label: 'Team members' },
+            { value: '9+', label: 'Services' },
+            { value: '10+', label: 'Countries served' },
             { value: '5+', label: 'Years in business' },
           ],
         },
@@ -1930,13 +1930,13 @@ const pages = {
           titleMain: 'Who we are',
           titleSub: 'one team for Oracle and the systems around it',
           timeline: [
-            { year: '2021', title: 'Founded in Okara', text: 'Started with Oracle database consulting.' },
-            { year: '2023', title: 'Incorporated', text: 'Registered with SECP as ORADIGITALS (PRIVATE) LIMITED.' },
-            { year: 'Today', title: 'ERP, e-invoicing and integration', text: 'Oracle EBS and Fusion, FBR, ZATCA and UAE FTA, banks, couriers and online stores, for clients in Pakistan, Saudi Arabia and the UAE.' },
+            { year: 'Oracle', title: 'ERP implementation and support', text: 'Oracle EBS and Fusion Cloud, Oracle APEX and database work.' },
+            { year: 'Compliance', title: 'Tax e-invoicing', text: 'FBR, ZATCA and UAE FTA, connected straight to your ERP.' },
+            { year: 'Integration', title: 'Systems that work as one', text: 'Banks, couriers, online stores and custom applications.' },
           ],
           text: 'OraDigitals is a software and consulting company in Okara, Pakistan. We work on Oracle EBS and Fusion Cloud, FBR, ZATCA and UAE FTA e-invoicing, bank, courier and online store integrations, and custom applications for clients in Pakistan, Saudi Arabia and the UAE.',
           list: [
-            'Clients in Pakistan, Saudi Arabia and the UAE',
+            'Clients in 10+ countries, including Pakistan, Saudi Arabia and the UAE',
             'One team that builds, connects and supports your systems',
           ],
         },
