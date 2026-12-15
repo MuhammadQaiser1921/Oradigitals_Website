@@ -465,15 +465,6 @@ const site = {
       label: 'Services',
       href: '/services',
       isMega: true,
-      // Strip along the bottom of the menu: a real project with its screenshot, plus the consultation button
-      feature: {
-        image: '/public/images/work/treet-oms-dashboard.jpg',
-        eyebrow: 'Featured project',
-        title: 'Treet Corporation: Oracle EBS connected to Daraz and their online store',
-        href: '/customers/case-studies/treet-corporation',
-        linkLabel: 'Read the case study',
-        cta: { label: 'Book a Free Consultation', href: '/contact' },
-      },
       groups: [
         {
           heading: 'ERP, Apps & Data',
