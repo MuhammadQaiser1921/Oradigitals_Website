@@ -6527,3 +6527,30 @@ a.page-hero-panel:hover {
 @media (max-width: 640px) {
   .blog-more .blog-grid { grid-template-columns: 1fr; }
 }
+
+/* Blog: tables (scroll sideways on phones instead of squeezing) */
+.blog-article table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.25rem 0 1.5rem;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+.blog-article th,
+.blog-article td {
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--border, #e2e8f0);
+  text-align: left;
+  vertical-align: top;
+  min-width: 120px;
+}
+.blog-article th {
+  background: #0f1c28;
+  color: #fff;
+  font-weight: 600;
+}
+.blog-article tbody tr:nth-child(even) td {
+  background: #f8fafc;
+}

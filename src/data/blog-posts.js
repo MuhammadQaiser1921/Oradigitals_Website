@@ -5,63 +5,125 @@
 const posts = [
   {
     slug: 'fbr-digital-invoicing-erp',
-    title: 'FBR digital invoicing: what changes for your ERP',
-    seoTitle: 'FBR Digital Invoicing: What Changes for Your ERP',
+    title: 'FBR digital invoicing: a complete guide for your ERP',
+    seoTitle: 'FBR Digital Invoicing Guide: Integrators, Deadlines, ERP',
     category: 'Tax & e-invoicing',
     date: '2026-12-15',
     author: 'OraDigitals team',
-    summary: 'Every sales tax registered business in Pakistan now has to issue invoices through FBR. Here is what that means for the system you invoice from, and what to check before you connect it.',
+    summary: 'Goods go to FBR, services to your province. Which system applies to your business, the licensed integrators you can use, the deadlines, and what changes inside your ERP.',
     services: ['tax-e-invoicing/fbr-integration', 'tax-e-invoicing', 'oracle-erp'],
     caseStudies: ['treet-corporation'],
     ctaTitle: 'Need your ERP connected to FBR?',
     sources: [
-      { label: 'KPMG Pakistan: brief on FBR integration deadlines (SRO 709(I)/2025), April 2025', url: 'https://assets.kpmg.com/content/dam/kpmg/pk/pdf/2025/04/A-Brief-on-Integration-Deadlines.pdf' },
-      { label: 'EY Tax News: Pakistan mandates e-invoicing for all sales tax registered persons, 30 April 2025', url: 'https://taxnews.ey.com/news/2025-0968' },
-      { label: 'KPMG: Pakistan compliance deadlines for e-invoicing (SRO 1413(I)/2025), August 2025', url: 'https://kpmg.com/us/en/taxnewsflash/news/2025/08/pakistan-compliance-deadlines-e-invoicing.html' },
-      { label: 'Dawn: FBR extends e-invoicing deadlines, September 2025', url: 'https://www.dawn.com/news/1944640' },
+      { label: 'EY Tax News: Pakistan mandates digital invoicing for all sales tax registered persons (SRO 709(I)/2025), 30 April 2025', url: 'https://globaltaxnews.ey.com/news/2025-0968' },
+      { label: 'KPMG Pakistan: brief on the integration rules for licensed integrators, February 2025', url: 'https://assets.kpmg.com/content/dam/kpmg/pk/pdf/2025/02/A-Brief-on-Integration-Rules.pdf' },
+      { label: 'KPMG Pakistan: brief on integration deadlines, April 2025', url: 'https://assets.kpmg.com/content/dam/kpmg/pk/pdf/2025/04/A-Brief-on-Integration-Deadlines.pdf' },
+      { label: 'Express Tribune: e-invoice deadlines phased by turnover, 2 August 2025', url: 'https://tribune.com.pk/story/2559223/trader-e-invoice-deadline-extended' },
+      { label: 'Dawn: FBR extends e-invoicing deadlines (SRO 1852(I)/2025), September 2025', url: 'https://www.dawn.com/news/1944640' },
+      { label: 'Pakera: FBR digital invoicing, licensed integrators, PRAL and IRIS steps, checked November 2026', url: 'https://pakera.pk/fbr-digital-invoicing-licensed-integrators-pral-iris-steps/' },
+      { label: 'FBR: Digital Invoicing legal provisions', url: 'https://urdu.fbr.gov.pk/di-legal-provisions/173967/173968' },
       { label: 'FBR: Technical documentation for the Digital Invoicing API, v1.12, July 2025', url: 'https://download1.fbr.gov.pk/Docs/20257301172130815TechnicalDocumentationforDIAPIV1.12.pdf' },
       { label: 'FBR: Sales Tax General Order 01 of 2026', url: 'https://download1.fbr.gov.pk/Docs/2026331133557466STGO01of2026.pdf' },
       { label: 'KPMG Pakistan: tax alert on STGO 01 of 2026, March 2026', url: 'https://assets.kpmg.com/content/dam/kpmg/pk/pdf/2026/03/Tax-Alert.pdf' },
-      { label: 'FBR: Point of Sale integration booklet, May 2025', url: 'https://download1.fbr.gov.pk/Docs/202551615541769POSBooklet.pdf' },
+      { label: 'FBR: Point of Sale integration booklet for Tier-1 retailers, May 2025', url: 'https://download1.fbr.gov.pk/Docs/202551615541769POSBooklet.pdf' },
+      { label: 'KPRA: Restaurant Invoice Monitoring System (RIMS) integration', url: 'https://kpra.gov.pk/docs/rims.html' },
     ],
     body: `
-<p>For years, only large retailers had to connect their tills to the Federal Board of Revenue. That has changed. Since 2025, FBR has required <strong>every sales tax registered business</strong> to issue its invoices through FBR's Digital Invoicing system, with deadlines phased in by type and size of business.</p>
-<p>If you invoice from Oracle EBS, Fusion Cloud, another ERP or your own software, this is what it means in practice.</p>
+<p>For years, only large retailers had to connect their tills to the Federal Board of Revenue. That has changed. Since 2025, FBR has required <strong>every sales tax registered business</strong> to issue its invoices through FBR's Digital Invoicing system, phased in by legal form, turnover and whether you import. At the same time, the provinces run their own systems for sales tax on <strong>services</strong>.</p>
+<p>This guide explains which system applies to your business, which integration routes and licensed integrators are available, what changes inside your ERP, and how to plan the work.</p>
 
-<h2>What the rules ask for</h2>
-<p>SRO 709(I)/2025, issued in April 2025, extended digital invoicing to all sales tax registered persons. Later notifications (SRO 1413(I)/2025 and SRO 1852(I)/2025) moved the dates and phased them by turnover and business type, and added the requirement to integrate through a licensed integrator. FBR has continued to adjust the rules since, so check the latest notification for your category before you plan.</p>
-<p>In short, each sales tax invoice you issue has to be sent to FBR when it is created. FBR returns a unique <strong>FBR invoice number</strong>, which is printed on the invoice together with a <strong>QR code</strong>.</p>
-<div class="blog-callout"><p><strong>Not the same as Tier-1 POS integration.</strong> Large retailers have connected their point-of-sale systems to FBR since 2019. Digital invoicing is the newer, wider scheme for invoices from any registered business. A retailer may need both.</p></div>
+<div class="blog-callout"><p><strong>In short:</strong> goods are taxed federally, so goods invoices go to <strong>FBR Digital Invoicing</strong>. Services are taxed by the provinces, so services invoices go to the <strong>provincial authority</strong> (PRA, SRB, KPRA or BRA). Large retailers also have <strong>Tier-1 POS integration</strong>. Many businesses need more than one.</p></div>
 
-<h2>What changes in your ERP</h2>
-<p>Invoicing stops being a purely internal step. In practice:</p>
+<h2>1. Goods or services: which authority you deal with</h2>
+<p>Pakistan splits sales tax by what you sell:</p>
 <ul>
-  <li><strong>Every invoice makes a call to FBR.</strong> The invoice is posted, sent to FBR, and the FBR invoice number and QR code come back and are stored against it.</li>
-  <li><strong>Invoice data has to be complete.</strong> Buyer details, item descriptions, quantities, rates and tax amounts are checked. Gaps that never mattered on paper now stop an invoice.</li>
-  <li><strong>The printed invoice changes.</strong> Your invoice layout needs space for the FBR invoice number and the QR code.</li>
-  <li><strong>Corrections follow FBR's rules.</strong> Sales Tax General Order 01 of 2026 allows an invoice issued in error to be corrected or cancelled within 72 hours. After that, a credit or debit note is the way to fix it.</li>
+  <li><strong>Sales tax on goods</strong> is collected by FBR under the Sales Tax Act 1990. Invoices for goods go through <strong>FBR Digital Invoicing</strong>.</li>
+  <li><strong>Sales tax on services</strong> is collected by the province where the service is provided: the Punjab Revenue Authority (PRA), the Sindh Revenue Board (SRB), the Khyber Pakhtunkhwa Revenue Authority (KPRA) and the Balochistan Revenue Authority (BRA). Each runs its own invoice reporting system for the service sectors it has notified.</li>
 </ul>
+<p>A business that sells both, such as a manufacturer that also charges for installation, or a retailer with a restaurant, will usually report goods invoices to FBR and taxable services invoices to the province.</p>
 
-<h2>How the connection works</h2>
-<p>FBR's Digital Invoicing API is a web service. Each request carries a security token that identifies your business, issued through PRAL, FBR's technology company. You test against FBR's sandbox first, then switch to production with your production token.</p>
-<p>There are two common ways to connect an ERP:</p>
+<h2>2. Which category needs what</h2>
+<table>
+  <thead><tr><th>Your business</th><th>What applies</th><th>System</th></tr></thead>
+  <tbody>
+    <tr><td>Company registered for sales tax (manufacturer, distributor, importer, wholesaler)</td><td>Every sales tax invoice for goods issued digitally</td><td>FBR Digital Invoicing</td></tr>
+    <tr><td>Individual or AOP registered for sales tax</td><td>The same, on the later phased deadlines</td><td>FBR Digital Invoicing</td></tr>
+    <tr><td>Tier-1 retailer (for example, a unit of a national or international chain)</td><td>Every point-of-sale receipt reported in real time</td><td>FBR POS integration (and Digital Invoicing for any business-to-business sales)</td></tr>
+    <tr><td>Restaurants, hotels, caterers and other notified services in Punjab</td><td>Service invoices reported to PRA</td><td>PRA Electronic Invoice Monitoring System (eIMS)</td></tr>
+    <tr><td>Notified services in Sindh (for example restaurants, hotels, salons)</td><td>Service invoices reported to SRB, with SRB invoice ID and QR code</td><td>SRB POS / e-invoicing integration</td></tr>
+    <tr><td>Restaurants in Khyber Pakhtunkhwa</td><td>Service invoices reported to KPRA</td><td>KPRA Restaurant Invoice Monitoring System (RIMS)</td></tr>
+    <tr><td>Notified services in Balochistan</td><td>Service invoices reported to BRA</td><td>BRA POS integration</td></tr>
+  </tbody>
+</table>
+<p>Which service sectors each province has notified changes over time, so check the current list with the authority in your province.</p>
+
+<h2>3. FBR Digital Invoicing deadlines</h2>
+<p>SRO 709(I)/2025 (April 2025) first made digital invoicing compulsory for all sales tax registered persons. FBR then replaced and extended the dates. The phased timetable reported for SRO 1852(I)/2025 (September 2025) was:</p>
+<table>
+  <thead><tr><th>Category</th><th>Register by</th><th>Finish testing by</th><th>Go live by</th></tr></thead>
+  <tbody>
+    <tr><td>Public companies, all importers, companies with turnover over Rs1 billion</td><td>15 Oct 2025</td><td>25 Oct 2025</td><td>1 Nov 2025</td></tr>
+    <tr><td>Companies with turnover Rs100 million to Rs1 billion</td><td>25 Oct 2025</td><td>31 Oct 2025</td><td>15 Nov 2025</td></tr>
+    <tr><td>Companies with turnover up to Rs100 million</td><td>15 Nov 2025</td><td>25 Nov 2025</td><td>1 Dec 2025</td></tr>
+    <tr><td>Individuals and AOPs with turnover over Rs100 million</td><td>10 Oct 2025</td><td>25 Oct 2025</td><td>1 Nov 2025</td></tr>
+    <tr><td>All other registered persons</td><td>10 Dec 2025</td><td>25 Dec 2025</td><td>31 Dec 2025</td></tr>
+  </tbody>
+</table>
+<p>All of these dates have now passed. FBR has announced further relief for some groups since, so if you are not yet integrated, check the latest notification and speak to your tax advisor about your position. Missing the deadlines can lead to penalties under section 33 of the Sales Tax Act.</p>
+
+<h2>4. Your integration options</h2>
+<p>FBR does not supply invoicing software. It publishes the API documentation and lets you connect in one of two ways, chosen in IRIS under Digital Invoicing:</p>
+<h3>Manual invoice generation</h3>
+<p>Invoices are typed into FBR's portal one by one. This can work for a business with a handful of invoices a month, but it means entering every invoice twice: once in your own system and once in FBR's.</p>
+<h3>API integration through a licensed integrator</h3>
+<p>Your billing system sends each invoice to FBR automatically. FBR's rules (rule 150XF of the Sales Tax Rules) require API integration to go through a <strong>licensed integrator</strong>, and FBR publishes a list of licensed integrators with their licence numbers. Reports in late 2026 named eight, including:</p>
+<ul>
+  <li><strong>PRAL</strong>, FBR's own technology company, which integrates on request without charge</li>
+  <li><strong>Haball</strong></li>
+  <li><strong>EY Ford Rhodes</strong></li>
+  <li>WebDNAWorks, OpenPort Pakistan, TMR Consulting, NatureTech and Dynamic Resources</li>
+</ul>
+<p>Check FBR's current list before choosing; integrators are added and the list changes. Sales Tax General Order 01 of 2026 is reported to allow a business to use more than one licensed integrator, which helps when different systems (for example an ERP and a POS) issue invoices. Private integrators may charge for their service within limits FBR sets.</p>
+
+<h3>Where your ERP fits in</h3>
+<p>The licensed integrator connects to FBR. Your ERP still has to send the integrator complete, correct invoices and store what comes back. That part is the bulk of the work, and it is where most problems appear. There are two common designs:</p>
 <ol>
-  <li><strong>Direct from the ERP.</strong> A program inside the ERP calls FBR when an invoice is completed. This suits Oracle EBS and Fusion, where we can add the call to the existing invoice process.</li>
-  <li><strong>Through middleware.</strong> A small service sits between the ERP and FBR, takes invoices from the ERP, sends them, and writes the FBR number back. This is useful when several systems (an ERP, a POS and an online store) all issue invoices.</li>
+  <li><strong>Direct from the ERP.</strong> A program inside Oracle EBS, Fusion or your ERP calls the integrator's API when an invoice is completed, then writes the FBR invoice number and QR data back onto the invoice. Simple when one system issues all invoices.</li>
+  <li><strong>Through middleware.</strong> A small service collects invoices from the ERP, POS and online store, sends them through the integrator, handles retries, and writes results back to each system. Better when several systems issue invoices.</li>
+</ol>
+<p>We have connected Oracle ERP to FBR through Haball. The same approach works with other licensed integrators.</p>
+
+<h2>5. The step-by-step process</h2>
+<ol>
+  <li><strong>Choose the route in IRIS.</strong> Under Digital Invoicing, choose API integration and select PRAL or another licensed integrator. A private integrator must accept your request in IRIS.</li>
+  <li><strong>Give the technical details.</strong> Contact person, software and version, whether it runs on-premise or in the cloud, and the IP address your system calls from, which is whitelisted.</li>
+  <li><strong>Test in the sandbox.</strong> Send test invoices covering each kind of sale you make (standard rate, reduced rate, exempt, exports, credit and debit notes) until each one succeeds.</li>
+  <li><strong>Get the production token.</strong> Once testing is complete, a production security token is issued and your system switches to live invoicing.</li>
+  <li><strong>Go live and monitor.</strong> Watch for rejected invoices daily in the first weeks.</li>
 </ol>
 
-<h2>Questions to answer before you start</h2>
+<h2>6. What changes inside your ERP</h2>
 <ul>
-  <li>Which systems issue sales tax invoices today: the ERP only, or also a POS, an online store or spreadsheets?</li>
-  <li>Is your customer and item data complete enough to pass FBR's checks?</li>
-  <li>What should happen if the internet is down when an invoice is posted? Queuing invoices and sending them when the connection returns is a common approach; agree it with your tax advisor.</li>
-  <li>Who in finance will watch for rejected invoices, and how will they be fixed within the 72-hour window?</li>
-  <li>Which licensed integrator will you use, and who supports the connection after go-live?</li>
+  <li><strong>Every invoice makes a call.</strong> The invoice is completed, sent, and the FBR invoice number and QR code come back and are stored against it.</li>
+  <li><strong>Master data has to be complete.</strong> Expect checks on the buyer's NTN or CNIC and registration status, item descriptions and HS codes, units, rates, sale type and tax amounts. Gaps that never mattered on paper now stop an invoice. Confirm the exact fields against FBR's current API documentation.</li>
+  <li><strong>The printed invoice changes.</strong> Your layout needs space for the FBR invoice number and QR code.</li>
+  <li><strong>Every sale is covered.</strong> Digital invoicing covers the sales you report in your return, so check exports and zero-rated sales are included too.</li>
+  <li><strong>Corrections follow FBR's rules.</strong> Mistakes are corrected with credit and debit notes, which also go through the system. STGO 01 of 2026 is reported to allow a short window, 72 hours, to correct genuine errors.</li>
+</ul>
+
+<h2>7. Questions to answer before you start</h2>
+<ul>
+  <li>Do you sell goods, services, or both, and in which provinces?</li>
+  <li>Which systems issue invoices today: the ERP only, or also a POS, an online store or spreadsheets?</li>
+  <li>Which licensed integrator will you use, and what does it cost per invoice or per year?</li>
+  <li>Is your customer and item data (NTN, CNIC, HS codes) complete?</li>
+  <li>What happens if the connection drops when an invoice is posted? Queuing and resending is common; agree the approach with your advisor.</li>
+  <li>Who in finance watches for rejected invoices, and who supports the integration after go-live?</li>
 </ul>
 
 <h2>Where to start</h2>
-<p>Start with an inventory of every place an invoice is created, then fix the master data. The connection itself is usually the smaller part of the work. The bigger part is making sure every invoice, from every system, has what FBR needs.</p>
-<p><em>Last checked 15 December 2026. FBR changes these rules often; this post is a practical guide, not tax advice. Confirm the current notification for your business with FBR or your tax advisor.</em></p>
+<p>List every place an invoice is created, split by goods and services, and note which authority each one reports to. Then clean the master data. The connection itself is usually the smaller part of the work; making sure every invoice, from every system, carries what FBR and your province need is the bigger part.</p>
+<p><em>Last checked 15 December 2026. FBR and the provincial authorities change these rules often, and some details above come from reports by tax firms and newspapers rather than the notifications themselves. This post is a practical guide, not tax advice: confirm the current rules for your business with FBR, your provincial authority or your tax advisor.</em></p>
 `,
   },
   {
