@@ -6789,3 +6789,6 @@ a.page-hero-panel:hover {
   .blog-article .split-branches{grid-template-columns:1fr}
   .blog-article .split-branches::before{display:none}
 }
+.blog-article .split-branches.split-2{grid-template-columns:repeat(2,1fr)}
+.blog-article .split-branches.split-2::before{left:25%;right:25%}
+@media (max-width:760px){.blog-article .split-branches.split-2{grid-template-columns:1fr}}
