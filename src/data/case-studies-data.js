@@ -654,7 +654,7 @@ function generateCaseStudyPage(rawSlug) {
     },
     sections: [
       {
-        component: 'page-hero',
+        component: 'page-header',
         props: caseStudyHero(cs),
       },
       {

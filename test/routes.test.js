@@ -431,7 +431,7 @@ async function runTests() {
         const problems = [];
         for (const p of paths) {
           const body = await new Promise((done) => http.get(`http://localhost:${port}${p}`, (r) => { let b = ''; r.on('data', (c) => b += c); r.on('end', () => done(b)); }));
-          if (!body.includes('class="hero hero-dark page-hero"') && !body.includes('class="hero page-hero page-hero-light"') && !body.includes('class="page-header')) problems.push(`${p}: no page hero or page header`);
+          if (!body.includes('class="hero hero-dark page-hero"') && !body.includes('class="hero page-hero page-hero-light') && !body.includes('class="page-header')) problems.push(`${p}: no page hero or page header`);
           if ((body.match(/<h1[\s>]/g) || []).length !== 1) problems.push(`${p}: not exactly one H1`);
         }
         if (problems.length || !paths.length) {
@@ -458,7 +458,6 @@ async function runTests() {
         assert.ok(body.includes('Oracle Financials Cloud'), 'Missing English Oracle ERP content');
         assert.ok(body.includes('class="hero page-hero page-hero-light"'), 'Service page should open with its page hero');
         assert.ok(!body.includes('<body class="has-hero">'), 'Light service hero: the header stays solid above it');
-        assert.ok(!body.includes('aria-label="Breadcrumb"'), 'Inner pages should not show a breadcrumb trail');
         assert.strictEqual((body.match(/<h1[\s>]/g) || []).length, 1, 'Service page should have exactly one H1');
         assert.ok(/<h1 class="page-hero-title">\s*<span class="page-hero-title-main">Oracle ERP</.test(body), 'Page hero heading should be the page H1');
         assert.ok(body.includes('class="nav-link active">Services'), 'Services menu item should be highlighted on a service page');
@@ -487,9 +486,9 @@ async function runTests() {
         assert.ok(body.includes('The challenge'), 'Missing English Challenge header');
         assert.ok(body.includes('The solution: a custom order management system'), 'Missing English Solution header');
         assert.ok(body.includes('Treet Corporation'), 'Missing Treet Corporation client name');
-        assert.ok(!body.includes('aria-label="Breadcrumb"'), 'Case study page should not show a breadcrumb trail');
+        assert.ok(body.includes('class="page-header page-header-case"'), 'Case study should open with its magazine-style header');
         assert.strictEqual((body.match(/<h1[\s>]/g) || []).length, 1, 'Case study page should have exactly one H1');
-        assert.ok(/<h1 class="page-hero-title">\s*<span class="page-hero-title-main">Treet Corporation</.test(body), 'Case study hero should carry the H1');
+        assert.ok(/<h1 class="page-header-title">A custom order management system/.test(body), "Case study header should carry the H1");
         assert.ok(!body.includes('class="cs-single-title"'), 'Case study article should not repeat the title under the hero');
         assert.ok(/class="nav-link active">\s*Customers/.test(body), 'Customers menu item should be highlighted on a case study');
         assert.ok(!body.includes('class="lang-selector"'), 'Found lang-selector on single case study page');

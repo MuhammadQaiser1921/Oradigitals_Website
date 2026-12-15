@@ -2524,7 +2524,7 @@ Object.keys(pages)
 // Every inner page opens with its own hero (the landing page already has one)
 Object.entries(pageHeroes({ site, pages, products, caseStudies: caseStudiesData })).forEach(([slug, props]) => {
   // Service pages get the light hero with a picture of the work (hero-visuals.js) and the client logos under it
-  if (heroVisuals[slug]) props = { ...props, ...heroVisuals[slug], logos: heroLogos }
+  if (heroVisuals[slug]) props = { ...props, ...heroVisuals[slug], logos: slug.startsWith('services/') ? heroLogos : null }
   pages[slug].sections.unshift({ component: props.component || 'page-hero', props })
 })
 

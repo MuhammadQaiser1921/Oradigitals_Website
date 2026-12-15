@@ -606,24 +606,25 @@ function pageHeroes({ site, pages, products, caseStudies }) {
 }
 
 // Hero for a case study page, built from its record
+// Case study: a magazine-style light header (client logo, the headline, client facts, then the real screenshot
+// when the case study has one). The at-a-glance results follow straight after in the article.
 function caseStudyHero(cs) {
+  const src = cs.screenshot && cs.screenshot.src
+  const inBody = src && (cs.contentHtml || '').match(new RegExp(`<img src="${src}" alt="([^"]*)"`))
   return {
-    titleMain: cs.client,
-    titleSub: cs.title,
+    size: 'case',
+    crumbs: [{ label: 'Customers', href: '/customers' }, { label: 'Case studies', href: '/customers/case-studies' }, { label: cs.client }],
+    logo: cs.clientLogo,
+    client: cs.client,
+    tag: cs.category,
+    title: cs.title,
     text: cs.subtitle,
-    actions: [
-      { label: 'Discuss a similar project', href: '/contact', style: 'primary' },
-      { label: 'All case studies', href: '/customers/case-studies', style: 'outline' },
-    ],
-    facts: (cs.metrics || cs.highlights || []).slice(0, 3).map(({ value, label }) => ({ value, label })),
-    visual: {
-      type: 'panels',
-      items: [
-        { logo: cs.clientLogo, eyebrow: 'Client', title: cs.client, text: cs.location },
-        { icon: 'layers', eyebrow: 'Industry', title: cs.industry },
-        { icon: 'code', eyebrow: 'Technology', title: (cs.techStack || []).slice(0, 4).join(' · ') },
-      ],
-    },
+    facts: [
+      { label: 'Industry', value: cs.industry },
+      ...(cs.location ? [{ label: 'Location', value: cs.location }] : []),
+      { label: 'Built with', value: (cs.techStack || []).slice(0, 3).join(' · ') },
+    ].filter((f) => f.value),
+    image: src ? { src, alt: inBody ? inBody[1] : `${cs.client}: screenshot of the system we built` } : null,
   }
 }
 

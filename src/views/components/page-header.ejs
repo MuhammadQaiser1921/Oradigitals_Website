@@ -2,7 +2,7 @@
     a short line, then optional meta (date, read time) or contact links. No picture, no wave: the content starts
     straight after it. Selling pages keep page-hero. %>
 <% const external = (href) => /^https?:/.test(href || '') ? ' target="_blank" rel="noopener noreferrer"' : '' %>
-<header class="page-header<%= props.size === 'article' ? ' page-header-article' : '' %>">
+<header class="page-header<%= props.size ? ' page-header-' + props.size : '' %>">
   <div class="container page-header-inner">
     <% if (props.crumbs && props.crumbs.length) { %>
       <nav class="page-header-crumbs" aria-label="Breadcrumb">
@@ -13,6 +13,9 @@
         </ol>
       </nav>
     <% } %>
+    <% if (props.logo) { %>
+      <p class="page-header-client"><img src="<%= props.logo %>"<%- imgSize(props.logo) %> alt="" /><span><%= props.client %></span><% if (props.tag) { %><em><%= props.tag %></em><% } %></p>
+    <% } %>
     <h1 class="page-header-title"><%= props.title %></h1>
     <% if (props.text) { %><p class="page-header-text"><%= props.text %></p><% } %>
     <% if (props.meta && props.meta.length) { %>
@@ -21,6 +24,14 @@
           <li><% if (item.datetime) { %><time datetime="<%= item.datetime %>"><%= item.label %></time><% } else { %><%= item.label %><% } %></li>
         <% }) %>
       </ul>
+    <% } %>
+    <% if (props.facts && props.facts.length) { %>
+      <dl class="page-header-facts">
+        <% props.facts.forEach((fact) => { %><div><dt><%= fact.label %></dt><dd><%= fact.value %></dd></div><% }) %>
+      </dl>
+    <% } %>
+    <% if (props.image) { %>
+      <figure class="page-header-image"><img src="<%= props.image.src %>"<%- imgSize(props.image.src) %> alt="<%= props.image.alt || '' %>" loading="eager" /></figure>
     <% } %>
     <% if (props.links && props.links.length) { %>
       <ul class="page-header-links">

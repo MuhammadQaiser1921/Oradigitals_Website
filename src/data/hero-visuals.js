@@ -159,6 +159,37 @@ const heroVisuals = {
   ], 'Decisions from the data you already have'),
 }
 
+// Products: a centred heading over a wide product window (an illustration of the screen, until real screenshots
+// of EastFTP and Pimidrome are supplied). Rows are examples; the running row's bar fills while it is on screen.
+const eastftpWindow = {
+  title: 'EastFTP · transfer queue',
+  columns: ['File', 'Server', 'Schedule', 'Status'],
+  rows: [
+    { cells: ['statements_2026-12-15.xml', 'ftps.bank.example', 'Daily 06:00', 'Downloaded'], state: 'ok' },
+    { cells: ['stock_feed.csv', 'ftps.supplier.example', 'Every 15 min', 'Downloading'], state: 'run' },
+    { cells: ['orders_batch_0412.json', 'ftps.partner.example', 'Hourly', 'Retry 2 of 3'], state: 'warn' },
+    { cells: ['price_list.csv', 'ftps.supplier.example', 'Daily 22:00', 'Queued'], state: 'wait' },
+  ],
+  footer: 'Audit log: every transfer recorded with time, size and checksum',
+}
+const pimidromeWindow = {
+  title: 'Pimidrome · migration batch 14 of 20',
+  columns: ['Source column', 'Target field', 'Rule', 'Check'],
+  rows: [
+    { cells: ['CUST_NM', 'customer.name', 'Trim spaces', 'Valid'], state: 'ok' },
+    { cells: ['INV_DT', 'invoice.date', 'DD/MM/YYYY to ISO date', 'Valid'], state: 'ok' },
+    { cells: ['AMT', 'invoice.total', 'Decimal, 2 places', '3 rows rejected'], state: 'warn' },
+    { cells: ['CURR', 'invoice.currency', 'Map PKR, SAR, AED', 'Converting'], state: 'run' },
+  ],
+  footer: 'Checkpoint saved: the batch resumes here if it stops',
+}
+const productHero = (windows) => ({ theme: 'light', layout: 'stacked', visual: { type: 'windows', windows, caption: 'Illustration of the screen with example data' } })
+Object.assign(heroVisuals, {
+  products: productHero([eastftpWindow, pimidromeWindow]),
+  'products/eastftp': productHero([eastftpWindow]),
+  'products/pimidrome': productHero([pimidromeWindow]),
+})
+
 // Client logos shown under the light service heroes (same clients as the landing page's "Trusted by" row)
 const heroLogos = [
   { name: 'Treet Corporation', src: '/public/images/treet-logo.png' },

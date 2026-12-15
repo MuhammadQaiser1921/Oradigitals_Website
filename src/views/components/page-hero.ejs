@@ -5,7 +5,7 @@
 <%# Links to other sites (map, SECP portal) open in a new tab %>
 <% const external = (href) => /^https?:/.test(href || '') ? ' target="_blank" rel="noopener noreferrer"' : '' %>
 <% const light = props.theme === 'light' %>
-<section class="hero <%= light ? 'page-hero page-hero-light' : 'hero-dark page-hero' %>">
+<section class="hero <%= light ? 'page-hero page-hero-light' : 'hero-dark page-hero' %><%= props.layout === 'stacked' ? ' page-hero-stacked' : '' %>">
   <div class="page-hero-grid">
     <div class="page-hero-content">
       <h1 class="page-hero-title">
@@ -58,7 +58,28 @@
 
     <% if (visual.type) { %>
       <div class="page-hero-visual page-hero-visual-<%= visual.type %>">
-        <% if (visual.type === 'flow') { %>
+        <% if (visual.type === 'windows') { %>
+          <%# Product windows: a table of example rows, the running row with a filling bar %>
+          <div class="hero-windows hero-windows-<%= visual.windows.length %>">
+            <% visual.windows.forEach((win) => { %>
+              <figure class="hero-flow hero-table">
+                <div class="hero-window-bar" aria-hidden="true"><i></i><i></i><i></i><span><%= win.title %></span></div>
+                <div class="hero-table-scroll">
+                  <table>
+                    <thead><tr><% win.columns.forEach((col) => { %><th scope="col"><%= col %></th><% }) %></tr></thead>
+                    <tbody>
+                      <% win.rows.forEach((row) => { %>
+                        <tr class="is-<%= row.state %>"><% row.cells.forEach((cell, i) => { %><% if (i === row.cells.length - 1) { %><td><span class="hero-table-pill"><%= cell %></span><% if (row.state === 'run') { %><span class="hero-table-bar" aria-hidden="true"><i></i></span><% } %></td><% } else { %><td><%= cell %></td><% } %><% }) %></tr>
+                      <% }) %>
+                    </tbody>
+                  </table>
+                </div>
+                <% if (win.footer) { %><figcaption><%= win.footer %></figcaption><% } %>
+              </figure>
+            <% }) %>
+          </div>
+          <% if (visual.caption) { %><p class="hero-windows-caption"><%= visual.caption %></p><% } %>
+        <% } else if (visual.type === 'flow') { %>
           <%# A system window running through the job's steps (site.js marks each step done in turn) %>
           <figure class="hero-flow" data-hero-run>
             <div class="hero-window-bar" aria-hidden="true"><i></i><i></i><i></i><span><%= visual.title %></span></div>

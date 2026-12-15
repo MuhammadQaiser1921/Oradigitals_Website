@@ -94,7 +94,8 @@
     <!-- Clean Editorial Article Content -->
     <% if (cs.contentHtml) { %>
       <article class="cs-article-body">
-        <%- cs.contentHtml %>
+        <%# The screenshot shown in the header above is not repeated in the write-up %>
+        <%- cs.screenshot && cs.screenshot.src ? cs.contentHtml.replace(new RegExp('<figure class="cs-figure">\\s*<img src="' + cs.screenshot.src + '"[\\s\\S]*?</figure>'), '') : cs.contentHtml %>
       </article>
     <% } else { %>
       <article class="cs-article-body">
