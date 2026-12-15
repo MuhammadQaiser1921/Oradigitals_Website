@@ -41,6 +41,13 @@ const posts = [
   <li><strong>Sales tax on services</strong> is collected by the province where the service is provided: the Punjab Revenue Authority (PRA), the Sindh Revenue Board (SRB), the Khyber Pakhtunkhwa Revenue Authority (KPRA) and the Balochistan Revenue Authority (BRA). Each runs its own invoice reporting system for the service sectors it has notified.</li>
 </ul>
 <p>A business that sells both, such as a manufacturer that also charges for installation, or a retailer with a restaurant, will usually report goods invoices to FBR and taxable services invoices to the province.</p>
+<figure class="blog-split" aria-label="Where each invoice goes">
+<div class="split-from"><strong>Your ERP issues an invoice</strong></div>
+<div class="split-branches">
+<div><span class="split-tag">Goods</span><strong>FBR Digital Invoicing</strong><span>Federal sales tax, via PRAL or a licensed integrator</span></div>
+<div><span class="split-tag">Services</span><strong>Provincial authority</strong><span>PRA, SRB, KPRA or BRA, depending on where the service is provided</span></div>
+<div><span class="split-tag">Tier-1 retail</span><strong>FBR POS integration</strong><span>Each till sale reported as it happens</span></div>
+</div><figcaption>One ERP, up to three destinations, depending on what you sell.</figcaption></figure>
 
 <h2>2. Which category needs what</h2>
 <table>
@@ -103,6 +110,7 @@ const posts = [
 </ol>
 
 <h2>6. What changes inside your ERP</h2>
+<figure class="blog-flow" aria-label="How one invoice reaches FBR"><ol><li><strong>Invoice completed</strong><span>in your ERP</span></li><li><strong>Sent as JSON</strong><span>to PRAL or your licensed integrator</span></li><li><strong>Validated by FBR</strong><span>buyer, HS code, rates, totals</span></li><li><strong>Number returned</strong><span>FBR invoice number, or an error</span></li><li><strong>Stored and printed</strong><span>number and QR code on the invoice</span></li></ol><figcaption>Each invoice makes this round trip before it is printed or sent to the customer.</figcaption></figure>
 <ul>
   <li><strong>Every invoice makes a call.</strong> The invoice is completed, sent, and the FBR invoice number and QR code come back and are stored against it.</li>
   <li><strong>Master data has to be complete.</strong> Expect checks on the buyer's NTN or CNIC and registration status, item descriptions and HS codes, units, rates, sale type and tax amounts. Gaps that never mattered on paper now stop an invoice. Confirm the exact fields against FBR's current API documentation.</li>
@@ -110,6 +118,45 @@ const posts = [
   <li><strong>Every sale is covered.</strong> Digital invoicing covers the sales you report in your return, so check exports and zero-rated sales are included too.</li>
   <li><strong>Corrections follow FBR's rules.</strong> Mistakes are corrected with credit and debit notes, which also go through the system. STGO 01 of 2026 is reported to allow a short window, 72 hours, to correct genuine errors.</li>
 </ul>
+<h3>What an invoice looks like when it is sent</h3>
+<p>Below is a shortened example of the JSON an ERP sends for one invoice with one line, and the reply that comes back. Field names follow FBR's Digital Invoicing API documentation (v1.12). The values are made up, and the exact required fields depend on your sale type and the current version of the documentation, so treat this as an illustration rather than a specification.</p>
+<figure class="blog-code"><figcaption>Request: one sale invoice (illustrative)</figcaption><pre><code>{
+  "invoiceType": "Sale Invoice",
+  "invoiceDate": "2026-12-15",
+  "sellerNTNCNIC": "1234567",
+  "sellerBusinessName": "Example Manufacturing (Pvt) Ltd",
+  "sellerProvince": "Punjab",
+  "sellerAddress": "Lahore",
+  "buyerNTNCNIC": "7654321",
+  "buyerBusinessName": "Example Traders",
+  "buyerProvince": "Sindh",
+  "buyerAddress": "Karachi",
+  "buyerRegistrationType": "Registered",
+  "invoiceRefNo": "",
+  "items": [
+    {
+      "hsCode": "8212.1000",
+      "productDescription": "Razor, pack of 10",
+      "rate": "18%",
+      "uoM": "Numbers, pieces, units",
+      "quantity": 100,
+      "valueSalesExcludingST": 50000.00,
+      "salesTaxApplicable": 9000.00,
+      "totalValues": 59000.00,
+      "saleType": "Goods at standard rate (default)"
+    }
+  ]
+}</code></pre></figure>
+<figure class="blog-code"><figcaption>Response: invoice accepted (illustrative)</figcaption><pre><code>{
+  "invoiceNumber": "1234567DI1765790000001",
+  "dated": "2026-12-15 10:42:07",
+  "validationResponse": {
+    "statusCode": "00",
+    "status": "Valid",
+    "error": ""
+  }
+}</code></pre></figure>
+<p>When an invoice is rejected, the reply carries an error code and message instead of an invoice number. Your ERP should keep the invoice open, show the error to the person who raised it, and let them fix the data and resend.</p>
 
 <h2>7. Questions to answer before you start</h2>
 <ul>
@@ -157,6 +204,7 @@ const posts = [
 
 <h2>3. Directly, or through an order management layer?</h2>
 <p>A small store can post orders straight into Oracle. Once you add couriers, payment confirmations, a marketplace like Daraz, and customer messages, a dedicated order layer between the store and Oracle is usually easier to run. That is the approach we took for Treet: a custom order management system receives orders from the store and Daraz, books couriers, tracks payments, and keeps Oracle EBS up to date.</p>
+<figure class="blog-flow" aria-label="Order journey from store to Oracle"><ol><li><strong>Customer orders</strong><span>WooCommerce, Shopify or Daraz</span></li><li><strong>Order layer</strong><span>checks stock, customer and payment</span></li><li><strong>Oracle EBS</strong><span>sales order, shipping, receivables</span></li><li><strong>Courier booked</strong><span>tracking number back to the store</span></li><li><strong>Payment matched</strong><span>cash or card settled in Oracle</span></li></ol><figcaption>The order layer sits between the store and Oracle and coordinates everything else.</figcaption></figure>
 
 <h2>4. What happens when something fails?</h2>
 <p>Connections drop, an item code is missing in Oracle, a courier's API is down. Plan for it:</p>
@@ -165,6 +213,31 @@ const posts = [
   <li>Retries happen automatically for temporary errors.</li>
   <li>Each order can be traced from the store to Oracle and back.</li>
 </ul>
+<p>A clear, agreed message format makes all of this easier. This is a simplified example of an order as the order layer might pass it to Oracle, with the store's reference kept so it can be traced end to end:</p>
+<figure class="blog-code"><figcaption>Order message to Oracle (simplified example)</figcaption><pre><code>{
+  "source": "woocommerce",
+  "sourceOrderId": "WC-104582",
+  "orderDate": "2026-12-15T09:15:00+05:00",
+  "customer": {
+    "name": "Ayesha Khan",
+    "phone": "+92 300 0000000",
+    "city": "Lahore"
+  },
+  "lines": [
+    { "itemCode": "TR-RZ-010", "quantity": 2, "unitPrice": 450.00 },
+    { "itemCode": "TR-BL-005", "quantity": 1, "unitPrice": 300.00 }
+  ],
+  "payment": { "method": "COD", "amount": 1200.00 },
+  "shipping": { "courier": "pending", "tracking": null }
+}</code></pre></figure>
+<p>And when Oracle rejects it, the failed-order queue should show something a person can act on, not just a stack trace:</p>
+<figure class="blog-code"><figcaption>Failed order in the queue (simplified example)</figcaption><pre><code>{
+  "sourceOrderId": "WC-104582",
+  "status": "FAILED",
+  "attempts": 3,
+  "error": "Item TR-BL-005 not found in Oracle item master",
+  "action": "Create the item in Oracle, then retry"
+}</code></pre></figure>
 
 <h2>5. Couriers, payments and tax</h2>
 <p>An online order is not finished when it reaches Oracle. Decide which courier each order goes to and how tracking numbers flow back to the customer, how cash-on-delivery and card payments are matched in Oracle, and, in Pakistan, how each sale gets its FBR invoice number.</p>
