@@ -1,0 +1,28 @@
+<%# Technologies we work with, grouped by category: each a logo (public/images/tech, from Simple Icons, CC0)
+    or, for tools without one, a matching line icon, with the name underneath %>
+<section class="section tech-stack-section" id="<%= props.id || '' %>">
+  <div class="container">
+    <%- include('../partials/section-header', { props }) %>
+    <div class="tech-groups">
+      <% (props.groups || []).forEach((group) => { %>
+        <div class="tech-group">
+          <h3><%= group.title %></h3>
+          <ul class="tech-list">
+            <% group.items.forEach((item) => { %>
+              <li class="tech-item">
+                <span class="tech-logo" aria-hidden="true">
+                  <% if (item.logo) { %>
+                    <img src="/public/images/tech/<%= item.logo %>.svg" width="24" height="24" alt="" loading="lazy" />
+                  <% } else { %>
+                    <%- include('../partials/svg-icon', { iconName: item.icon || 'code', iconClass: 'tech-svg' }) %>
+                  <% } %>
+                </span>
+                <span class="tech-name"><%= item.name %></span>
+              </li>
+            <% }) %>
+          </ul>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+</section>

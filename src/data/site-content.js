@@ -50,7 +50,7 @@ function caseStudyShowcase(slugs) {
 
 // Screens from software we've built, shown as two drifting rows of window frames in the Home hero (as on
 // PixelPK). Screenshots go in public/images/work/; `image` stays null until a real one is supplied. Frames without
-// one show a marked placeholder locally only. On the live site (NODE_ENV=production) only frames with a
+// one are left out of the hero row. Only frames with a
 // screenshot are shown, and the wall is left out until at least three have one, so it never repeats one image.
 const softwareScreens = [
   {
@@ -124,8 +124,8 @@ const softwareScreens = [
     icon: 'refresh',
   },
 ]
+// Only frames with a real screenshot are shown (locally too), and the row is left out until there are three
 const heroScreens = (() => {
-  if (process.env.NODE_ENV !== 'production') return softwareScreens
   const withImages = softwareScreens.filter((item) => item.image)
   return withImages.length >= 3 ? withImages : []
 })()
@@ -640,7 +640,7 @@ const pages = {
           text: 'We connect your ERP to tax authorities, banks, couriers and online stores, so orders, invoices and payments move between systems without being typed in twice.',
           actions: [
             { label: 'Book a Free Consultation', href: '/contact', style: 'primary' },
-            { label: 'Explore Services', href: '/services', style: 'outline' },
+            { label: 'See our work', href: '#case-studies', style: 'outline' },
           ],
           screens: heroScreens,
           // "Trusted by" row under the buttons: clients from the Customers page
@@ -824,6 +824,57 @@ const pages = {
             { title: 'Design', text: 'We map your processes, data and integrations, and agree the plan and milestones with your team.' },
             { title: 'Build', text: 'Configuration and development in short cycles, with demos and testing on your own data.' },
             { title: 'Go-live & Support', text: 'Data migration, user training and launch, then ongoing support and improvements.' },
+          ],
+        },
+      },
+      {
+        component: 'tech-stack',
+        props: {
+          id: 'tech-stack',
+          titleMain: 'Our technology stack',
+          titleSub: 'the platforms and tools we build with',
+          groups: [
+            {
+              title: 'Oracle',
+              items: [
+                { name: 'Oracle EBS', logo: 'oracle' },
+                { name: 'Fusion Cloud ERP', logo: 'oracle' },
+                { name: 'Oracle APEX', logo: 'oracle' },
+                { name: 'Integration Cloud (OIC)', logo: 'oracle' },
+                { name: 'Oracle Database', icon: 'database' },
+                { name: 'Oracle Cloud (OCI)', icon: 'globe' },
+              ],
+            },
+            {
+              title: 'Backend & Integration',
+              items: [
+                { name: 'Node.js', logo: 'nodedotjs' },
+                { name: 'Java & Spring Boot', logo: 'springboot' },
+                { name: 'Boomi', icon: 'integration' },
+                { name: 'PostgreSQL', logo: 'postgresql' },
+                { name: 'Redis', logo: 'redis' },
+                { name: 'Nginx', logo: 'nginx' },
+              ],
+            },
+            {
+              title: 'Apps & Commerce',
+              items: [
+                { name: 'Flutter', logo: 'flutter' },
+                { name: 'JavaFX', logo: 'openjdk' },
+                { name: 'Shopify', logo: 'shopify' },
+                { name: 'WordPress', logo: 'wordpress' },
+                { name: 'WooCommerce', icon: 'ecommerce' },
+              ],
+            },
+            {
+              title: 'Data & Cloud',
+              items: [
+                { name: 'Power BI', icon: 'chart' },
+                { name: 'Python', logo: 'python' },
+                { name: 'AWS', logo: 'amazonwebservices' },
+                { name: 'Docker', logo: 'docker' },
+              ],
+            },
           ],
         },
       },
