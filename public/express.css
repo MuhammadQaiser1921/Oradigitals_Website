@@ -6554,3 +6554,211 @@ a.page-hero-panel:hover {
 .blog-article tbody tr:nth-child(even) td {
   background: #f8fafc;
 }
+
+/* ===== Long-read layout (blog posts and case studies) =====
+   One white reading surface across the full width, no boxed card: "On this page" on the left (sticky),
+   the article in a comfortable measure in the middle, details and the call to action on the right (sticky).
+   Below 1100px the sidebars drop: contents hidden, the side panel moves under the article. */
+.blog-post-section,
+.case-study-single-section {
+  background: #fff;
+}
+.article-layout {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr) 290px;
+  gap: clamp(2rem, 3.5vw, 3.5rem);
+  align-items: start;
+}
+.article-main {
+  min-width: 0;
+  max-width: 760px;
+}
+
+/* The article itself: no card, just type */
+.blog-article,
+.case-study-single-section .cs-article-body {
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  margin-bottom: 0;
+}
+.case-study-single-section .cs-article-section {
+  border-bottom-color: var(--border, #e2e8f0);
+}
+.article-main h2 {
+  scroll-margin-top: 100px;
+}
+
+/* Contents */
+.article-toc {
+  position: sticky;
+  top: 100px;
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
+}
+.article-toc[hidden] {
+  display: block;
+  visibility: hidden;
+}
+.article-toc-title {
+  margin: 0 0 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted, #475569);
+}
+.article-toc ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-left: 2px solid var(--border, #e2e8f0);
+}
+.article-toc a {
+  display: block;
+  margin-left: -2px;
+  padding: 0.4rem 0 0.4rem 0.9rem;
+  border-left: 2px solid transparent;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  color: var(--text-muted, #475569);
+  text-decoration: none;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.article-toc a:hover {
+  color: var(--text);
+}
+.article-toc a[aria-current="true"] {
+  border-left-color: var(--accent, #f28c28);
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Side panel */
+.article-rail-inner {
+  position: sticky;
+  top: 100px;
+  display: grid;
+  gap: 1rem;
+}
+.rail-card {
+  padding: 1.25rem;
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 14px;
+  background: #f8fafc;
+}
+.rail-logo {
+  display: block;
+  max-width: 140px;
+  max-height: 44px;
+  width: auto;
+  height: auto;
+  margin-bottom: 1rem;
+  object-fit: contain;
+}
+.rail-facts {
+  display: grid;
+  gap: 0.8rem;
+  margin: 0;
+}
+.rail-facts dt {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted, #475569);
+}
+.rail-facts dd {
+  margin: 0.15rem 0 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--text);
+}
+.rail-label {
+  margin: 1rem 0 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted, #475569);
+}
+.rail-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rail-chips li {
+  padding: 0.25rem 0.55rem;
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 6px;
+  background: #fff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #1d3a52;
+}
+.rail-cta {
+  border: 0;
+  background: linear-gradient(140deg, #0f1c28 0%, #1d3a52 100%);
+  color: rgba(255, 255, 255, 0.8);
+}
+.rail-cta p {
+  margin: 0 0 1rem;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+.rail-cta .rail-cta-title {
+  margin-bottom: 0.4rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #fff;
+}
+.rail-cta .btn {
+  width: 100%;
+  justify-content: center;
+}
+
+/* Reading progress, just under the sticky header */
+.read-progress {
+  position: fixed;
+  top: 72px;
+  left: 0;
+  right: 0;
+  z-index: 90;
+  height: 3px;
+  pointer-events: none;
+}
+.read-progress span {
+  display: block;
+  height: 100%;
+  background: var(--accent, #f28c28);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* The glance blocks and "more" lists span the full width above / below the layout */
+.case-study-single-section .cs-glance {
+  margin-top: 0;
+}
+
+@media (max-width: 1240px) {
+  .article-layout { grid-template-columns: 180px minmax(0, 1fr) 260px; gap: 2rem; }
+}
+@media (max-width: 1100px) {
+  .article-layout { grid-template-columns: minmax(0, 1fr); }
+  .article-main { max-width: none; }
+  .article-toc { display: none; }
+  .article-rail-inner { position: static; grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .article-rail-inner { grid-template-columns: 1fr; }
+  .read-progress { top: 64px; }
+}
+.article-rail {
+  align-self: stretch;
+}

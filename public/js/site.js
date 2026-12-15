@@ -403,4 +403,61 @@
       btn.addEventListener('mouseleave', function() { btn.style.translate = ''; });
     });
   }
+
+  // 11. Long articles (blog posts, case studies): an "On this page" list built from the h2 headings, the current
+  //     section highlighted while reading, and a thin reading-progress bar under the header.
+  document.querySelectorAll('[data-article]').forEach(function(article) {
+    var layout = article.closest('.article-layout');
+    var toc = layout && layout.querySelector('[data-toc]');
+    var list = toc && toc.querySelector('[data-toc-list]');
+    var headings = Array.prototype.filter.call(article.querySelectorAll('h2'), function(h) { return h.textContent.trim() && !h.closest('.cs-related-services, .blog-more'); });
+    var links = [];
+    if (list && headings.length >= 2) {
+      var used = {};
+      headings.forEach(function(h) {
+        if (!h.id) {
+          var base = h.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'section';
+          var id = base, n = 2;
+          while (used[id] || document.getElementById(id)) id = base + '-' + n++;
+          h.id = id;
+        }
+        used[h.id] = true;
+        var li = document.createElement('li');
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent.trim().replace(/^\d+\.\s*/, '');
+        li.appendChild(a);
+        list.appendChild(li);
+        links.push(a);
+      });
+      toc.hidden = false;
+      if ('IntersectionObserver' in window) {
+        var setActive = function(id) {
+          links.forEach(function(a) {
+            if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'true');
+            else a.removeAttribute('aria-current');
+          });
+        };
+        var hio = new IntersectionObserver(function(entries) {
+          entries.forEach(function(e) { if (e.isIntersecting) setActive(e.target.id); });
+        }, { rootMargin: '-90px 0px -70% 0px' });
+        headings.forEach(function(h) { hio.observe(h); });
+        setActive(headings[0].id);
+      }
+    }
+    var bar = layout && layout.parentElement.querySelector('[data-read-progress] span');
+    if (bar) {
+      var ticking = false;
+      var update = function() {
+        ticking = false;
+        var r = article.getBoundingClientRect();
+        var total = r.height - window.innerHeight * 0.6;
+        var p = total > 0 ? Math.min(Math.max(-r.top / total, 0), 1) : 1;
+        bar.style.transform = 'scaleX(' + p.toFixed(3) + ')';
+      };
+      window.addEventListener('scroll', function() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    }
+  });
 })();

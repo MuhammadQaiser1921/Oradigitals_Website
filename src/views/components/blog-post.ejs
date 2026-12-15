@@ -1,7 +1,11 @@
 <%# Blog article: body, sources, related services and case studies, and the other posts %>
 <% const post = props.post %>
 <section class="section blog-post-section">
-  <div class="container blog-post-container">
+  <div class="container">
+    <div class="read-progress" data-read-progress aria-hidden="true"><span></span></div>
+    <div class="article-layout">
+    <%- include('../partials/article-toc') %>
+    <div class="article-main" data-article>
     <article class="blog-article">
       <%- post.body %>
 
@@ -37,6 +41,27 @@
         <% } %>
       </div>
     <% } %>
+
+    </div>
+
+    <aside class="article-rail">
+      <div class="article-rail-inner">
+        <div class="rail-card">
+          <dl class="rail-facts">
+            <div><dt>Topic</dt><dd><%= post.category %></dd></div>
+            <div><dt>Published</dt><dd><time datetime="<%= post.date %>"><%= post.dateLabel %></time></dd></div>
+            <div><dt>Reading time</dt><dd><%= post.readMinutes %> min</dd></div>
+            <div><dt>Written by</dt><dd><%= post.author || 'OraDigitals team' %></dd></div>
+          </dl>
+        </div>
+        <div class="rail-card rail-cta">
+          <p class="rail-cta-title"><%= post.ctaTitle || 'Want to talk it through?' %></p>
+          <p>Book a free 30-minute call and we will look at your systems with you.</p>
+          <a class="btn btn-primary" href="/contact">Book a Free Consultation</a>
+        </div>
+      </div>
+    </aside>
+    </div>
 
     <% if ((props.otherPosts || []).length) { %>
       <div class="blog-more">

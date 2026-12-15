@@ -8,7 +8,8 @@
 <section class="section case-study-single-section">
   <div class="container">
     <!-- Case Study Header -->
-    <header class="cs-single-hero <%= props.hasHero ? 'cs-single-hero-details' : '' %>">
+    <% if (!props.hasHero) { %>
+    <header class="cs-single-hero">
       <% if (!props.hasHero) { %>
       <div class="cs-single-badge-row">
         <div class="cs-single-client-badge">
@@ -60,6 +61,7 @@
         <% } %>
       </div>
     </header>
+    <% } %>
 
     <%# At a glance: challenge, solution and results side by side, before the full write-up %>
     <% if (cs.challenge && (cs.solutionSummary || cs.summary)) { %>
@@ -85,6 +87,10 @@
       </div>
     <% } %>
 
+    <div class="read-progress" data-read-progress aria-hidden="true"><span></span></div>
+    <div class="article-layout">
+    <%- include('../partials/article-toc') %>
+    <div class="article-main" data-article>
     <!-- Clean Editorial Article Content -->
     <% if (cs.contentHtml) { %>
       <article class="cs-article-body">
@@ -152,6 +158,32 @@
         <span class="cs-next-arrow" aria-hidden="true"><%- include('../partials/svg-icon', { iconName: 'arrow-right', iconClass: 'cs-next-svg' }) %></span>
       </a>
     <% } %>
+
+    </div>
+
+    <%# Side panel: project details and the call to action; stays in view while reading on wide screens %>
+    <aside class="article-rail">
+      <div class="article-rail-inner">
+        <div class="rail-card">
+          <% if (cs.clientLogo) { %><img class="rail-logo" src="<%= cs.clientLogo %>"<%- imgSize(cs.clientLogo) %> alt="<%= cs.client %>" /><% } %>
+          <dl class="rail-facts">
+            <div><dt>Client</dt><dd><%= cs.client %></dd></div>
+            <% if (cs.industry) { %><div><dt>Industry</dt><dd><%= cs.industry %></dd></div><% } %>
+            <% if (cs.solution) { %><div><dt>Solution</dt><dd><%= cs.solution %></dd></div><% } %>
+          </dl>
+          <% if (Array.isArray(cs.techStack) && cs.techStack.length) { %>
+            <p class="rail-label">Technology</p>
+            <ul class="rail-chips"><% cs.techStack.slice(0, 8).forEach((t) => { %><li><%= t %></li><% }) %></ul>
+          <% } %>
+        </div>
+        <div class="rail-card rail-cta">
+          <p class="rail-cta-title">Planning something similar?</p>
+          <p>Tell us about your systems on a free 30-minute call.</p>
+          <a class="btn btn-primary" href="/contact">Discuss a Similar Project</a>
+        </div>
+      </div>
+    </aside>
+    </div>
 
     <!-- Explore More Case Studies -->
     <% if (Array.isArray(otherStudies) && otherStudies.length) { %>
