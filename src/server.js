@@ -375,6 +375,7 @@ app.post('/api/apply', handleSubmission('career'))
 
 // Alias URLs redirect permanently so every page has a single canonical URL
 app.get('/clients', (req, res) => res.redirect(301, '/customers'))
+app.get('/products/eastftp', (req, res) => res.redirect(301, '/products/easy-ftp'))
 // The Team page was merged into About
 app.get('/team', (req, res) => res.redirect(301, '/about#team'))
 app.get('/career/internship', (req, res) => res.redirect(301, '/career#internship'))

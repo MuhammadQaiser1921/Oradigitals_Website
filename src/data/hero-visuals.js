@@ -160,17 +160,17 @@ const heroVisuals = {
 }
 
 // Products: a centred heading over a wide product window (an illustration of the screen, until real screenshots
-// of EastFTP and Pimidrome are supplied). Rows are examples; the running row's bar fills while it is on screen.
-const eastftpWindow = {
-  title: 'EastFTP · transfer queue',
-  columns: ['File', 'Server', 'Schedule', 'Status'],
+// of Easy FTP and Pimidrome are supplied). Rows are examples; the running row's bar fills while it is on screen.
+const easyftpWindow = {
+  title: 'Easy FTP · active scheduled tasks',
+  columns: ['Server', 'File', 'Every', 'Console'],
   rows: [
-    { cells: ['statements_2026-12-15.xml', 'ftps.bank.example', 'Daily 06:00', 'Downloaded'], state: 'ok' },
-    { cells: ['stock_feed.csv', 'ftps.supplier.example', 'Every 15 min', 'Downloading'], state: 'run' },
-    { cells: ['orders_batch_0412.json', 'ftps.partner.example', 'Hourly', 'Retry 2 of 3'], state: 'warn' },
-    { cells: ['price_list.csv', 'ftps.supplier.example', 'Daily 22:00', 'Queued'], state: 'wait' },
+    { cells: ['Bank reports', 'statement.xml', '60 min', 'Downloaded'], state: 'ok' },
+    { cells: ['Supplier feed', 'stock_feed.csv', '15 min', 'Downloading'], state: 'run' },
+    { cells: ['Partner orders', 'orders.json', '30 min', 'Downloaded'], state: 'ok' },
+    { cells: ['Price list', 'price_list.csv', '120 min', 'Waiting'], state: 'wait' },
   ],
-  footer: 'Audit log: every transfer recorded with time, size and checksum',
+  footer: 'Each file saved to its own download folder',
 }
 const pimidromeWindow = {
   title: 'Pimidrome · migration batch 14 of 20',
@@ -185,8 +185,8 @@ const pimidromeWindow = {
 }
 const productHero = (windows) => ({ theme: 'light', layout: 'stacked', visual: { type: 'windows', windows, caption: 'Illustration of the screen with example data' } })
 Object.assign(heroVisuals, {
-  products: productHero([eastftpWindow, pimidromeWindow]),
-  'products/eastftp': productHero([eastftpWindow]),
+  products: productHero([easyftpWindow, pimidromeWindow]),
+  'products/easy-ftp': productHero([easyftpWindow]),
   'products/pimidrome': productHero([pimidromeWindow]),
 })
 

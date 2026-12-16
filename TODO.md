@@ -70,13 +70,13 @@ For content questions, write the answer under the item (*"Keep"*, *"Remove"*, *"
   2. Treet Daraz orders in the OMS
   3. Primmeshiper: the order / courier booking screen
   4. InvestMenter: the VAT return or bank reconciliation screen
-  5. EastFTP: the main window
+  5. Easy FTP: the main window
   6. Pimidrome: the column-mapping screen
 
   Make sure each client is happy for a screen of their system to be shown. Frames can be swapped for other software you built, and more can be added. Each frame is an entry in `softwareScreens` in `src/data/site-content.js`; screenshots go in `public/images/work/`.
 
 ### Products
-- [ ] **[You] EastFTP and Pimidrome** — both shipped and licensable today, with every listed feature implemented?
+- [ ] **[You] Easy FTP and Pimidrome** — both shipped and licensable today, with every listed feature implemented?
 - [ ] **[You] Product pages (filled out 15 Dec)** — each now has six feature cards, "Who it is for", deployment and licensing, and three FAQ questions, all written from the existing feature lists. Check the wording, and send screenshots and system requirements to complete them.
 
 ### New sections to check (15 Dec)
@@ -121,7 +121,7 @@ The whole site was copy-edited on 15 Dec (plain wording, one "Book a Free Consul
 
 Phones, tablets and desktops (320–1920 px) all work without sideways scrolling; forms, menus and footer were improved on 29 Oct (see *Done*).
 
-- [ ] **[Dev] Two-line section headings on inner pages** — the landing page's headings have a small label, a bold title and a grey second line; the other 25 pages mostly have only a title. Add these while each page's content is confirmed in section 2. **Done 4 Dec** for Products, EastFTP, Pimidrome, Compliance and Contact; other inner pages still to do.
+- [ ] **[Dev] Two-line section headings on inner pages** — the landing page's headings have a small label, a bold title and a grey second line; the other 25 pages mostly have only a title. Add these while each page's content is confirmed in section 2. **Done 4 Dec** for Products, Easy FTP, Pimidrome, Compliance and Contact; other inner pages still to do.
 - [ ] **[You] Wording left after the 1 Dec rewrite** (see *Done*) — the scan went from 95 flagged sentences to about 20, mostly false matches and legal text. Still waiting on facts: "100,000+ SKUs" (WooCommerce), "under 150 ms" (FBR), "20x" (APEX), the Life page perks ("premium developer hardware", "Tech Innovation Hub"), and the InvestMenter quote (section 1). The Treet case-study text you supplied was left as written.
 - [ ] **[Dev] Design patterns that look AI-generated** (checked 11 Nov). No emojis are used (only → link arrows and the ★ rating stars). Things that give the template look:
   1. **Red / green colour-coding** in the case-study cards (Customers, Case Studies, every service page's Related Case Study): a red-bordered "Challenge" box with a warning icon and a green "Solution" box with a tick icon, both on tinted backgrounds. Red and green are not brand colours; use the navy / orange palette and plain labels.
@@ -192,7 +192,7 @@ Phones, tablets and desktops (320–1920 px) all work without sideways scrolling
 - [ ] **[You] Read the first three posts before launch** — "FBR digital invoicing: what changes for your ERP", "Connecting your online store to Oracle EBS: what to plan first", "Oracle EBS or Fusion Cloud? Questions to answer before you decide". The FBR post quotes SRO 709(I)/2025, 1413(I)/2025, 1852(I)/2025 and STGO 01 of 2026 (72-hour correction window) from KPMG, EY, Dawn and FBR documents; the FBR site refused automated reading, so **check the latest FBR notification** before publishing. The Oracle post says EBS 12.2 Premier Support runs "through at least 2037" (Oracle's latest announcement found). Posts are signed "OraDigitals team"; say if a named author should be used.
 - [ ] **[You] FBR guide expanded (15 Dec)** — now 'FBR digital invoicing: a complete guide for your ERP': goods (FBR) vs services (PRA eIMS, SRB, KPRA RIMS, BRA), a which-category-needs-what table, the SRO 1852(I)/2025 deadline table, manual vs API integration, licensed integrators (PRAL, Haball, EY Ford Rhodes, WebDNAWorks, OpenPort Pakistan, TMR Consulting, NatureTech, Dynamic Resources — from a November 2026 report, not FBR's own list), the IRIS steps, ERP changes and planning questions, 12 sources. Several details (integrator list, STGO 01 of 2026, provincial service sectors, invoice fields) come from tax firms, newspapers and vendor pages because FBR and the provincial sites could not be read automatically: **check them against the official notifications** before launch. It also says we connected Oracle to FBR through Haball (from the integration map you confirmed).
 - [ ] **[You] Blog rewritten in full (15 Dec)** — all eight posts (5 rewritten, 3 new: provincial sales tax on services, Daraz with Oracle, EBS 12.2 upgrade checklist) researched against primary sources where possible, 2,400–3,800 words each, inline source links. Claims that could not be confirmed are listed post by post in BLOG-FACT-CHECK.md: **check them before launch.** Main corrections found: UAE ASP deadline for large businesses moved to 30 October 2026 (Decision 66 of 2026); UAE issuing window is 14 business days; ZATCA wave 25 threshold SAR 187,500 by 1 February 2027.
-- [ ] **[You] Product screenshots** — the EastFTP and Pimidrome page heroes show an illustration of the screen (example data, labelled as an illustration). Send real screenshots and they will replace it.
+- [ ] **[You] Product screenshots** — the Easy FTP and Pimidrome page heroes show an illustration of the screen (example data, labelled as an illustration). Send real screenshots and they will replace it.
 - [ ] **[You] Publishing schedule** — who writes and approves posts; aim for one or two a month. Next topics: ZATCA Phase 2 for Saudi suppliers, UAE e-invoicing preparation, bank host-to-host payments from Oracle, Oracle APEX vs custom web apps.
 - [ ] **[Dev] Share pictures for posts** — posts use the main share image for now; one per post can be generated like the case studies.
 
@@ -257,7 +257,7 @@ Phones, tablets and desktops (320–1920 px) all work without sideways scrolling
 
 - [x] **Backed up to GitHub** (24 Nov) — all work up to the design pass is committed and pushed to branch `website-update-oct-2026` (commit 5a0f861).
 
-- [x] **Answers of 5 Nov** — Home hero shows **9** enterprise services; the "Rated 5.0 on Google" card is confirmed; App Development rewritten around the real stack: Flutter (mobile), Oracle APEX (web), JavaFX (desktop, with EastFTP as the example) and Java Spring Boot (APIs).
+- [x] **Answers of 5 Nov** — Home hero shows **9** enterprise services; the "Rated 5.0 on Google" card is confirmed; App Development rewritten around the real stack: Flutter (mobile), Oracle APEX (web), JavaFX (desktop, with Easy FTP as the example) and Java Spring Boot (APIs).
 
 - [x] **Contact form services** (5 Nov) — the service drop-down is built from the Services menu, so it lists all 17 services and sub-services (it used to miss System Integration and the new services).
 - [x] **Section backgrounds** (5 Nov, changed 24 Nov) — every section now uses the same light grey (`--bg` #f3f6f5) instead of alternating white and grey; cards, logo tiles, forms and the map card stay white on it, and the hero waves are grey to match. Sections are separated by their spacing; none draws a divider line.
@@ -265,7 +265,7 @@ Phones, tablets and desktops (320–1920 px) all work without sideways scrolling
 - [x] Arabic and German versions removed.
 - [x] Navigation fixed: broken links and menu anchors, breadcrumbs follow the menu, current section highlighted, menu labels match the pages.
 - [x] Case studies moved under Customers (`/customers/case-studies/…`); old URLs redirect.
-- [x] Separate product pages for EastFTP and Pimidrome; menu uses the product-page wording.
+- [x] Separate product pages for Easy FTP and Pimidrome; menu uses the product-page wording.
 - [x] Mobile menu: simple list with tap-to-open sub-menus; works with keyboard and touch tablets. Rounded corners on all drop-downs.
 - [x] Inner pages restyled to match the landing page (landing-style section headings).
 - [x] Brand spelling standardised to **OraDigitals**.

@@ -111,11 +111,11 @@ const softwareScreens = [
     icon: 'chart',
   },
   {
-    title: 'EastFTP',
+    title: 'Easy FTP',
     client: 'OraDigitals product',
-    href: '/products/eastftp',
+    href: '/products/easy-ftp',
     image: null,
-    placeholder: 'EastFTP main window',
+    placeholder: 'Easy FTP main window',
     icon: 'desktop',
   },
   {
@@ -352,35 +352,35 @@ const registeredObjects = [
 // Product registry: drives the Products menu, the /products cards and each /products/:slug page
 const products = [
   {
-    slug: 'eastftp',
+    slug: 'easy-ftp',
     icon: 'folder',
-    name: 'EastFTP',
-    tagline: 'Scheduled FTPS download client',
-    text: 'JavaFX desktop software for scheduled, encrypted FTPS downloads, with files delivered automatically to folders on your local servers.',
+    name: 'Easy FTP',
+    tagline: 'Scheduled FTP download client',
+    text: 'Windows desktop software that downloads a file from each of your FTP servers on a schedule and saves it to the folder you choose.',
     features: [
-      'Scheduled background multi-threaded FTPS downloads',
-      'Configurable polling intervals and retry queues',
-      'Local folder directory structure mirroring',
-      'Server logins stored securely, and every transfer logged',
+      'Add, edit and delete as many FTP servers as you need',
+      'Set the file to fetch and the folder to save it in',
+      'Downloads repeat every few minutes, on the interval you set',
+      'A console shows each download, and running tasks can be stopped',
     ],
-    // Product page: what it does (cards), who it is for, questions
+    // Product page: what it does (cards), who it is for, questions. Written from the app itself (v1.3).
     capabilities: [
-      { icon: 'speed', title: 'Scheduled downloads', text: 'Downloads run in the background on the schedule you set, using several threads so large batches finish sooner.' },
-      { icon: 'lock', title: 'Encrypted transfers', text: 'Files move over FTPS, so data is encrypted between the remote server and your network.' },
-      { icon: 'refresh', title: 'Polling and retries', text: 'Set how often each source is checked; failed transfers go into a retry queue instead of being lost.' },
-      { icon: 'folder', title: 'Folder mirroring', text: 'The remote folder structure is copied to your local folders, so files land exactly where your systems expect them.' },
-      { icon: 'shield', title: 'Stored credentials', text: 'Server logins are kept in a secure credential store rather than in plain configuration files.' },
-      { icon: 'document', title: 'Audit log', text: 'Every connection and file transfer is logged, so you can show what arrived and when.' },
+      { icon: 'layers', title: 'Several servers', text: 'Keep a list of FTP servers, each with its own name, IP address, port, username and password. Edit or delete them at any time.' },
+      { icon: 'document', title: 'The file you need', text: 'For each server, name the file to download, such as a daily report or stock feed.' },
+      { icon: 'folder', title: 'Saved where you want it', text: 'Choose the download path, so the file lands in the folder your team or your ERP import reads from.' },
+      { icon: 'speed', title: 'Runs on a schedule', text: 'Set the interval in minutes and Easy FTP fetches the file again and again in the background, with no one clicking.' },
+      { icon: 'desktop', title: 'Console', text: 'A console in the main window shows what each scheduled task is doing as it runs.' },
+      { icon: 'refresh', title: 'Control running tasks', text: 'Active scheduled tasks are listed in one panel; select one and stop it with Kill Selected Task.' },
     ],
     audience: [
-      { icon: 'building', title: 'Finance and operations teams', text: 'Teams that receive bank statements, reports or partner files on an FTPS server every day.' },
-      { icon: 'desktop', title: 'IT administrators', text: 'Admins who want a scheduled desktop client instead of scripts that are hard to monitor.' },
-      { icon: 'layers', title: 'ERP integrations', text: 'Businesses whose ERP imports files from a local folder that needs to be filled on time.' },
+      { icon: 'building', title: 'Finance and operations teams', text: 'Teams that pick up a report or partner file from an FTP server every day.' },
+      { icon: 'desktop', title: 'IT administrators', text: 'Admins who want a simple scheduled client instead of scripts that are hard to watch.' },
+      { icon: 'layers', title: 'ERP imports', text: 'Businesses whose ERP imports a file from a local folder that needs to be filled on time.' },
     ],
     faq: [
-      { question: 'Where does EastFTP run?', answer: 'EastFTP is a JavaFX desktop application installed on a computer or server in your network, on-premise or in your private cloud.' },
-      { question: 'Can we try it before buying?', answer: 'Yes. Request a demo and we will show EastFTP working with a setup like yours and discuss licensing.' },
-      { question: 'Can it be customised for our servers?', answer: 'Tell us about your servers, folders and schedule in the demo request, and we will confirm what fits as it is and what we would need to adjust.' },
+      { question: 'Where does Easy FTP run?', answer: 'Easy FTP is a Windows desktop application. It comes with its own Java runtime, so there is nothing else to install.' },
+      { question: 'Can we try it before buying?', answer: 'Yes. Request a demo and we will show Easy FTP working with a setup like yours and discuss licensing.' },
+      { question: 'Can it be customised for our servers?', answer: 'Tell us about your servers, files and schedule in the demo request, and we will confirm what fits as it is and what we would need to adjust.' },
     ],
   },
   {
@@ -1251,7 +1251,7 @@ const pages = {
           cards: [
             { icon: 'mobile', title: 'Mobile apps with Flutter', subtitle: 'Android & iOS', text: 'Flutter apps for Android and iOS from one codebase, published to Google Play and the App Store.' },
             { icon: 'code', title: 'Web apps with Oracle APEX', subtitle: 'Portals & dashboards', text: 'Customer portals, dashboards and internal tools on your Oracle Database that run in any browser.', link: { href: '/services/oracle-apex', label: 'More on Oracle APEX' } },
-            { icon: 'desktop', title: 'Desktop apps with JavaFX', subtitle: 'Windows, macOS & Linux', text: 'Desktop software for work that runs on the PC, like our own EastFTP scheduled file-transfer client.', link: { href: '/products/eastftp', label: 'See EastFTP' } },
+            { icon: 'desktop', title: 'Desktop apps with JavaFX', subtitle: 'Windows, macOS & Linux', text: 'Desktop software for work that runs on the PC, like our own Easy FTP scheduled download client.', link: { href: '/products/easy-ftp', label: 'See Easy FTP' } },
             { icon: 'api', title: 'Backend & APIs with Spring Boot', subtitle: 'Java Spring Boot', text: 'Secure Java Spring Boot APIs with sign-in, role-based access and audit logs behind every app.' },
             { icon: 'oracle', title: 'ERP-connected apps', text: 'Field sales, warehouse and approval apps that read and write directly to Oracle or your custom ERP.' },
             { icon: 'layers', title: 'UI & UX design', text: 'Wireframes, prototypes and screen designs agreed with your users before development starts.' },
@@ -2226,7 +2226,7 @@ const pages = {
   // PRODUCTS PAGE
   products: {
     title: 'Software Products - OraDigitals',
-    description: 'Our own software: EastFTP for scheduled, encrypted file downloads and Pimidrome for data conversion and migration.',
+    description: 'Our own software: Easy FTP for scheduled file downloads and Pimidrome for data conversion and migration.',
     sections: [
       {
         component: 'cards',

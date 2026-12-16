@@ -101,7 +101,7 @@ function pageHeroes({ site, pages, products, caseStudies }) {
         items: [
           { icon: 'mobile', eyebrow: 'Mobile · Flutter', title: 'Android & iOS apps', text: 'One codebase, both app stores' },
           { icon: 'code', eyebrow: 'Web · Oracle APEX', title: 'Web apps & portals', text: 'Dashboards, portals and internal tools', href: '/services/oracle-apex' },
-          { icon: 'desktop', eyebrow: 'Desktop · JavaFX', title: 'Desktop apps', text: 'Like our EastFTP file-transfer client', href: '/products/eastftp' },
+          { icon: 'desktop', eyebrow: 'Desktop · JavaFX', title: 'Desktop apps', text: 'Like our Easy FTP download client', href: '/products/easy-ftp' },
         ],
       },
     },
@@ -505,7 +505,7 @@ function pageHeroes({ site, pages, products, caseStudies }) {
       titleSub: 'software we build and maintain ourselves',
       lead: 'Tools for file transfer and data migration,',
       leadAccent: 'built for recurring back-office jobs.',
-      text: 'EastFTP downloads files from FTPS servers on a schedule; Pimidrome converts and migrates data between formats in scheduled batches.',
+      text: 'Easy FTP downloads files from FTP servers on a schedule; Pimidrome converts and migrates data between formats in scheduled batches.',
       actions: [{ label: 'Request a demo', href: '/contact', style: 'primary' }, ALL_SERVICES],
       facts: [
         { value: `${products.length}`, label: 'products' },
@@ -518,24 +518,24 @@ function pageHeroes({ site, pages, products, caseStudies }) {
       },
     },
 
-    'products/eastftp': {
-      titleMain: 'EastFTP',
-      titleSub: 'scheduled, encrypted file downloads',
-      lead: 'Files fetched from FTPS servers on a schedule',
+    'products/easy-ftp': {
+      titleMain: 'Easy FTP',
+      titleSub: 'scheduled file downloads',
+      lead: 'Files fetched from your FTP servers on a schedule',
       leadAccent: 'and delivered where you need them.',
-      text: product('eastftp').text,
-      actions: [{ label: 'Request an EastFTP demo', href: '/contact?product=EastFTP', style: 'primary' }, { label: 'All products', href: '/products', style: 'outline' }],
+      text: product('easy-ftp').text,
+      actions: [{ label: 'Request an Easy FTP demo', href: '/contact?product=Easy%20FTP', style: 'primary' }, { label: 'All products', href: '/products', style: 'outline' }],
       facts: [
-        { value: 'FTPS', label: 'encrypted' },
-        { value: 'Scheduled', label: 'background downloads' },
-        { value: 'Audit log', label: 'for every transfer' },
+        { value: 'Any number', label: 'of FTP servers' },
+        { value: 'Every N min', label: 'scheduled downloads' },
+        { value: 'Windows', label: 'desktop app' },
       ],
       visual: {
         type: 'panels',
         items: [
-          { icon: 'folder', eyebrow: 'Downloads', title: 'Scheduled FTPS downloads', text: 'Multi-threaded, in the background' },
-          { icon: 'refresh', eyebrow: 'Reliability', title: 'Polling & retry queues', text: 'Intervals and retries you set' },
-          { icon: 'lock', eyebrow: 'Security', title: 'Credential vault & audit log', text: 'Every transfer recorded' },
+          { icon: 'layers', eyebrow: 'Servers', title: 'Your FTP servers', text: 'Add, edit and delete' },
+          { icon: 'folder', eyebrow: 'Downloads', title: 'File and folder', text: 'Fetched and saved where you choose' },
+          { icon: 'refresh', eyebrow: 'Schedule', title: 'Every few minutes', text: 'Watch it in the console, stop any task' },
         ],
       },
     },
