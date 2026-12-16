@@ -186,7 +186,7 @@ const pimidromeWindow = {
 const productHero = (windows) => ({ theme: 'light', layout: 'stacked', visual: { type: 'windows', windows, caption: 'Illustration of the screen with example data' } })
 Object.assign(heroVisuals, {
   products: productHero([easyftpWindow, pimidromeWindow]),
-  'products/easy-ftp': { theme: 'light', layout: 'stacked', visual: { type: 'photo-wide', screen: true, src: '/public/images/work/easy-ftp-add-server.png', alt: 'Easy FTP main window with the Add New FTP Server form open: name, IP address, port, username, password, filename, download path and schedule in minutes', caption: 'Easy FTP 1.3: adding a new FTP server' } },
+  'products/easy-ftp': { theme: 'light', layout: 'story', visual: { type: 'photo-wide', screen: true, src: '/public/images/work/easy-ftp-add-server.png', alt: 'Easy FTP main window with the Add New FTP Server form open: name, IP address, port, username, password, filename, download path and schedule in minutes', caption: 'Easy FTP 1.3: adding a new FTP server' } },
   'products/pimidrome': productHero([pimidromeWindow]),
 })
 

@@ -7163,3 +7163,5 @@ a.page-hero-panel:hover {
 /* Product hero: a real app screenshot, shown whole (no cropping) */
 .hero-photo-screen { max-width: 1100px; margin: 0 auto; }
 .hero-photo-screen img { height: auto; object-fit: contain; border-radius: 12px; }
+.page-hero-story .hero-photo-screen { max-width: none; }
+.page-hero-story .hero-photo-screen img { height: auto; }
