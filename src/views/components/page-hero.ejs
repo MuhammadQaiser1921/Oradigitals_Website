@@ -60,7 +60,14 @@
       <div class="page-hero-visual page-hero-visual-<%= visual.type %>">
         <% if (visual.type === 'photo-wide') { %>
           <figure class="hero-photo-wide<%= visual.screen ? ' hero-photo-screen' : '' %>">
+            <% if (visual.device === 'laptop') { %>
+              <div class="device-laptop">
+                <div class="device-laptop-lid"><span class="device-laptop-camera" aria-hidden="true"></span><div class="device-laptop-screen"><img src="<%= visual.src %>"<%- imgSize(visual.src) %> alt="<%= visual.alt %>" loading="eager" /></div></div>
+                <div class="device-laptop-base" aria-hidden="true"></div>
+              </div>
+            <% } else { %>
             <img src="<%= visual.src %>"<%- imgSize(visual.src) %> alt="<%= visual.alt %>" loading="eager" />
+            <% } %>
             <% if (visual.caption) { %><figcaption><%= visual.caption %></figcaption><% } %>
           </figure>
         <% } else if (visual.type === 'portraits') { %>
