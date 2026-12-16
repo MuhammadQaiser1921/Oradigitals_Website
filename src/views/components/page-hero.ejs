@@ -59,7 +59,7 @@
     <% if (visual.type) { %>
       <div class="page-hero-visual page-hero-visual-<%= visual.type %>">
         <% if (visual.type === 'photo-wide') { %>
-          <figure class="hero-photo-wide">
+          <figure class="hero-photo-wide<%= visual.screen ? ' hero-photo-screen' : '' %>">
             <img src="<%= visual.src %>"<%- imgSize(visual.src) %> alt="<%= visual.alt %>" loading="eager" />
             <% if (visual.caption) { %><figcaption><%= visual.caption %></figcaption><% } %>
           </figure>

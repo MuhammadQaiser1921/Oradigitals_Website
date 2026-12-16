@@ -7159,3 +7159,7 @@ a.page-hero-panel:hover {
   .page-hero-story .page-hero-visual { max-width: none; }
   .page-hero-story .hero-photo-wide img { height: clamp(380px, 36vw, 520px); }
 }
+
+/* Product hero: a real app screenshot, shown whole (no cropping) */
+.hero-photo-screen { max-width: 1100px; margin: 0 auto; }
+.hero-photo-screen img { height: auto; object-fit: contain; border-radius: 12px; }
