@@ -114,7 +114,7 @@ const softwareScreens = [
     title: 'Easy FTP',
     client: 'OraDigitals product',
     href: '/products/easy-ftp',
-    image: null,
+    image: '/public/images/work/easy-ftp-add-server.png',
     placeholder: 'Easy FTP main window',
     icon: 'desktop',
   },
