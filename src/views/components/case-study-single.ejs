@@ -38,7 +38,7 @@
         <% if (cs.solution) { %>
           <div class="cs-meta-row">
             <span class="cs-meta-label">Solution:</span>
-            <span class="cs-meta-val"><%= cs.solution %></span>
+            <span class="cs-meta-val"><%= cs.solutionLabel || cs.solution %></span>
           </div>
         <% } %>
         <% if (cs.industry) { %>
@@ -170,7 +170,7 @@
           <dl class="rail-facts">
             <div><dt>Client</dt><dd><%= cs.client %></dd></div>
             <% if (cs.industry) { %><div><dt>Industry</dt><dd><%= cs.industry %></dd></div><% } %>
-            <% if (cs.solution) { %><div><dt>Solution</dt><dd><%= cs.solution %></dd></div><% } %>
+            <% if (cs.solution) { %><div><dt>Solution</dt><dd><%= cs.solutionLabel || cs.solution %></dd></div><% } %>
           </dl>
           <% if (Array.isArray(cs.techStack) && cs.techStack.length) { %>
             <p class="rail-label">Technology</p>

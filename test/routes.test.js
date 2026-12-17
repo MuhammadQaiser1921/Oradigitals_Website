@@ -137,6 +137,7 @@ const testCases = [
   { path: '/customers/case-studies/primmeshiper', method: 'GET', expected: 200 },
   { path: '/customers/case-studies/gulf-logistics-zatca', method: 'GET', expected: 301, check: (res) => assert.strictEqual(res.headers.location, '/customers/case-studies') },
   { path: '/customers/case-studies/investmenter-dubai', method: 'GET', expected: 200 },
+  { path: '/customers/case-studies/agilecentral-windchill-ebs', method: 'GET', expected: 200 },
   { path: '/customers/case-studies/zatca-integration', method: 'GET', expected: 301, check: (res) => assert.strictEqual(res.headers.location, '/customers/case-studies') },
 
   // Old URLs redirect permanently to their new home under /customers

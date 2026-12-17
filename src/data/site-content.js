@@ -597,7 +597,7 @@ const site = {
             { label: 'Treet Corporation', href: '/customers/case-studies/treet-corporation', desc: 'E-commerce OMS & Oracle EBS integration' },
             { label: 'Primmeshiper', href: '/customers/case-studies/primmeshiper', desc: 'Shopify, ERP & courier integration' },
             { label: 'PrepSaas', href: '/customers/case-studies/prepsaas', desc: 'Multi-tenant ERP for Amazon prep centers' },
-            { label: 'AgileCentral', href: '/customers', desc: 'Modern cloud applications & web platforms' },
+            { label: 'AgileCentral', href: '/customers/case-studies/agilecentral-windchill-ebs', desc: 'Windchill PLM to Oracle EBS integration' },
             { label: 'InvestMenter Dubai', href: '/customers/case-studies/investmenter-dubai', desc: 'German-UAE fintech & automated tax' },
           ],
         },
