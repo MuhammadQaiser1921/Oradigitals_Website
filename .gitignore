@@ -45,3 +45,6 @@ next-env.d.ts
 
 # one-off scripts and downloaded pages
 /scratch/
+
+# Design review screenshots (scripts/design-shots.js)
+.design-review/
