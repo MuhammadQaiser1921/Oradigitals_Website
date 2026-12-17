@@ -103,11 +103,11 @@ const softwareScreens = [
     icon: 'truck',
   },
   {
-    title: 'UAE VAT & Bank Reconciliation',
+    title: 'Real Estate Sales Dashboard',
     client: 'InvestMenter Dubai',
     href: '/customers/case-studies/investmenter-dubai',
-    image: null,
-    placeholder: 'VAT return or reconciliation screen',
+    image: '/public/images/work/investmenter-powerbi-dashboard.jpg',
+    placeholder: 'Power BI dashboard',
     icon: 'chart',
   },
   {
@@ -291,7 +291,7 @@ const caseStudyCategories = [
   { key: 'all', label: 'All Case Studies' },
   { key: 'erp', label: 'ERP & Integration' },
   { key: 'commerce', label: 'Commerce & Logistics' },
-  { key: 'fintech', label: 'FinTech & Corporate Tax' },
+  { key: 'analytics', label: 'Data & Analytics' },
 ]
 
 function clientTestimonials() {
@@ -587,7 +587,7 @@ const site = {
           heading: 'Client Ecosystem',
           items: [
             { label: 'Client Overview', href: '/customers', desc: 'Our customers and the work we did' },
-            { label: 'Industry Verticals', href: '/customers#case-studies', desc: 'Manufacturing, logistics, retail & fintech' },
+            { label: 'Industry Verticals', href: '/customers#case-studies', desc: 'Manufacturing, logistics, retail & real estate' },
             { label: 'Client Testimonials', href: '/customers#testimonials', desc: 'What our clients say' },
           ],
         },
@@ -598,7 +598,7 @@ const site = {
             { label: 'Primmeshiper', href: '/customers/case-studies/primmeshiper', desc: 'Shopify, ERP & courier integration' },
             { label: 'PrepSaas', href: '/customers/case-studies/prepsaas', desc: 'Multi-tenant ERP for Amazon prep centers' },
             { label: 'AgileCentral', href: '/customers/case-studies/agilecentral-windchill-ebs', desc: 'Windchill PLM to Oracle EBS integration' },
-            { label: 'InvestMenter Dubai', href: '/customers/case-studies/investmenter-dubai', desc: 'German-UAE fintech & automated tax' },
+            { label: 'InvestMenter Dubai', href: '/customers/case-studies/investmenter-dubai', desc: 'Power BI sales and client dashboards' },
           ],
         },
         {
@@ -608,7 +608,7 @@ const site = {
             { label: 'Custom OMS & E-Commerce', href: '/customers/case-studies/treet-corporation', desc: 'Treet Corp WooCommerce & Oracle EBS OMS' },
             { label: 'Shopify Plus & Logistics Sync', href: '/customers/case-studies/primmeshiper', desc: 'Primmeshiper store, stock & courier sync' },
             { label: 'Prep Center ERP (SaaS)', href: '/customers/case-studies/prepsaas', desc: 'PrepSaas multi-tenant warehouse & billing' },
-            { label: 'Tax & Bank Automation', href: '/customers/case-studies/investmenter-dubai', desc: 'InvestMenter UAE tax returns & bank feeds' },
+            { label: 'Real Estate Power BI Dashboards', href: '/customers/case-studies/investmenter-dubai', desc: 'InvestMenter sales, clients and KPIs' },
           ],
         },
         {
@@ -2163,7 +2163,7 @@ const pages = {
             { icon: 'building', title: 'Manufacturing', text: 'Treet Corporation (Oracle EBS, order management and FBR e-invoicing) and NeoFurniture.' },
             { icon: 'truck', title: 'E-commerce and fulfilment', text: 'Courier booking for Primmeshiper and a prep-center ERP with customer and platform portals for PrepSaas.' },
             { icon: 'shopping', title: 'Retail', text: 'House of Bangles, a jewellery retailer.' },
-            { icon: 'corporate', title: 'Real estate and investment', text: 'InvestMenter (UAE VAT and corporate tax automation) and Asgard Real Estate.' },
+            { icon: 'corporate', title: 'Real estate and investment', text: 'InvestMenter (Power BI sales and client dashboards) and Asgard Real Estate.' },
             { icon: 'code', title: 'Software and services', text: 'Flick, D-Translation and Agile Central.' },
             { icon: 'globe', title: 'Pakistan, Saudi Arabia and the UAE', text: 'Tax rules differ in each country. We connect ERPs to FBR and PRA, ZATCA and the UAE FTA.' },
           ],

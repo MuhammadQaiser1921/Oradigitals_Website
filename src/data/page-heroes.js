@@ -178,11 +178,11 @@ function pageHeroes({ site, pages, products, caseStudies }) {
       lead: 'VAT returns, corporate tax and audit files',
       leadAccent: 'prepared from your books.',
       text: 'For mainland companies, free zone entities and multi-branch groups, and preparing for UAE e-invoicing.',
-      actions: [SERVICES_CTA, INVESTMENTER],
+      actions: [SERVICES_CTA, ALL_SERVICES],
       facts: [
         { value: '9%', label: 'corporate tax computed' },
         { value: 'VAT 201', label: 'return preparation' },
-        { value: 'InvestMenter', label: 'Dubai client' },
+        { value: 'Free zone', label: 'and mainland entities' },
       ],
       visual: {
         type: 'panels',
@@ -332,7 +332,7 @@ function pageHeroes({ site, pages, products, caseStudies }) {
       lead: 'Pay vendors and reconcile statements',
       leadAccent: 'without leaving your ERP.',
       text: 'Direct bank connections for payments, bank statements read in and matched daily, Raast and 1Link transfers, and two-person approval, for Pakistani and GCC banks.',
-      actions: [SERVICES_CTA, INVESTMENTER],
+      actions: [SERVICES_CTA, ALL_SERVICES],
       facts: [
         { value: 'H2H', label: 'host-to-host channels' },
         { value: 'MT940', label: 'statements read in' },
@@ -398,7 +398,7 @@ function pageHeroes({ site, pages, products, caseStudies }) {
       lead: 'ERP, POS and sales data',
       leadAccent: 'turned into dashboards your team uses.',
       text: 'Data warehouses, automated pipelines and Power BI dashboards for finance, sales and inventory, with forecasting where it helps.',
-      actions: [SERVICES_CTA, ALL_SERVICES],
+      actions: [SERVICES_CTA, INVESTMENTER],
       facts: [
         { value: 'Power BI', label: 'dashboards' },
         { value: 'Automated', label: 'ETL pipelines' },
@@ -468,7 +468,7 @@ function pageHeroes({ site, pages, products, caseStudies }) {
       titleSub: 'who trust us with their systems',
       lead: 'Manufacturers, retailers, real estate and finance firms',
       leadAccent: 'whose systems we build and connect.',
-      text: 'From Oracle EBS and order management for Treet to UAE tax automation for InvestMenter, these are the companies we work with.',
+      text: 'From Oracle EBS and order management for Treet to Power BI dashboards for InvestMenter, these are the companies we work with.',
       actions: [{ label: 'Read the case studies', href: '/customers/case-studies', style: 'primary' }, { label: 'Book a Free Consultation', href: '/contact', style: 'outline' }],
       facts: [
         { value: '50+', label: 'customers' },
@@ -497,7 +497,7 @@ function pageHeroes({ site, pages, products, caseStudies }) {
       component: 'page-header',
       crumbs: [{ label: 'Customers', href: '/customers' }, { label: 'Case studies' }],
       title: 'Case studies',
-      text: 'The problem, what we built and the systems involved, for each project: order management and ERP integration for Treet, Shopify fulfilment for Primmeshiper and UAE tax automation for InvestMenter.',
+      text: 'The problem, what we built and the systems involved, for each project: order management and ERP integration for Treet, Shopify fulfilment for Primmeshiper and Power BI dashboards for InvestMenter.',
     },
 
     products: {
