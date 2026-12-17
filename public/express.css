@@ -7256,3 +7256,6 @@ a.page-hero-panel:hover {
 .blog-article .blog-flow li, .cs-how .blog-flow li { counter-increment: flow; }
 .blog-article .blog-flow ol, .cs-how .blog-flow ol { counter-reset: flow; }
 .blog-article .blog-flow li strong::before, .cs-how .blog-flow li strong::before { content: counter(flow) ". "; color: var(--accent-text, #b45f14); }
+/* Contact cards: labels readable on phones, links tall enough to tap */
+.contact-details small, .page-header-links small { font-size: .78rem; }
+.contact-details a { padding: .55rem 0; margin: -.35rem 0; }
