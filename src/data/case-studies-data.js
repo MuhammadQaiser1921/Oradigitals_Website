@@ -521,6 +521,7 @@ const caseStudiesData = [
     category: 'Commerce & Logistics',
     client: 'Primmeshiper',
     clientLogo: '/public/images/primmeshiper-logo.png',
+    screenshot: { src: '/public/images/work/primmeshiper-store.jpg', alt: 'Primmeshiper online store home page: more than 33,000 products for offices, IT, schools, cleaning and healthcare' },
     industry: 'E-commerce fulfilment and 3PL logistics',
     location: '',
     timeline: '3 months',

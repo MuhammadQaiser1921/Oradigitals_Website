@@ -98,7 +98,7 @@ const softwareScreens = [
     title: 'Store, Stock & Courier Sync',
     client: 'Primmeshiper',
     href: '/customers/case-studies/primmeshiper',
-    image: null,
+    image: '/public/images/work/primmeshiper-store.jpg',
     placeholder: 'order and courier screen',
     icon: 'truck',
   },

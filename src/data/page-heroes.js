@@ -624,7 +624,7 @@ function caseStudyHero(cs) {
       ...(cs.location ? [{ label: 'Location', value: cs.location }] : []),
       { label: 'Built with', value: (cs.techStack || []).slice(0, 3).join(' · ') },
     ].filter((f) => f.value),
-    image: src ? { src, alt: inBody ? inBody[1] : `${cs.client}: screenshot of the system we built` } : null,
+    image: src ? { src, alt: cs.screenshot.alt || (inBody ? inBody[1] : `${cs.client}: screenshot of the system we built`) } : null,
   }
 }
 
