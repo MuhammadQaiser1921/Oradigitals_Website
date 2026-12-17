@@ -443,8 +443,8 @@ function pageHeroes({ site, pages, products, caseStudies }) {
       titleSub: 'build the systems businesses run on',
       lead: 'Join a team working on Oracle ERP,',
       leadAccent: 'tax integrations and custom software.',
-      text: 'We hire consultants and engineers who enjoy real client work and hard problems. Roles are based in Okara, with hybrid options.',
-      actions: [{ label: 'View open positions', href: '#openings', style: 'primary' }, { label: 'Internship program', href: '#internship', style: 'outline' }],
+      text: 'We hire consultants and engineers who enjoy real client work and hard problems. We work from Okara, with hybrid options.',
+      actions: [{ label: 'Send your CV', href: '#apply', style: 'primary' }, { label: 'Internship program', href: '#internship', style: 'outline' }],
       facts: [
         { value: 'Okara', label: 'hybrid roles' },
         { value: 'Internships', label: 'for students & graduates' },

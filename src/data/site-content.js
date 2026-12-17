@@ -2033,45 +2033,12 @@ const pages = {
         props: {
           id: 'openings',
           title: 'Open positions',
-          subtitle: 'Roles open now, based in Okara with hybrid options.',
-          items: [
-            {
-              title: 'Senior Oracle ERP Consultant',
-              department: 'Oracle ERP',
-              location: 'Okara / Hybrid',
-              type: 'Full-time',
-              description: 'Lead client discovery, configuration, and go-live for Oracle Fusion Cloud Financials and SCM modules.',
-              requirements: [
-                '3+ years hands-on experience in Oracle EBS or Fusion Cloud',
-                'Experience delivering full ERP implementations, from design to go-live',
-                'Strong communication and client relationship management skills',
-              ],
-            },
-            {
-              title: 'Backend Node.js & API Engineer',
-              department: 'Software Engineering',
-              location: 'Okara / Hybrid',
-              type: 'Full-time',
-              description: 'Build and maintain the middleware that sends invoices to FBR, ZATCA and the UAE FTA.',
-              requirements: [
-                'Proficiency in Node.js, Express, TypeScript, and REST/SOAP APIs',
-                'Experience with cryptographic algorithms (SHA256, ECDSA) is a plus',
-                'Familiarity with SQL databases and message queues',
-              ],
-            },
-            {
-              title: 'Oracle APEX Developer',
-              department: 'Database Applications',
-              location: 'Okara / Remote',
-              type: 'Full-time',
-              description: 'Build business applications and dashboards with Oracle APEX and PL/SQL.',
-              requirements: [
-                'Solid experience writing complex SQL and PL/SQL packages',
-                'Proven portfolio of deployed Oracle APEX applications',
-                'Understanding of responsive UI and RESTful web services in APEX',
-              ],
-            },
-          ],
+          subtitle: 'No roles are open right now. We still want to hear from good people.',
+          emptyTitle: 'No open positions at the moment',
+          emptyText: 'We hire when a project needs people, and look first at the CVs already on file. If you work with Oracle EBS or Fusion, Oracle APEX, PL/SQL or Node.js, send yours and we will contact you when something fits.',
+          // No roles open (confirmed 17 Dec 2026). Add a role here (title, department, location, type, description,
+          // requirements, postedOn) when one opens; the list and the Apply form's options pick it up.
+          items: [],
         },
       },
       {
@@ -2123,7 +2090,7 @@ const pages = {
             { name: 'name', label: 'Full Name', required: true },
             { name: 'email', label: 'Email', type: 'email', required: true },
             { name: 'phone', label: 'Phone / WhatsApp', type: 'tel', required: true },
-            { name: 'position', label: 'Applying For', type: 'select', required: true, options: ['Senior Oracle ERP Consultant', 'Backend Node.js & API Engineer', 'Oracle APEX Developer', 'Internship Program', 'Open Application'] },
+            { name: 'position', label: 'Applying For', type: 'select', required: true, options: ['Open Application', 'Internship Program'] },
             { name: 'experience', label: 'Years of Experience', inputmode: 'numeric' },
             { name: 'github', label: 'GitHub or Portfolio Link', inputmode: 'url', autocomplete: 'url', placeholder: 'https://github.com/your-name' },
             { name: 'university', label: 'University / Institute', showWhen: { position: 'Internship Program' } },

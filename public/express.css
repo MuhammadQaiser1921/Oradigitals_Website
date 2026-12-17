@@ -7202,3 +7202,8 @@ a.page-hero-panel:hover {
   .cs-how .blog-flow ol{grid-auto-flow:row;grid-template-columns:1fr;gap:1.4rem}
   .cs-how .blog-flow li:not(:last-child)::after{content:"\2193";right:auto;left:50%;top:auto;bottom:-1.35rem;transform:translateX(-50%)}
 }
+
+/* Career: no open roles */
+.jobs-empty { max-width: 760px; padding: clamp(1.4rem, 3vw, 2rem); border: 1px dashed var(--border-strong, #cbd5e1); border-radius: 16px; background: #fff; }
+.jobs-empty h3 { margin: 0 0 .6rem; font-size: 1.2rem; }
+.jobs-empty p { margin: 0 0 1.2rem; color: #475569; line-height: 1.6; }

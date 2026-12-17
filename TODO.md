@@ -32,7 +32,7 @@ For content questions, write the answer under the item (*"Keep"*, *"Remove"*, *"
 - [ ] **[You] Home wording (rewritten 15 Dec)** — the Home page copy was edited section by section: headline "Your ERP, tax authority, bank and couriers, working as one system", one supporting line under it, "One team for the systems / your business runs on" (Who We Are), "What we do / nine services, one team", "Case studies / what we built, and what changed". Read it through and say if anything doesn't sound like you. The same review can be done for the other pages, one at a time.
 - [ ] **[You] Departments** — "product engineering division", "legal team" — do these exist?
 - [ ] **[You] Reach** — "tailored for multinational corporations", "automate enterprise systems globally" — accurate?
-- [ ] **[You] Memorandum of Association** — the pasted SECP text repeated clause (c) under (a); the Compliance page shows it once. Check against the original.
+- [x] ** Memorandum of Association** — **Answered 17 Dec:** the clause matches the SECP original.
 
 ### Team page
 - [x] **CEO & Founder photo** — Muhammad Faisal's photo (cropped to the portrait frame) is at `public/images/team/muhammad-faisal.jpg`; used on the Team page and his director card on the Compliance page. Review the two-paragraph intro.
@@ -44,7 +44,7 @@ For content questions, write the answer under the item (*"Keep"*, *"Remove"*, *"
 - [x] ** Case study filter** — **Answered 15 Dec:** renamed to "ERP & Integration".
 
 ### Careers
-- [ ] **[You] Open roles** — Senior Oracle ERP Consultant, Backend Node.js & API Engineer, Oracle APEX Developer — are these open now?
+- [x] ** Open roles** — **Answered 17 Dec:** none open; the Career page says so and asks for CVs, and the form offers Open Application or Internship.
 - [ ] **[You] Internship** — the page no longer promises pay, a length, weekly 1-on-1s or a hiring pathway (toned down 14 Dec: "Regular mentoring from our engineers", "Strong interns can be offered a full-time role"). Tell us if any of the stronger promises are true and should come back.
 - [x] **[You] Life page perks** — the Life section (now on About) no longer lists unconfirmed perks; the cards describe what the photos show (14 Dec).
 
