@@ -2418,7 +2418,7 @@ const pages = {
             `Direct Phone: ${site.phone} / ${site.phone2}`,
             `General Inquiries: ${site.email}`,
             `Client Support Desk: ${site.supportEmail}`,
-            'Business Hours: Monday - Friday 9:00 AM - 6:00 PM (PKT)',
+            'Business Hours: Monday - Friday 9:00 AM - 6:00 PM (Pakistan time, UTC+5)',
             `SECP: ${site.secpNumber} | PSEB: ${site.psebNumber} | FBR: ${site.fbrNumber} | PRA: ${site.praNumber} | D-U-N-S: ${site.dunsNumber}`,
           ],
         },
@@ -2459,7 +2459,7 @@ const pages = {
             {
               icon: 'phone',
               title: 'Phone',
-              text: `Call ${site.phone} or ${site.phone2}, Monday to Friday, 9:00 AM to 6:00 PM (PKT).`,
+              text: `Call ${site.phone} or ${site.phone2}, Monday to Friday, 9:00 AM to 6:00 PM (Pakistan time, UTC+5).`,
               link: { href: `tel:${site.phoneRaw}`, label: 'Call us' },
             },
           ],

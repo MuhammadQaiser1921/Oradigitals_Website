@@ -23,8 +23,8 @@ For content questions, write the answer under the item (*"Keep"*, *"Remove"*, *"
 
 ### Company facts
 - [x] ** Address** — **Answered 15 Dec:** the address on the site is correct. Update the Google Maps listing to match it.
-- [ ] **[You] Offices** — any office besides Okara? Pages mention "headquarters", "our offices", "Dubai team", "Global Delivery & Local Presence", "consulting and development wings".
-- [ ] **[You] Working hours / time zone** — "Mon–Fri 9:00–6:00 (PKT / GST)". Which time zone?
+- [x] ** Offices** — **Answered 17 Dec:** Okara is the only office; no other office is mentioned on the site.
+- [x] ** Working hours / time zone** — **Answered 17 Dec:** Mon–Fri 9 AM–6 PM Pakistan time; shown as "Pakistan time, UTC+5" so Gulf clients can convert.
 - [x] ** History (About page timeline)** — **Answered 15 Dec:** dates removed; the About panel now lists what we do instead.
 - [x] **Team size / experience** — "decades of combined experience" was only in the About page's How We Work section, removed 11 Dec.
 - [ ] **[You] Inner page heroes** (new, 5 Nov) — every inner page now opens with its own hero: heading, short lead, two buttons, three facts and a picture (info cards, photos or client logos). All the text is in `src/data/page-heroes.js`, one block per page; case study heroes are built from the case study record. Please read them through, especially the facts: **8** customers (Customers page, with D-Translation added 24 Nov), **PSEB registered exporter** (Compliance), **Okara, hybrid roles** (Career), and "clients in Pakistan, Saudi Arabia and the UAE" (About).
