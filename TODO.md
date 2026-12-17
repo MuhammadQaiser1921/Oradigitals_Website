@@ -40,7 +40,7 @@ For content questions, write the answer under the item (*"Keep"*, *"Remove"*, *"
 - [x] ** Team photos** — **Answered 15 Dec:** Uzair Farooq is OIC Developer (confirmed). Photos for the other 5 still needed.
 
 ### Customers
-- [x] ** AgileCentral** — **Answered 15 Dec:** AgileCentral is a customer; kept, case study to follow.
+- [ ] **[You] AgileCentral case study** — added 17 Dec (Windchill → Dell Boomi → ORDS REST APIs with OAuth 2.0 → Oracle EBS). Confirmed: AgileCentral is the client, industry correct, no location, timeline or figures needed. **Waiting for:** a sample payload (test data) to show on the page.
 - [x] ** Case study filter** — **Answered 15 Dec:** renamed to "ERP & Integration".
 
 ### Careers
@@ -182,7 +182,7 @@ Phones, tablets and desktops (320–1920 px) all work without sideways scrolling
   Also: were Daraz **payouts** reconciled in Oracle (receipts), were Daraz orders sent to **FBR**, and is there a figure worth stating (e.g. Daraz orders per day, time saved)? When the project ran (year) would also help.
 - [ ] **[You] Write the case studies** — Treet is the only full case study (about 1,450 words: overview, challenge, solution, results, technology). Write the same depth for:
   - Primmeshiper and InvestMenter (currently about 365 words each, mostly summary);
-  - new clients, e.g. AgileCentral (already in the menu without a case study).
+  - new clients, e.g. AgileCentral.
 
   For each, send: client name and logo, industry, the problem, what was built, the results (only figures the client approves), technologies used, the services used, and optionally a client quote.
 - [ ] **[Dev] Publish them** — each new story is one entry in `src/data/case-studies-data.js`; the page, listing card, menu links, sitemap entries, links to and from the service pages, and its share picture (`npm run images`) follow from it.
