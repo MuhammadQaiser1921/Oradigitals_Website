@@ -3,7 +3,7 @@
 // down the whole page into .design-review/ (ignored by git). Nothing leaves this computer.
 //
 // Run: node --experimental-websocket scripts/design-shots.js [pages] [widths]
-//   pages  comma list of paths, default "/"            e.g. /,/about,/career
+//   pages  comma list of paths, default "/"            e.g. /,about,career (the leading slash is optional)
 //   widths comma list of widths in px, default 1440,390
 // Needs the site running on http://localhost:3000 (npm run dev) and Google Chrome installed.
 const { spawn } = require('child_process')
@@ -40,7 +40,9 @@ async function main() {
 
     for (const width of widthsArg.split(',').map(Number)) {
       await send('Emulation.setDeviceMetricsOverride', { width, height: HEIGHT, deviceScaleFactor: 1, mobile: width < 800 })
-      for (const page of pagesArg.split(',')) {
+      for (const raw of pagesArg.split(',')) {
+        // Git Bash rewrites /about into C:/Program Files/Git/about; undo that, and accept paths without the slash
+        const page = '/' + raw.replace(/^[a-z]:\/.*?\/git\//i, '').replace(/^\/+/, '')
         await send('Page.navigate', { url: BASE + page })
         await sleep(2500)
         const total = await evaluate('document.documentElement.scrollHeight')

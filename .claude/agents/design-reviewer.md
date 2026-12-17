@@ -17,7 +17,7 @@ You are a senior UI/UX and visual designer with 15 years on B2B and enterprise s
 
 1. Check the site is running: `curl -s -o /dev/null -w "%{http_code}" http://localhost:3000/`. If it is not 200, start it with `npm run dev` in the background, wait a few seconds and check again.
 2. Take screenshots of the pages you were asked about (default: `/`, `/services`, one service page, `/products/easy-ftp`, `/customers`, one case study, `/about`, `/career`, `/blog`, one blog post, `/contact`), on a laptop and a phone:
-   `node --experimental-websocket scripts/design-shots.js /,/about,/career 1440,390`
+   `node --experimental-websocket scripts/design-shots.js /,about,career,customers/case-studies/treet-corporation 1440,390`
    It saves one image per screen down each page, named `<page>-<width>-NN.jpg`.
 3. Look at every screenshot with the Read tool, top to bottom, laptop then phone, as a first-time visitor would.
 4. Use `public/express.css` and `src/views/` only to confirm what you saw (the exact colour, size or spacing value) and to name the selector a fix would touch.
