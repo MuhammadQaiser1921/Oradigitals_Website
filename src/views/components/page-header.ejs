@@ -3,7 +3,8 @@
     straight after it. Selling pages keep page-hero. %>
 <% const external = (href) => /^https?:/.test(href || '') ? ' target="_blank" rel="noopener noreferrer"' : '' %>
 <header class="page-header<%= props.size ? ' page-header-' + props.size : '' %>">
-  <div class="container page-header-inner">
+  <div class="container page-header-inner<%= props.image ? ' page-header-split' : '' %>">
+    <div class="page-header-main">
     <% if (props.crumbs && props.crumbs.length) { %>
       <nav class="page-header-crumbs" aria-label="Breadcrumb">
         <ol>
@@ -30,8 +31,14 @@
         <% props.facts.forEach((fact) => { %><div><dt><%= fact.label %></dt><dd><%= fact.value %></dd></div><% }) %>
       </dl>
     <% } %>
+    </div>
     <% if (props.image) { %>
-      <figure class="page-header-image"><img src="<%= props.image.src %>"<%- imgSize(props.image.src) %> alt="<%= props.image.alt || '' %>" loading="eager" /></figure>
+      <figure class="page-header-device">
+        <div class="device-laptop">
+          <div class="device-laptop-lid"><span class="device-laptop-camera" aria-hidden="true"></span><div class="device-laptop-screen"><img src="<%= props.image.src %>"<%- imgSize(props.image.src) %> alt="<%= props.image.alt || '' %>" loading="eager" /></div></div>
+          <div class="device-laptop-base" aria-hidden="true"></div>
+        </div>
+      </figure>
     <% } %>
     <% if (props.links && props.links.length) { %>
       <ul class="page-header-links">
