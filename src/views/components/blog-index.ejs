@@ -8,7 +8,7 @@
       <article class="blog-feature">
         <a class="blog-feature-link" href="/blog/<%= featured.slug %>">
           <div class="blog-feature-text">
-            <span class="blog-card-meta"><span class="blog-card-cat"><%= featured.category %></span> <time datetime="<%= featured.date %>"><%= featured.dateLabel %></time></span>
+            <span class="blog-card-meta"><span class="blog-card-cat"><%= featured.category %></span></span>
             <h2><%= featured.title %></h2>
             <p><%= featured.summary %></p>
             <span class="blog-card-more">Read the guide · <%= featured.readMinutes %> min <%- include('../partials/svg-icon', { iconName: 'arrow-right', iconClass: 'link-arrow' }) %></span>
@@ -29,7 +29,7 @@
       <% rest.forEach((post) => { %>
         <article class="blog-card">
           <a class="blog-card-link" href="/blog/<%= post.slug %>">
-            <span class="blog-card-meta"><span class="blog-card-cat"><%= post.category %></span> <time datetime="<%= post.date %>"><%= post.dateLabel %></time></span>
+            <span class="blog-card-meta"><span class="blog-card-cat"><%= post.category %></span></span>
             <h3><%= post.title %></h3>
             <p><%= post.summary %></p>
             <span class="blog-card-more"><%= post.readMinutes %> min read <%- include('../partials/svg-icon', { iconName: 'arrow-right', iconClass: 'link-arrow' }) %></span>

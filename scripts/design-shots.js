@@ -37,6 +37,8 @@ async function main() {
     const send = (method, params = {}) => new Promise((r) => { const i = ++id; pending.set(i, r); ws.send(JSON.stringify({ id: i, method, params })) })
     const evaluate = async (expression) => (await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true })).result.value
     await send('Page.enable')
+    // Reduced motion: counters and reveal animations show their final state, so screenshots are not caught mid-animation
+    await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] })
 
     for (const width of widthsArg.split(',').map(Number)) {
       await send('Emulation.setDeviceMetricsOverride', { width, height: HEIGHT, deviceScaleFactor: 1, mobile: width < 800 })
@@ -45,12 +47,14 @@ async function main() {
         const page = '/' + raw.replace(/^[a-z]:\/.*?\/git\//i, '').replace(/^\/+/, '')
         await send('Page.navigate', { url: BASE + page })
         await sleep(2500)
-        const total = await evaluate('document.documentElement.scrollHeight')
+        let total = await evaluate('document.documentElement.scrollHeight')
         const name = (page.replace(/^\/|\/$/g, '').replace(/[^a-z0-9]+/gi, '-') || 'home') + `-${width}`
         let n = 0
-        for (let top = 0; top < total && n < 30; top += HEIGHT - 60, n++) {
+        for (let top = 0; top < total && n < 40; top += HEIGHT - 60, n++) {
           await evaluate(`scrollTo({ top: ${top}, behavior: 'instant' })`)
           await sleep(700)
+          // Pages grow as images load, so measure again on every step
+          total = await evaluate('document.documentElement.scrollHeight')
           const shot = await send('Page.captureScreenshot', { format: 'jpeg', quality: 72 })
           const file = path.join(OUT, `${name}-${String(n + 1).padStart(2, '0')}.jpg`)
           fs.writeFileSync(file, Buffer.from(shot.data, 'base64'))

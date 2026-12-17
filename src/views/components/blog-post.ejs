@@ -49,7 +49,6 @@
         <div class="rail-card">
           <dl class="rail-facts">
             <div><dt>Topic</dt><dd><%= post.category %></dd></div>
-            <div><dt>Published</dt><dd><time datetime="<%= post.date %>"><%= post.dateLabel %></time></dd></div>
             <div><dt>Reading time</dt><dd><%= post.readMinutes %> min</dd></div>
             <div><dt>Written by</dt><dd><%= post.author || 'OraDigitals team' %></dd></div>
           </dl>
@@ -70,7 +69,7 @@
           <% props.otherPosts.forEach((p) => { %>
             <article class="blog-card">
               <a class="blog-card-link" href="/blog/<%= p.slug %>">
-                <span class="blog-card-meta"><span class="blog-card-cat"><%= p.category %></span> <time datetime="<%= p.date %>"><%= p.dateLabel %></time></span>
+                <span class="blog-card-meta"><span class="blog-card-cat"><%= p.category %></span></span>
                 <h3><%= p.title %></h3>
                 <span class="blog-card-more"><%= p.readMinutes %> min read <%- include('../partials/svg-icon', { iconName: 'arrow-right', iconClass: 'link-arrow' }) %></span>
               </a>

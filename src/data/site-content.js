@@ -805,7 +805,6 @@ function generateBlogPost(slug) {
           text: post.summary,
           meta: [
             { label: post.author || 'OraDigitals team' },
-            { label: post.dateLabel, datetime: post.date },
             { label: `${post.readMinutes} min read` },
           ],
         },
@@ -888,7 +887,7 @@ const pages = {
           badge: 'Services',
           title: 'What we do',
           titleMain: 'What we do',
-          titleSub: 'nine services, one team',
+          titleSub: '9+ services, one team',
           subtitle: 'Implementation, tax e-invoicing and integration work, from the first scoping call to support after go-live.',
           description: 'Implementation, tax e-invoicing and integration work, from the first scoping call to support after go-live.',
           columns: 4,
@@ -2376,17 +2375,16 @@ const pages = {
         },
       },
       {
-        component: 'split',
+        component: 'contact-details',
         props: {
-          title: 'Phone, email and hours',
+          titleMain: 'Phone, email and hours',
           titleSub: 'how to reach us',
-          list: [
-            `Office Location: ${site.address}, ${site.cityAddress}`,
-            `Direct Phone: ${site.phone} / ${site.phone2}`,
-            `General Inquiries: ${site.email}`,
-            `Client Support Desk: ${site.supportEmail}`,
-            'Business Hours: Monday - Friday 9:00 AM - 6:00 PM (Pakistan time, UTC+5)',
-            `SECP: ${site.secpNumber} | PSEB: ${site.psebNumber} | FBR: ${site.fbrNumber} | PRA: ${site.praNumber} | D-U-N-S: ${site.dunsNumber}`,
+          items: [
+            { icon: 'map', label: 'Office', value: `${site.address}, ${site.cityAddress}` },
+            { icon: 'phone', label: 'Phone', value: `${site.phone} / ${site.phone2}`, href: `tel:${site.phone.replace(/[^+\d]/g, '')}` },
+            { icon: 'mail', label: 'General enquiries', value: site.email, href: `mailto:${site.email}` },
+            { icon: 'shield', label: 'Client support desk', value: site.supportEmail, href: `mailto:${site.supportEmail}` },
+            { icon: 'speed', label: 'Hours', value: 'Monday to Friday, 9 AM to 6 PM (Pakistan time, UTC+5)' },
           ],
         },
       },
@@ -2474,7 +2472,7 @@ Object.keys(pages)
         compact: true,
         id: 'related-case-studies',
         eyebrow: 'Case Studies',
-        titleMain: items.length > 1 ? 'Related Case Studies' : 'Related Case Study',
+        titleMain: items.length > 1 ? 'Related case studies' : 'Related case study',
         titleSub: 'projects where we delivered this service',
         items,
       },
@@ -2485,7 +2483,6 @@ Object.keys(pages)
 Object.entries(pageHeroes({ site, pages, products, caseStudies: caseStudiesData })).forEach(([slug, props]) => {
   // Service pages get the light hero with a picture of the work (hero-visuals.js) and the client logos under it
   if (heroVisuals[slug]) props = { ...props, ...heroVisuals[slug], logos: slug.startsWith('services/') ? heroLogos : null }
-  if (slug === 'career') props = { ...props, actions: [props.actions[0]], visual: {} }
   pages[slug].sections.unshift({ component: props.component || 'page-hero', props })
 })
 
@@ -2508,6 +2505,7 @@ const componentCatalog = {
   split: { description: 'Two-column information section with image or side panel.' },
   timeline: { description: 'Chronological journey timeline.' },
   testimonials: { description: 'Client/team testimonial cards with ratings.' },
+  'contact-details': { description: 'How to reach us: one card per channel with an icon.' },
   jobs: { description: 'Role listings with requirements and application CTA.' },
   gallery: { description: 'Simple gallery cards with categories.' },
   'contact-form': { description: 'API-integrated inquiry and application form.' },

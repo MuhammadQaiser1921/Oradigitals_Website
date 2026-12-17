@@ -14,7 +14,6 @@ const SI = '/services/system-integration'
 const EC = '/services/ecommerce-solutions'
 
 function pageHeroes({ site, pages, products, caseStudies }) {
-  const jobs = pages.career.sections.find((section) => section.component === 'jobs').props.items
   const product = (slug) => products.find((item) => item.slug === slug)
 
   return {
@@ -450,16 +449,14 @@ function pageHeroes({ site, pages, products, caseStudies }) {
         { value: 'Internships', label: 'for students & graduates' },
         { value: 'Mentorship', label: 'from senior engineers' },
       ],
+      // No pictures on Career (your answer, 16 Dec): what working here looks like, as cards
       visual: {
-        type: 'photo-panels',
-        image: '/public/images/office-workspace.jpg',
-        imageAlt: 'The OraDigitals office in Okara',
-        items: jobs.slice(0, 3).map((job) => ({
-          icon: 'code',
-          title: job.title,
-          text: `${job.department} · ${job.location}`,
-          href: '#openings',
-        })),
+        type: 'panels',
+        items: [
+          { icon: 'code', eyebrow: 'The work', title: 'Real client projects', text: 'Oracle ERP, tax integrations and custom software' },
+          { icon: 'users', eyebrow: 'Learning', title: 'Mentoring and code reviews', text: 'From the engineers you work with' },
+          { icon: 'building', eyebrow: 'Where', title: 'Okara, with hybrid options', text: 'Open applications and internships' },
+        ],
       },
     },
 

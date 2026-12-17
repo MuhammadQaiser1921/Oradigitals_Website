@@ -1,0 +1,14 @@
+<%# Contact: how to reach us, one card per channel with an icon (registration numbers stay in the footer) %>
+<section class="section" id="<%= props.id || 'reach-us' %>">
+  <div class="container">
+    <%- include('../partials/section-header', { props }) %>
+    <ul class="contact-details">
+      <% (props.items || []).forEach((item) => { %>
+        <li>
+          <span class="contact-details-icon"><%- include('../partials/svg-icon', { iconName: item.icon, iconClass: 'svg-icon' }) %></span>
+          <span><small><%= item.label %></small><% if (item.href) { %><a href="<%= item.href %>"><%= item.value %></a><% } else { %><strong><%= item.value %></strong><% } %></span>
+        </li>
+      <% }) %>
+    </ul>
+  </div>
+</section>
