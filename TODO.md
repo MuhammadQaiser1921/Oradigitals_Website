@@ -40,7 +40,7 @@ For content questions, write the answer under the item (*"Keep"*, *"Remove"*, *"
 - [x] ** Team photos** — **Answered 15 Dec:** Uzair Farooq is OIC Developer (confirmed). Photos for the other 5 still needed.
 
 ### Customers
-- [ ] **[You] AgileCentral case study** — added 17 Dec (Windchill → Dell Boomi → ORDS REST APIs with OAuth 2.0 → Oracle EBS). Confirmed: AgileCentral is the client, industry correct, no location, timeline or figures needed. **Waiting for:** a sample payload (test data) to show on the page.
+- [x] **AgileCentral case study** — added 17 Dec; flow diagram, sample item-create request and status response added 17 Dec (EBS user and responsibility replaced with generic names).
 - [x] ** Case study filter** — **Answered 15 Dec:** renamed to "ERP & Integration".
 
 ### Careers

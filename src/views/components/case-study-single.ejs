@@ -127,6 +127,13 @@
           </div>
         <% } %>
 
+        <%# Optional extra write-up (flow diagram, sample request and response), written as HTML in the case study record %>
+        <% if (cs.howItWorksHtml) { %>
+          <div class="cs-article-section cs-how">
+            <%- cs.howItWorksHtml %>
+          </div>
+        <% } %>
+
         <% if (Array.isArray(cs.techStack) && cs.techStack.length) { %>
           <div class="cs-article-section">
             <h2>Technology & Integration Components</h2>
