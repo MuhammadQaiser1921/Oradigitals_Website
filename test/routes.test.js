@@ -462,7 +462,7 @@ async function runTests() {
         assert.ok(body.includes('<body class="has-hero">'), 'Header should sit over the page hero');
         assert.strictEqual((body.match(/<h1[\s>]/g) || []).length, 1, 'Service page should have exactly one H1');
         assert.ok(/<h1 class="page-hero-title">\s*<span class="page-hero-title-main">Oracle ERP</.test(body), 'Page hero heading should be the page H1');
-        assert.ok(body.includes('class="nav-link active">Services'), 'Services menu item should be highlighted on a service page');
+        assert.ok(/class="nav-link nav-link-toggle active"[^>]*>Services/.test(body), 'Services menu item should be highlighted on a service page');
         assert.ok(body.includes('Read the Treet Corporation case study'), 'Oracle ERP page should link to the related Treet case study');
         const jsonLd = body.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
         const organization = JSON.parse(jsonLd[1]);
@@ -492,7 +492,7 @@ async function runTests() {
         assert.strictEqual((body.match(/<h1[\s>]/g) || []).length, 1, 'Case study page should have exactly one H1');
         assert.ok(/<h1 class="page-header-title">A custom order management system/.test(body), "Case study header should carry the H1");
         assert.ok(!body.includes('class="cs-single-title"'), 'Case study article should not repeat the title under the hero');
-        assert.ok(/class="nav-link active">\s*Customers/.test(body), 'Customers menu item should be highlighted on a case study');
+        assert.ok(/class="nav-link nav-link-toggle active"[^>]*>\s*Customers/.test(body), 'Customers menu item should be highlighted on a case study');
         assert.ok(!body.includes('class="lang-selector"'), 'Found lang-selector on single case study page');
         const title = body.match(/<title>([^<]*)<\/title>/)[1];
         assert.ok(title.length <= 65, `Case study title is ${title.length} characters (keep it near 60)`);

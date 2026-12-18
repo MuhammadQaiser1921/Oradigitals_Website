@@ -586,7 +586,6 @@ const site = {
         {
           heading: 'Client Ecosystem',
           items: [
-            { label: 'Client Overview', href: '/customers', desc: 'Our customers and the work we did' },
             { label: 'Industry Verticals', href: '/customers#case-studies', desc: 'Manufacturing, logistics, retail & real estate' },
             { label: 'Client Testimonials', href: '/customers#testimonials', desc: 'What our clients say' },
           ],

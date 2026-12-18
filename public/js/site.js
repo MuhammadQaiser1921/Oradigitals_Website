@@ -35,6 +35,9 @@
   subWrappers.forEach(function(wrapper) {
     var button = wrapper.querySelector('.submenu-toggle');
     if (!button) return;
+    // The menu label (Services, Products, Customers) opens the same menu as the arrow
+    var label = wrapper.querySelector('.nav-link-toggle');
+    if (label) label.addEventListener('click', function(e) { e.stopPropagation(); button.click(); label.setAttribute('aria-expanded', button.getAttribute('aria-expanded')); });
     button.addEventListener('click', function(e) {
       e.stopPropagation();
       var isOpen = wrapper.classList.toggle('open');

@@ -7259,3 +7259,10 @@ a.page-hero-panel:hover {
 /* Contact cards: labels readable on phones, links tall enough to tap */
 .contact-details small, .page-header-links small { font-size: .78rem; }
 .contact-details a { padding: .55rem 0; margin: -.35rem 0; }
+
+/* Menu labels that open a menu: buttons styled like the other menu links */
+.nav-link-toggle { background: none; border: 0; font: inherit; font-size: 0.88rem; font-weight: 600; cursor: pointer; }
+/* "View all …" at the bottom of each menu */
+.menu-view-all { display: inline-flex; align-items: center; gap: .4rem; margin: .9rem 0 .2rem; padding: .55rem .9rem; border-radius: var(--radius, 8px); font-size: .88rem; font-weight: 700; color: var(--accent-text, #b45f14); text-decoration: none; }
+.menu-view-all:hover { background: #fff7ed; }
+.mega-menu > .menu-view-all { margin-left: clamp(1rem, 2vw, 1.5rem); }

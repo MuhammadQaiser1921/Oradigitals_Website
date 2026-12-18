@@ -112,8 +112,9 @@
         <% site.nav.forEach((item, navIdx) => { %>
           <% if (item.isMega && item.groups) { %>
             <div class="nav-item-wrapper has-submenu has-mega">
-              <a href="<%= item.href %>" class="nav-link <%= item.href === activeSection ? 'active' : '' %>"><%= item.label %></a>
-              <button type="button" class="submenu-toggle" aria-expanded="false" aria-controls="nav-menu-<%= navIdx %>" aria-label="<%= item.label %> menu">
+              <%# The label opens the menu (it is no longer a link); the menu ends with a "View all" link to the overview page %>
+              <button type="button" class="nav-link nav-link-toggle <%= item.href === activeSection ? 'active' : '' %>" aria-expanded="false" aria-controls="nav-menu-<%= navIdx %>"><%= item.label %></button>
+              <button type="button" class="submenu-toggle" tabindex="-1" aria-expanded="false" aria-controls="nav-menu-<%= navIdx %>" aria-label="<%= item.label %> menu">
                 <svg class="nav-arrow" viewBox="0 0 512 512" width="11" height="11" fill="currentColor" aria-hidden="true">
                   <path d="M256 294.1L383 167c9.4-9.4 24.6-9.4 33.9 0s9.3 24.6 0 34L273 345c-9.1 9.1-23.7 9.3-33.1.7L95 201.1c-4.7-4.7-7-10.9-7-17s2.3-12.3 7-17c9.4-9.4 24.6-9.4 33.9 0l127.1 127z"></path>
                 </svg>
@@ -137,6 +138,7 @@
                     </div>
                   <% }) %>
                 </div>
+                <a class="menu-view-all" href="<%= item.href %>"><%= item.viewAll || 'View all ' + item.label.toLowerCase() %> <%- include('partials/svg-icon', { iconName: 'arrow-right', iconClass: 'link-arrow' }) %></a>
                 <% if (item.feature) { const ft = item.feature %>
                   <div class="mega-feature">
                     <a class="mega-feature-link" href="<%= ft.href %>">
@@ -154,8 +156,9 @@
             </div>
           <% } else if (item.submenu && item.submenu.length > 0) { %>
             <div class="nav-item-wrapper has-submenu">
-              <a href="<%= item.href %>" class="nav-link <%= item.href === activeSection ? 'active' : '' %>"><%= item.label %></a>
-              <button type="button" class="submenu-toggle" aria-expanded="false" aria-controls="nav-menu-<%= navIdx %>" aria-label="<%= item.label %> menu">
+              <%# The label opens the menu (it is no longer a link); the menu ends with a "View all" link to the overview page %>
+              <button type="button" class="nav-link nav-link-toggle <%= item.href === activeSection ? 'active' : '' %>" aria-expanded="false" aria-controls="nav-menu-<%= navIdx %>"><%= item.label %></button>
+              <button type="button" class="submenu-toggle" tabindex="-1" aria-expanded="false" aria-controls="nav-menu-<%= navIdx %>" aria-label="<%= item.label %> menu">
                 <svg class="nav-arrow" viewBox="0 0 512 512" width="11" height="11" fill="currentColor" aria-hidden="true">
                   <path d="M256 294.1L383 167c9.4-9.4 24.6-9.4 33.9 0s9.3 24.6 0 34L273 345c-9.1 9.1-23.7 9.3-33.1.7L95 201.1c-4.7-4.7-7-10.9-7-17s2.3-12.3 7-17c9.4-9.4 24.6-9.4 33.9 0l127.1 127z"></path>
                 </svg>
@@ -169,6 +172,7 @@
                     <% } %>
                   </a>
                 <% }) %>
+                <a class="menu-view-all" href="<%= item.href %>"><%= item.viewAll || 'View all ' + item.label.toLowerCase() %> <%- include('partials/svg-icon', { iconName: 'arrow-right', iconClass: 'link-arrow' }) %></a>
               </div>
             </div>
           <% } else { %>
